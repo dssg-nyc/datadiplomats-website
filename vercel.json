@@ -9,8 +9,8 @@
       "destination": "https://evolution-of-human-skills.vercel.app/research/evolution-of-human-skills/"
     },
     {
-      "source": "/research/evolution-of-human-skills/:path*",
-      "destination": "https://evolution-of-human-skills.vercel.app/research/evolution-of-human-skills/:path*"
+      "source": "/research/evolution-of-human-skills/:path(.*)",
+      "destination": "https://evolution-of-human-skills.vercel.app/research/evolution-of-human-skills/:path"
     },
     {
       "source": "/workshops",
