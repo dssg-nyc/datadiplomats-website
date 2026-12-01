@@ -3,9 +3,9 @@ import PageIntro from './PageIntro';
 import siteProperties from '../data/siteproperties.json';
 import './Research.css';
 
-// Served from its own Vercel project through a rewrite in vercel.json, so this
-// is a plain <a> (full page load), not a router <Link>.
-const STUDY_URL = '/research/evolution-of-human-skills/';
+// The interactive study is offline while its dataset is rebuilt from primary
+// sources (see research/audit in the Evolution-of-Human-Skills repo). When it
+// relaunches, restore the rewrite in vercel.json and link it from this card.
 
 const ERAS = [
   { n: 'I', name: 'Steam & Mechanization', years: '1760–1840' },
@@ -14,18 +14,18 @@ const ERAS = [
   { n: 'IV', name: 'AI & Cyber-Physical Systems', years: '2017–today' },
 ];
 
-const FINDINGS = [
+const REBUILD = [
   {
-    title: 'The cognitive inversion',
-    body: 'For 250 years machines replaced muscle and routine calculation while people moved up to analysis and judgment. Generative AI is the first wave aimed at that symbolic, cognitive work.',
+    title: 'Every number sourced',
+    body: 'Occupation counts from U.S. census records back to 1850 and today\'s labor statistics, with each figure linked to where it came from.',
   },
   {
-    title: 'The broken apprenticeship ladder',
-    body: 'Entry-level tasks used to teach novices the craft. When AI absorbs them, the path from junior to expert gets harder to climb.',
+    title: 'Estimates labeled as estimates',
+    body: 'Where the historical record is thin, we show whose estimate it is and how it was made.',
   },
   {
-    title: 'Decades became months',
-    body: 'Past revolutions spread as fast as canals, rails and wires could be built. Software models reach billions of people almost at once.',
+    title: 'A guided story, then the data',
+    body: 'A scroll-through narrative across four industrial revolutions, followed by tools to explore any occupation yourself.',
   },
 ];
 
@@ -45,7 +45,7 @@ const Research = () => (
 
     <section className="research-feature" aria-labelledby="ehs-title">
       <article className="study-card">
-        <a className="study-visual" href={STUDY_URL} tabIndex={-1} aria-hidden="true">
+        <div className="study-visual" aria-hidden="true">
           <div className="study-visual-inner">
             <span className="study-visual-kicker">Interactive study</span>
             <ol className="study-eras">
@@ -57,21 +57,21 @@ const Research = () => (
                 </li>
               ))}
             </ol>
-            <span className="study-visual-cta">Launch the explorer →</span>
+            <span className="study-visual-cta">In development</span>
           </div>
-        </a>
+        </div>
 
         <div className="study-body">
-          <p className="eyebrow">Featured study</p>
+          <p className="eyebrow">Coming soon</p>
           <h2 className="display-heading" id="ehs-title">Evolution of Human Skills</h2>
           <p className="study-lede">
-            Which skills disappeared, which changed and which were born in each of the four
-            industrial revolutions, and why the AI era breaks the pattern. Scrub through 250 years
-            of history, inspect individual skills, and compare how nations and workers fared.
+            How four industrial revolutions removed, changed and created human work, and
+            what AI changes this time. We are rebuilding this study from primary data so
+            that every figure you see can be traced to its source.
           </p>
 
           <ul className="study-findings">
-            {FINDINGS.map((f) => (
+            {REBUILD.map((f) => (
               <li key={f.title}>
                 <h3>{f.title}</h3>
                 <p>{f.body}</p>
@@ -80,11 +80,13 @@ const Research = () => (
           </ul>
 
           <div className="study-actions">
-            <a className="button" href={STUDY_URL}>
-              Explore the interactive study
-            </a>
-            <a className="study-secondary" href={`${STUDY_URL}?view=archive`}>
-              Read the full dossier
+            <a
+              className="button"
+              href={siteProperties.socialProfiles.substack}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get notified when it launches
             </a>
           </div>
         </div>
