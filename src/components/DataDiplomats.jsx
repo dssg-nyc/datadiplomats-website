@@ -184,7 +184,7 @@ const VOLUNTEER_SKILLS = [
 
 const KEY_DATES = [
   { label: 'Applications open', value: 'Now' },
-  { label: 'Applications close', value: 'December 1, 2026' },
+  { label: 'Applications close', value: 'December 8, 2026' },
   { label: 'In-person kickoff', value: 'First week of January' },
   { label: 'Capstone showcase', value: 'May 2027' },
 ];
