@@ -180,7 +180,7 @@ const Give = () => (
             <span className="portfolio-kicker tint-orange">Direct</span>
             <h3 className="give-card-title">Give directly</h3>
             <p>Give online in a few minutes through our Givebutter campaign.</p>
-            <a className="button quiet" href="https://givebutter.com/aiforgood" target="_blank" rel="noopener noreferrer">Donate now</a>
+            <a className="button accent" href="https://givebutter.com/aiforgood" target="_blank" rel="noopener noreferrer">Donate now</a>
           </article>
           <article className="paper-card accent-green give-card">
             <span className="portfolio-kicker tint-green">Donor-advised fund</span>
