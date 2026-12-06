@@ -179,8 +179,8 @@ const Give = () => (
           <article className="paper-card accent-orange give-card">
             <span className="portfolio-kicker tint-orange">Direct</span>
             <h3 className="give-card-title">Give directly</h3>
-            <p>Direct online giving is not available on this page yet. For questions about giving, contact us.</p>
-            <a className="button quiet" href={EMAIL}>Contact us</a>
+            <p>Give online in a few minutes through our Givebutter campaign.</p>
+            <a className="button quiet" href="https://givebutter.com/aiforgood" target="_blank" rel="noopener noreferrer">Donate now</a>
           </article>
           <article className="paper-card accent-green give-card">
             <span className="portfolio-kicker tint-green">Donor-advised fund</span>
