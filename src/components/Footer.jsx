@@ -10,6 +10,7 @@ import { openCookieSettings } from '../consent/consent';
 const MORE_LINKS = [
   { label: 'Volunteer with us', href: siteProperties.volunteerFormUrl },
   { label: 'AI Workshops', to: '/workshops' },
+  { label: 'Impact stories', to: '/impact-stories' },
   { label: 'Research', to: '/research' },
   { label: 'Apps', to: '/apps' },
   { label: 'Give through your employer', to: '/give' },
