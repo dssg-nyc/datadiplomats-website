@@ -46,7 +46,7 @@ const ImpactStories = () => (
   <div className="impact-page">
     <Seo
       title="Impact Stories: Nonprofit Impact, Pro Bono Tech and Outcomes - Data Diplomats"
-      description="Nonprofit impact stories from Data Diplomats: pro bono AI and data projects with Families for Safe Streets, G.I.V.E. Inc., KAVI and more. See the problem, the build, the outcome so far and how we measure it."
+      description="Nonprofit impact stories from Data Diplomats: pro bono AI and data projects with Families for Safe Streets, G.I.V.E. Inc. and more. See the problem, the build, the outcome so far and how we measure it."
       type="website"
       name="Impact Stories"
       image={`${SITE_URL}/images/impact/stop-super-speeders.webp`}
