@@ -12,6 +12,7 @@ const DESKTOP_QUERY = '(min-width: 1281px)';
 
 const OUR_WORK_LINKS = [
   { label: 'AI Workshops', to: '/workshops' },
+  { label: 'Impact stories', to: '/impact-stories' },
   { label: 'Research', to: '/research' },
   { label: 'Apps', to: '/apps' },
 ];

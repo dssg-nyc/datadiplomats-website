@@ -1,0 +1,143 @@
+{
+  "stories": [
+    {
+      "id": "stop-super-speeders",
+      "tint": "orange",
+      "kicker": "Road safety and public policy",
+      "title": "How We’re Helping Save Lives on NYC Streets with Families for Safe Streets",
+      "dek": "A volunteer-built alert system and dashboard helped Families for Safe Streets show that flagging repeat super speeders can be done.",
+      "image": "/images/impact/stop-super-speeders.webp",
+      "imageAlt": "Volunteers listening to a presentation at the Stop Super Speeders hackathon hosted at Transportation Alternatives in Lower Manhattan",
+      "partners": [
+        "Families for Safe Streets",
+        "Transportation Alternatives",
+        "BetaNYC"
+      ],
+      "stats": [
+        {
+          "value": "$19,000",
+          "label": "in pro bono software"
+        },
+        {
+          "value": "2",
+          "label": "alert triggers modeled from the proposed bill"
+        }
+      ],
+      "challenge": "Every day, 120 people die on US roads and more than 14,000 suffer life-altering injuries. Families for Safe Streets was pushing New York State Senate Bill S4045A, which targets repeat super speeders. One objection kept coming back: local courts and the DMV would find it too hard to run.",
+      "built": "In December 2025, data scientists, engineers and community advocates met at Transportation Alternatives to build a proof of concept on NYC Open Data. It flags a vehicle or driver that hits either trigger in the proposed law (11 or more license points in 24 months, or 16 speed camera tickets in 12 months), pairs the alerts with a dashboard, and comes with plain instructions for local enforcement to load their own data.",
+      "outcome": "We helped Families for Safe Streets gain visibility with state and local officials on Intelligent Speed Assistance (ISA) enforcement for repeat speeders, and helped the team work through the data architecture behind it. The prototype uses public data from July 2025 and is a proof of concept, not a production system. We do not claim credit for any change in the law.",
+      "measure": "Next measures for a funded pilot: how many flagged vehicles reach the right office, how long each hand-off takes, and how accurate the alerts are against court and DMV records.",
+      "link": {
+        "label": "Read the full hackathon story",
+        "href": "https://medium.com/@dssgnyc/nyc-transportation-safety-hackathon-stop-super-speeders-d474cff6e4e4"
+      }
+    },
+    {
+      "id": "nourishai",
+      "tint": "green",
+      "kicker": "Food equity and public health",
+      "title": "Giving Queens Residents NourishAI: Turning Food Benefits into Healthy Meals",
+      "dek": "A WhatsApp-based AI assistant built in one day with G.I.V.E. Inc. for families on WIC and SNAP.",
+      "image": "/images/impact/nourishai.webp",
+      "imageAlt": "Volunteers and staff of G.I.V.E. Inc. and Data Science for Social Good NYC at the NourishAI Hackathon",
+      "partners": [
+        "G.I.V.E. Inc."
+      ],
+      "stats": [
+        {
+          "value": "$15,000",
+          "label": "in social and technical value"
+        },
+        {
+          "value": "168+",
+          "label": "hours of collective service"
+        },
+        {
+          "value": "8 hrs",
+          "label": "to a working prototype"
+        }
+      ],
+      "challenge": "More than 2.8 million New York City residents rely on food benefits, and about 1.6 million households receive assistance. Many get little guidance on turning those funds into nutritious, culturally relevant meals.",
+      "built": "With G.I.V.E. Inc., two volunteer teams had eight hours to build a chatbot for WhatsApp. It reads health inputs such as BMI category, HDL and age, recommends personalized meal plans, schedules pickup or delivery, and offers tailored health tips. Three community judges scored the teams on social impact, technical innovation, design and feasibility. The winning team also built a live database and a custom API that city agencies could scale on.",
+      "outcome": "Both prototypes completed every requirement, and G.I.V.E. Inc. and Data Science for Social Good NYC continue to develop the NourishAI platform. “Together, we mobilized more than 168 hours of collective service, representing an estimated $15,000 in social and technical value,” said Sergio, Director of G.I.V.E. Inc.",
+      "measure": "Next measures for a pilot: households reached, meal plans used, and pickups or deliveries completed, tracked with consent and privacy protections.",
+      "link": {
+        "label": "Read the full hackathon story",
+        "href": "https://medium.com/@dssgnyc/nyc-nourishai-hackathon-a-day-of-data-science-ai-built-for-health-and-food-equity-4ff226e2dad9"
+      }
+    },
+    {
+      "id": "mcp-german-social-services",
+      "tint": "orange",
+      "kicker": "Access to social services, Germany",
+      "title": "Building MCP server for German Social Services",
+      "dek": "An AI assistant connected to German welfare data that answers with accessible, open, nearby services.",
+      "image": "",
+      "imageAlt": "",
+      "partners": [
+        "Civic Data Lab",
+        "DSSG Berlin"
+      ],
+      "stats": [
+        {
+          "value": "80%",
+          "label": "of phone fields filled in the data demo"
+        },
+        {
+          "value": "~6,000",
+          "label": "missing phone numbers surfaced"
+        }
+      ],
+      "challenge": "A listing is not the same as a referral. Someone seeking addiction support who uses a wheelchair needs to know whether a service is accessible, open today and reachable by phone.",
+      "built": "At a Berlin hackathon, volunteers built an MCP server that connects an AI assistant to the federated welfare data pool. It finds nearby services, counts facilities, calculates sites per 10,000 residents, and reports gaps in provider records. When a wheelchair requirement was added, the assistant returned a different, accessibility-marked option.",
+      "outcome": "The demo also exposed risks: one test returned legal advice before practical counseling, and a local model returned services outside the requested city. That is why testing is part of the next phase. The scenario is illustrative, not a documented client.",
+      "measure": "Next measures: records with usable contact, hours and accessibility fields, answer accuracy against source records, and time for professionals to find a suitable service.",
+      "link": null
+    },
+    {
+      "id": "http-archive",
+      "tint": "blue",
+      "kicker": "Digital inclusion",
+      "title": "Making the Web Work Better for Nonprofits: What 10 Websites Taught Us",
+      "dek": "Volunteers used public web data to find why nonprofit pages load slowly for people on older phones.",
+      "image": "",
+      "imageAlt": "",
+      "partners": [
+        "HTTP Archive"
+      ],
+      "stats": [
+        {
+          "value": "76%",
+          "label": "of data loaded was images in the analysis"
+        },
+        {
+          "value": "10",
+          "label": "nonprofit websites examined"
+        }
+      ],
+      "challenge": "Access can fail before help begins. Heavy pages are hard to open on an older phone or a slow connection, and small nonprofits rarely have staff who can diagnose the problem.",
+      "built": "Using HTTP Archive data in Google BigQuery, volunteers analyzed page weight, a widely shared PHP vulnerability claim, and websites that block AI crawlers. One volunteer found image size was a common cause of slow loading on ten nonprofit sites and proposed compression and format changes to test.",
+      "outcome": "The team found that blocking of AI crawlers such as GPTBot and ClaudeBot had doubled since 2024, and that about half of tracked sites ran PHP. These are findings, not proof that nonprofit pages became faster.",
+      "measure": "Next measures for a pilot: page weight, image weight and load time before and after fixes, and how many sites keep the fixes.",
+      "link": null
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is an impact story?",
+      "a": "An impact story explains a community problem, what volunteers built with a nonprofit partner, what changed, and how the result will be measured. Ours say what has been shown and what has not."
+    },
+    {
+      "q": "How does Data Diplomats measure nonprofit impact?",
+      "a": "We report outputs we can count, such as pro bono hours and the value of software built. For outcomes, like time saved or people reached, we state the measure a funded pilot would track and do not present anticipated benefits as results."
+    },
+    {
+      "q": "Can funders support work like this?",
+      "a": "Yes. Sponsorship funds pro bono AI and data advisory for charities, technology and AI learning costs, leadership programming and Data Diplomat stipends. See the Partnerships page."
+    },
+    {
+      "q": "How can my nonprofit work with Data Diplomats?",
+      "a": "Book a free call. We will tell you whether a hackathon, a pro bono build or a paid project fits what your organization needs."
+    }
+  ]
+}

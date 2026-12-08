@@ -6,6 +6,7 @@ import DataDiplomats from './components/DataDiplomats';
 import Apps from './components/Apps';
 import Research from './components/Research';
 import Partner from './components/Partner';
+import ImpactStories from './components/ImpactStories';
 import Give from './components/Give';
 import Workshops from './components/Workshops';
 import ScrollToTop from './components/ScrollToTop';
@@ -36,6 +37,7 @@ function App() {
           <Route path="/workshops" element={<Workshops />} />
           <Route path="/research" element={<Research />} />
           <Route path="/partner" element={<Partner />} />
+          <Route path="/impact-stories" element={<ImpactStories />} />
           <Route path="/give" element={<Give />} />
           <Route path="/apps" element={<Apps />} />
           <Route path="/portfolio" element={<Navigate to="/apps" replace />} />
