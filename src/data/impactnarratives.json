@@ -67,10 +67,10 @@
       }
     },
     {
-      "id": "federated-data-pool",
+      "id": "mcp-german-social-services",
       "tint": "orange",
       "kicker": "Access to social services, Germany",
-      "title": "Helping People Find Help They Can Actually Use: The Federated Data Pool",
+      "title": "Building MCP server for German Social Services",
       "dek": "An AI assistant connected to German welfare data that answers with accessible, open, nearby services.",
       "image": "",
       "imageAlt": "",
