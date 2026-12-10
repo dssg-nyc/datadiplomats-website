@@ -4,8 +4,8 @@
       "id": "stop-super-speeders",
       "tint": "orange",
       "kicker": "Road safety and public policy",
-      "title": "How We’re Helping Save Lives on NYC Streets with Families for Safe Streets",
-      "dek": "A volunteer-built alert system and dashboard helped Families for Safe Streets show that flagging repeat super speeders can be done.",
+      "title": "How NYC Volunteers Helped Families for Safe Streets Flag Repeat Speeders",
+      "dek": "Two hackathon teams built prototype dashboards that used public data to flag repeat speeders and show how court and motor vehicle staff could use the alerts.",
       "image": "/images/impact/stop-super-speeders.webp",
       "imageAlt": "Volunteers listening to a presentation at the Stop Super Speeders hackathon hosted at Transportation Alternatives in Lower Manhattan",
       "partners": [
@@ -24,7 +24,7 @@
         }
       ],
       "slug": "families-for-safe-streets",
-      "description": "How Families for Safe Streets and NYC volunteers prototyped a data workflow to flag repeat speeders and support Intelligent Speed Assistance planning.",
+      "description": "At a NYC hackathon, volunteers and Families for Safe Streets built and demonstrated rule-based prototype dashboards to flag repeat speeders.",
       "published": "2026-01-14",
       "body": [
         {
@@ -145,7 +145,7 @@
       "id": "nourishai",
       "tint": "green",
       "kicker": "Food equity and public health",
-      "title": "Giving Queens Residents NourishAI: Turning Food Benefits into Healthy Meals",
+      "title": "NourishAI: Building a WhatsApp Meal Planner for Queens Families",
       "dek": "At a one-day hackathon with G.I.V.E. Inc., volunteers built a WhatsApp meal-planning prototype for Queens families using WIC and SNAP.",
       "image": "/images/impact/nourishai.webp",
       "imageAlt": "Volunteers and staff of G.I.V.E. Inc. and Data Science for Social Good NYC at the NourishAI Hackathon",
@@ -167,7 +167,7 @@
         }
       ],
       "slug": "nourishai-queens",
-      "description": "How G.I.V.E. Inc. and NYC volunteers built NourishAI, a WhatsApp meal-planning prototype for Queens families using WIC and SNAP.",
+      "description": "G.I.V.E. Inc. and NYC volunteers prototyped NourishAI, a WhatsApp meal planner designed for Queens families using WIC and SNAP.",
       "published": "2025-11-03",
       "body": [
         {
@@ -469,8 +469,8 @@
       "id": "http-archive",
       "tint": "blue",
       "kicker": "Digital inclusion",
-      "title": "Making the Web Work Better for Nonprofits: What 10 Websites Taught Us",
-      "dek": "Volunteers used public web data to find why nonprofit pages load slowly for people on older phones.",
+      "title": "What 10 Nonprofit Websites Taught Us About Slow Pages",
+      "dek": "Volunteers analyzed ten nonprofit websites and found that large images were a common source of slow page loads.",
       "image": "",
       "imageAlt": "",
       "partners": [
@@ -487,7 +487,7 @@
         }
       ],
       "slug": "nonprofit-website-performance",
-      "description": "What volunteers learned by analyzing ten nonprofit websites, and how a web performance pilot could confirm whether lighter images improve access.",
+      "description": "Volunteers found that large images were a common source of slow pages across ten nonprofit websites. See the analysis and the fixes they proposed to test.",
       "body": [
         {
           "type": "heading",
@@ -587,8 +587,8 @@
       "id": "kavi-empower",
       "tint": "blue",
       "kicker": "Community safety and service navigation",
-      "title": "Putting the Right Referral in a Caseworker’s Hands: EMPOWER with KAVI",
-      "dek": "A searchable resource map that replaces paging through a PDF guide when a client has more than one need.",
+      "title": "EMPOWER with KAVI: Building a Referral Map for Brooklyn Caseworkers",
+      "dek": "A volunteer-built prototype showed how caseworkers could search resource listings by service, audience, and location instead of looking across PDF sections.",
       "image": "",
       "imageAlt": "",
       "partners": [
@@ -605,7 +605,7 @@
         }
       ],
       "slug": "kavi-empower",
-      "description": "How Data Diplomats and Kings Against Violence Initiative prototyped EMPOWER, a searchable Brooklyn resource map for caseworkers and youth referrals.",
+      "description": "Kings Against Violence Initiative and Data Diplomats demonstrated EMPOWER, a searchable resource-map prototype for Brooklyn caseworkers.",
       "body": [
         {
           "type": "heading",
