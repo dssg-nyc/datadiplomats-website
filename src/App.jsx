@@ -7,6 +7,7 @@ import Apps from './components/Apps';
 import Research from './components/Research';
 import Partner from './components/Partner';
 import ImpactStories from './components/ImpactStories';
+import ImpactArticle from './components/ImpactArticle';
 import Give from './components/Give';
 import Workshops from './components/Workshops';
 import ScrollToTop from './components/ScrollToTop';
@@ -38,6 +39,7 @@ function App() {
           <Route path="/research" element={<Research />} />
           <Route path="/partner" element={<Partner />} />
           <Route path="/impact-stories" element={<ImpactStories />} />
+          <Route path="/impact-stories/:slug" element={<ImpactArticle />} />
           <Route path="/give" element={<Give />} />
           <Route path="/apps" element={<Apps />} />
           <Route path="/portfolio" element={<Navigate to="/apps" replace />} />
