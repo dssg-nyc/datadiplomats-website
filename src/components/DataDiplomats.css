@@ -1210,6 +1210,7 @@
   }
 }
 
+
 @media (prefers-reduced-motion: reduce) {
   .dd-marquee-track {
     animation: none;
@@ -1251,3 +1252,96 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.academy-preview {
+  border-block: 1px solid var(--surface-border);
+  background: var(--surface);
+}
+.academy-preview-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+}
+.academy-preview-copy h2 { margin: .45rem 0 1rem; max-width: 15ch; }
+.academy-preview-copy > p:not(.eyebrow) { margin: 0 0 1.3rem; }
+.academy-preview-copy dl { margin: 0; display: grid; gap: .75rem; }
+.academy-preview-copy dl div { padding-left: .85rem; border-left: 3px solid var(--primary-blue); }
+.academy-preview-copy dl div:nth-child(2) { border-color: var(--accent-orange); }
+.academy-preview-copy dl div:nth-child(3) { border-color: var(--accent-green); }
+.academy-preview-copy dt { font-weight: 700; }
+.academy-preview-copy dd { margin: 0; }
+.academy-graphic {
+  background: var(--paper);
+  border: 1px solid var(--surface-border);
+  border-radius: .85rem;
+  padding: clamp(.2rem, 1vw, .55rem);
+}
+.academy-svg { width: 100%; height: auto; display: block; }
+.academy-svg text { font-family: var(--font-primary); }
+.ac-circle { stroke-width: 5; }
+.ac-biz { stroke: #002D72; fill: rgba(0, 45, 114, .10); }
+.ac-eng { stroke: #F47E2D; fill: rgba(244, 126, 45, .16); }
+.ac-sci { stroke: #2F6B52; fill: rgba(47, 107, 82, .12); }
+.ac-h { font-size: 46px; font-weight: 800; letter-spacing: -.6px; }
+.ac-h-biz { fill: #002D72; }
+.ac-h-eng { fill: #9E410C; }
+.ac-h-sci { fill: #2F6B52; }
+.ac-tag { font-size: 36px; font-weight: 600; }
+.ac-tag-biz { fill: #002D72; }
+.ac-tag-eng { fill: #9E410C; }
+.ac-tag-sci { fill: #2F6B52; }
+.ac-dot-biz { fill: #002D72; }
+.ac-dot-eng { fill: #F47E2D; }
+.ac-dot-sci { fill: #2F6B52; }
+.ac-dots circle { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ac-lens { opacity: 0; }
+.ac-lens-civic { fill: rgba(0, 45, 114, .45); animation: acCivic 14s ease-in-out infinite; }
+.ac-lens-gtm { fill: rgba(47, 107, 82, .48); animation: acGtm 14s ease-in-out infinite; }
+.ac-lens-policy { fill: rgba(244, 126, 45, .5); animation: acPolicy 14s ease-in-out infinite; }
+.ac-lens-core { fill: rgba(0, 45, 114, .30); animation: acCore 14s ease-in-out infinite; }
+.ac-glow-civic { fill: rgba(0, 45, 114, .5); animation: acCivic 14s ease-in-out infinite; }
+.ac-glow-gtm { fill: rgba(47, 107, 82, .58); animation: acGtm 14s ease-in-out infinite; }
+.ac-glow-policy { fill: rgba(244, 126, 45, .6); animation: acPolicy 14s ease-in-out infinite; }
+.ac-glow-core { fill: rgba(0, 45, 114, .34); animation: acCore 14s ease-in-out infinite; }
+.ac-dots circle { animation: acCore 14s ease-in-out infinite; }
+@keyframes acCivic {
+  0%, 4% { opacity: 0; }
+  10%, 16% { opacity: 1; }
+  22%, 100% { opacity: 0; }
+}
+@keyframes acGtm {
+  0%, 22% { opacity: 0; }
+  28%, 34% { opacity: 1; }
+  40%, 100% { opacity: 0; }
+}
+@keyframes acPolicy {
+  0%, 40% { opacity: 0; }
+  46%, 52% { opacity: 1; }
+  58%, 100% { opacity: 0; }
+}
+@keyframes acCore {
+  0%, 58% { opacity: 0; }
+  64%, 82% { opacity: 1; }
+  88%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .academy-svg .ac-lens,
+  .academy-svg .ac-dots circle { animation: none; }
+}
+.academy-graphic-note { margin: .55rem 0 0; font-size: .875rem; color: var(--gray-700); }
+@media (max-width: 780px) {
+  .academy-preview-wrap { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Keep explanatory text outside the circles at every width. */
+.ac-arrow { fill:none; stroke:var(--leader); stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round; }
+.ac-arrow-fill { fill:var(--leader); }
+.ac-call { fill:var(--leader); font-size:38px; font-weight:650; letter-spacing:-.45px; }
+.ac-call-sci { font-size:36px; }
+.ac-arrow-biz, .ac-arrow-fill-biz, .ac-call-biz { --leader:#002D72; }
+.ac-arrow-eng, .ac-arrow-fill-eng, .ac-call-eng { --leader:#9E410C; }
+.ac-arrow-sci, .ac-arrow-fill-sci, .ac-call-sci { --leader:#2F6B52; }
+.ac-arrow-civic, .ac-arrow-fill-civic, .ac-call-civic { --leader:#3D4051; }
+.ac-arrow-gtm, .ac-arrow-fill-gtm, .ac-call-gtm { --leader:#165448; }
+.ac-arrow-policy, .ac-arrow-fill-policy, .ac-call-policy { --leader:#813E1A; }
