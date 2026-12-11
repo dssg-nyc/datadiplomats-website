@@ -1,24 +1,5 @@
 .impact-page { background: var(--paper); }
 
-.impact-jump {
-  max-width: 1200px;
-  margin: 0 auto var(--space-xl);
-  padding: 0 var(--space-lg);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-.impact-jump a {
-  font-size: 0.85rem;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid var(--surface-border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  text-decoration: none;
-}
-.impact-jump a:hover { border-color: var(--accent-orange); color: var(--accent-orange); }
-
 /* App.css gives every <section> a flex centre and 6rem padding. */
 section.impact-stories,
 section.impact-tools,
@@ -34,14 +15,13 @@ section.impact-stories { display: grid; gap: var(--space-xl); padding-bottom: va
 
 .impact-story {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   scroll-margin-top: 6rem;
   padding: 0;
 }
-.impact-story:not(:has(.impact-story-image)) { grid-template-columns: minmax(0, 1fr); }
 .impact-story-image { background: var(--paper-deep); }
-.impact-story-image img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 18rem; }
+.impact-story-image img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; }
 .impact-story-body { padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); }
 
 .impact-kicker {
@@ -67,10 +47,6 @@ section.impact-stories { display: grid; gap: var(--space-xl); padding-bottom: va
 .impact-stats li { display: flex; flex-direction: column; min-width: 7rem; max-width: 11rem; }
 .impact-stats strong { font-family: var(--font-display); font-size: 1.9rem; color: var(--primary-blue); line-height: 1.1; }
 .impact-stats span { font-size: 0.8rem; color: var(--gray-600); }
-
-.impact-facts { margin: 0; display: grid; gap: var(--space-sm); }
-.impact-facts dt { font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-700); }
-.impact-facts dd { margin: 0.15rem 0 0; line-height: 1.6; color: var(--ink); }
 
 .impact-partners { font-size: 0.85rem; color: var(--gray-600); margin: 0; }
 .impact-link { font-weight: 600; color: var(--accent-orange); text-decoration: none; }
@@ -102,7 +78,56 @@ section.impact-cta {
 .impact-cta p { margin: 0; color: var(--gray-600); }
 .impact-cta-actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
 
-@media (max-width: 860px) {
-  .impact-story { grid-template-columns: minmax(0, 1fr); }
-  .impact-story-image img { min-height: 12rem; max-height: 18rem; }
+/* Browseable editorial index and long-form reading layout. */
+section.impact-stories { align-items: stretch; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(1rem, 2.6vw, 2rem); }
+.impact-story { grid-column: span 2; }
+.impact-story.impact-feature { grid-column: span 3; grid-template-rows: auto 1fr; }
+.impact-story-title a { color: inherit; text-decoration: none; }
+.impact-story-title a:hover { color: var(--accent-orange); text-decoration: underline; }
+.impact-story-body .impact-link { align-self: flex-start; }
+.impact-story-body .impact-partners { margin-top: auto; }
+.impact-story-body .impact-dek { margin-bottom: 0.5rem; }
+.impact-story-body .impact-stats { margin-bottom: 0.75rem; }
+
+.impact-article { padding: calc(80px + clamp(1.3rem, 4vw, 2.25rem)) var(--space-lg) var(--space-3xl); }
+.impact-article > article, .impact-article-back, .impact-related { max-width: 57rem; margin-inline: auto; }
+.impact-article-back { margin-bottom: 1.2rem; }
+.impact-article-back a, .impact-related a { color: var(--primary-blue); text-underline-offset: 0.2em; }
+.impact-article-hero { padding: clamp(1.25rem, 5vw, 3rem); border-top: 5px solid var(--primary-blue); background: var(--surface); }
+.impact-hero-orange { border-color: var(--accent-orange); }
+.impact-hero-green { border-color: var(--accent-green); }
+.impact-article-hero .eyebrow { margin: 0; }
+.impact-article-hero h1 { font-family: var(--font-display); color: var(--ink); font-size: clamp(2.15rem, 5.3vw, 4.3rem); line-height: 1.04; margin: 0.65rem 0 1rem; text-wrap: balance; }
+.impact-article-dek { font-size: clamp(1.1rem, 2.2vw, 1.35rem); line-height: 1.5; max-width: 45rem; margin: 0 0 1rem; color: var(--gray-700); }
+.impact-article-image { width: 100%; aspect-ratio: 2.2; display: block; object-fit: cover; }
+.impact-article-stats { padding: 1.3rem 1.15rem; justify-content: center; border-block: 1px solid var(--surface-border); margin-bottom: clamp(1.75rem, 5vw, 3rem); }
+.impact-article-copy { max-width: 42rem; margin-inline: auto; font-size: 1.08rem; line-height: 1.7; color: var(--ink); }
+.impact-copy-block h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 3.3vw, 2.05rem); line-height: 1.15; margin: 2.2rem 0 0.7rem; text-wrap: balance; }
+.impact-copy-block p, .impact-copy-block ul, .impact-copy-block blockquote { margin: 0 0 1.1rem; }
+.impact-copy-block li + li { margin-top: 0.35rem; }
+.impact-copy-block blockquote { padding: 0.65rem 1rem; border-left: 3px solid var(--accent-orange); background: var(--surface); }
+section.impact-article-cta { display: block; margin: clamp(2rem, 6vw, 3.5rem) 0 0; padding: clamp(1.25rem, 5vw, 2.6rem); border: 1px solid var(--surface-border); border-top: 5px solid var(--accent-orange); background: var(--surface); }
+.impact-article-cta h2, .impact-related h2 { margin: 0.3rem 0 0.6rem; font-family: var(--font-display); line-height: 1.2; }
+.impact-article-cta .eyebrow { margin: 0; }
+.impact-article-cta .impact-cta-actions { margin-top: 1.25rem; }
+.impact-related { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--surface-border); }
+.impact-related ul { display: grid; gap: 0.65rem; padding-left: 1.1rem; }
+
+@media (max-width: 960px) {
+  section.impact-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .impact-story, .impact-story.impact-feature { grid-column: span 1; }
 }
+@media (max-width: 768px) {
+  .impact-article { padding-top: calc(70px + 1rem); }
+}
+@media (max-width: 620px) {
+  section.impact-stories, section.impact-tools, section.impact-faq, section.impact-cta, .impact-article { padding-inline: 1rem; }
+  section.impact-stories, .impact-tools-grid { grid-template-columns: minmax(0, 1fr); }
+  .impact-article-image { aspect-ratio: 1.65; }
+  .impact-article-stats { justify-content: flex-start; }
+  .impact-article-stats li { flex: 1 0 6rem; min-width: 0; }
+}
+
+.impact-copy-block figure { margin: 1.6rem 0; }
+.impact-copy-block figure img { width: 100%; height: auto; display: block; border-radius: var(--radius-lg); }
+.impact-copy-block figcaption { font-size: 0.9rem; color: var(--gray-700); margin-top: 0.4rem; }

@@ -4,8 +4,8 @@
       "id": "stop-super-speeders",
       "tint": "orange",
       "kicker": "Road safety and public policy",
-      "title": "How We’re Helping Save Lives on NYC Streets with Families for Safe Streets",
-      "dek": "A volunteer-built alert system and dashboard helped Families for Safe Streets show that flagging repeat super speeders can be done.",
+      "title": "How NYC Volunteers Helped Families for Safe Streets Flag Repeat Speeders",
+      "dek": "Two hackathon teams built prototype dashboards that used public data to flag repeat speeders and show how court and motor vehicle staff could use the alerts.",
       "image": "/images/impact/stop-super-speeders.webp",
       "imageAlt": "Volunteers listening to a presentation at the Stop Super Speeders hackathon hosted at Transportation Alternatives in Lower Manhattan",
       "partners": [
@@ -15,29 +15,138 @@
       ],
       "stats": [
         {
-          "value": "$19,000",
-          "label": "in pro bono software"
+          "value": "$19,500",
+          "label": "estimated equivalent software value"
         },
         {
-          "value": "2",
-          "label": "alert triggers modeled from the proposed bill"
+          "value": "320",
+          "label": "collective hackathon hours"
         }
       ],
-      "challenge": "Every day, 120 people die on US roads and more than 14,000 suffer life-altering injuries. Families for Safe Streets was pushing New York State Senate Bill S4045A, which targets repeat super speeders. One objection kept coming back: local courts and the DMV would find it too hard to run.",
-      "built": "In December 2025, data scientists, engineers and community advocates met at Transportation Alternatives to build a proof of concept on NYC Open Data. It flags a vehicle or driver that hits either trigger in the proposed law (11 or more license points in 24 months, or 16 speed camera tickets in 12 months), pairs the alerts with a dashboard, and comes with plain instructions for local enforcement to load their own data.",
-      "outcome": "We helped Families for Safe Streets gain visibility with state and local officials on Intelligent Speed Assistance (ISA) enforcement for repeat speeders, and helped the team work through the data architecture behind it. The prototype uses public data from July 2025 and is a proof of concept, not a production system. We do not claim credit for any change in the law.",
-      "measure": "Next measures for a funded pilot: how many flagged vehicles reach the right office, how long each hand-off takes, and how accurate the alerts are against court and DMV records.",
-      "link": {
-        "label": "Read the full hackathon story",
-        "href": "https://medium.com/@dssgnyc/nyc-transportation-safety-hackathon-stop-super-speeders-d474cff6e4e4"
-      }
+      "slug": "families-for-safe-streets",
+      "description": "At a NYC hackathon, volunteers and Families for Safe Streets built and demonstrated rule-based prototype dashboards to flag repeat speeders.",
+      "published": "2026-01-14",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Families for Safe Streets has a clear starting point: no death or life-altering injury in a traffic crash is acceptable. Crashes are preventable. The December 2025 hackathon looked upstream, at how public agencies could spot patterns of repeat speeding and intervene earlier."
+        },
+        {
+          "type": "heading",
+          "text": "What the hackathon delivered"
+        },
+        {
+          "type": "list",
+          "items": [
+            "25 participants and 8 volunteers and staff members",
+            "320 collective hours and 58,000 lines of code generated, as reported in the event recap",
+            "$19,500 estimated equivalent value of the software package reported in the event recap"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "On December 6, 2025, Data Science for Social Good NYC and Families for Safe Streets gathered at Transportation Alternatives in Lower Manhattan. Data scientists, engineers and advocates used New York City open data to build a proof of concept for identifying repeat super speeders."
+        },
+        {
+          "type": "paragraph",
+          "text": "The project modeled two thresholds from New York State Senate Bill S4045A as proposed at the time: 11 or more license points in 24 months, or 16 speed-camera tickets in 12 months. The goal was to show what a data and alert workflow could look like for courts and motor vehicle staff considering Intelligent Speed Assistance (ISA)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The event focused on prevention. Demonstrating the workflow let the team address a practical concern behind the bill: how a proposed policy might work when the data and the decisions sit with different agencies."
+        },
+        {
+          "type": "quote",
+          "text": "“Every line of code can help save lives down the road”"
+        },
+        {
+          "type": "figure",
+          "src": "/images/impact/speeders-hackathon-results.webp",
+          "alt": "Hackathon infographic: 25 participants, 320 collective hours, and an estimated $19,500 in software delivered.",
+          "caption": "Hackathon impact figures reported by the organizers.",
+          "width": 1200,
+          "height": 652
+        },
+        {
+          "type": "heading",
+          "text": "First Place Winners: Stevens Institute of Technology (Ducks)"
+        },
+        {
+          "type": "figure",
+          "src": "/images/impact/speeders-team-demo.webp",
+          "alt": "Hackathon participants presenting a speeding data dashboard to the judges.",
+          "caption": "A project demonstration at Transportation Alternatives.",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "type": "list",
+          "items": [
+            "Shrikar Swami, Abhiram Kandadi and Srinidhi Palanichamy on backend and web, Akash Lal and Raghav Nanavati on data and logic, Daksh Aggarwal and Dylan Mehra on research and storytelling, and D. J. Patel as the mentor."
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "“The team built a DMV Superspeeder Detector, a simple yet powerful tool to help city and DMV staff identify high-risk speeding behavior before it becomes a tragedy. Instead of black box models, we focused on clean data pipelines, clear rules, and a simple interface that non-technical staff can use in seconds. Enforcement data is uploaded, standardized, and used to highlight repeat speeders and warning-level drivers, along with timing and severity. The goal is not more punishment, it is earlier intervention and smarter use of limited resources.”: Shrikar Swami"
+        },
+        {
+          "type": "quote",
+          "text": "“Honestly this event was so fun and fulfilling and helped me create new memories and walk away with some great experience. I am so glad I was able to help lead the team to victory and also contribute such a great cause.”: Abhiram Kandadi"
+        },
+        {
+          "type": "figure",
+          "src": "/images/impact/speeders-team-work.webp",
+          "alt": "Participants working around a table with laptops during the hackathon.",
+          "caption": null,
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "type": "figure",
+          "src": "/images/impact/speeders-team-photo.webp",
+          "alt": "Hackathon participants standing together for a photo.",
+          "caption": null,
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "type": "heading",
+          "text": "Second Place: Ivan Stadnik and Akhil Mattaparthi"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ivan Stadnik and Akhil Mattaparthi built the second-place ISA alert and dashboard prototype."
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "“Our project was a system that helps the state spot repeat speeders faster and send ISA safety notices. We built dashboards, automated the data cleanup, and showed how courts and DMV officers could use it in real life. Working on this taught me a lot about how speeding data moves across agencies, how complicated the process is today, and how tech can actually help.”: Akhil Mattaparthi"
+        },
+        {
+          "type": "paragraph",
+          "text": "Thanks to the organizers and volunteers: Dahlia Goldenberg, Thomas DeVito, Philip Miatkowski, Duncan Ballantine (BetaNYC), Carina Ye, Irving Simonin, Wilmer Dimitri Chenet, and Christian Casazza."
+        },
+        {
+          "type": "heading",
+          "text": "What changed, and what still needs testing"
+        },
+        {
+          "type": "paragraph",
+          "text": "We helped Families for Safe Streets gain visibility with state and local officials on Intelligent Speed Assistance (ISA) enforcement for repeat speeders, and helped the team work through the data architecture behind it. The prototype uses public data from July 2025 and is a proof of concept, not a production system. We do not claim credit for any change in the law."
+        },
+        {
+          "type": "paragraph",
+          "text": "A funded pilot could measure how many flagged cases reach the right office, how long each handoff takes, and how accurately the alerts match court and DMV records."
+        }
+      ]
     },
     {
       "id": "nourishai",
       "tint": "green",
       "kicker": "Food equity and public health",
-      "title": "Giving Queens Residents NourishAI: Turning Food Benefits into Healthy Meals",
-      "dek": "A WhatsApp-based AI assistant built in one day with G.I.V.E. Inc. for families on WIC and SNAP.",
+      "title": "NourishAI: Building a WhatsApp Meal Planner for Queens Families",
+      "dek": "At a one-day hackathon with G.I.V.E. Inc., volunteers built a WhatsApp meal-planning prototype for Queens families using WIC and SNAP.",
       "image": "/images/impact/nourishai.webp",
       "imageAlt": "Volunteers and staff of G.I.V.E. Inc. and Data Science for Social Good NYC at the NourishAI Hackathon",
       "partners": [
@@ -46,7 +155,7 @@
       "stats": [
         {
           "value": "$15,000",
-          "label": "in social and technical value"
+          "label": "estimated social and technical value"
         },
         {
           "value": "168+",
@@ -57,21 +166,196 @@
           "label": "to a working prototype"
         }
       ],
-      "challenge": "More than 2.8 million New York City residents rely on food benefits, and about 1.6 million households receive assistance. Many get little guidance on turning those funds into nutritious, culturally relevant meals.",
-      "built": "With G.I.V.E. Inc., two volunteer teams had eight hours to build a chatbot for WhatsApp. It reads health inputs such as BMI category, HDL and age, recommends personalized meal plans, schedules pickup or delivery, and offers tailored health tips. Three community judges scored the teams on social impact, technical innovation, design and feasibility. The winning team also built a live database and a custom API that city agencies could scale on.",
-      "outcome": "Both prototypes completed every requirement, and G.I.V.E. Inc. and Data Science for Social Good NYC continue to develop the NourishAI platform. “Together, we mobilized more than 168 hours of collective service, representing an estimated $15,000 in social and technical value,” said Sergio, Director of G.I.V.E. Inc.",
-      "measure": "Next measures for a pilot: households reached, meal plans used, and pickups or deliveries completed, tracked with consent and privacy protections.",
-      "link": {
-        "label": "Read the full hackathon story",
-        "href": "https://medium.com/@dssgnyc/nyc-nourishai-hackathon-a-day-of-data-science-ai-built-for-health-and-food-equity-4ff226e2dad9"
-      }
+      "slug": "nourishai-queens",
+      "description": "G.I.V.E. Inc. and NYC volunteers prototyped NourishAI, a WhatsApp meal planner designed for Queens families using WIC and SNAP.",
+      "published": "2025-11-03",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Food benefits can help put groceries on the table, but they do not come with a meal plan. Families still have to find meals that fit their health needs, budget, culture, and available ingredients. That was the starting point for NourishAI."
+        },
+        {
+          "type": "paragraph",
+          "text": "On October 28, 2025, Data Science for Social Good NYC and G.I.V.E. Inc. held a one-day civic tech hackathon to turn that challenge into working prototypes."
+        },
+        {
+          "type": "paragraph",
+          "text": "The teams were asked to build a WhatsApp assistant for New Yorkers who use food benefits like WIC and SNAP. The goal was to make it easier to find meal plans, nutrition guidance, and simple health information. The prototypes were built for the planned pilot with families in Queens."
+        },
+        {
+          "type": "heading",
+          "text": "What the hackathon delivered"
+        },
+        {
+          "type": "list",
+          "items": [
+            "12 participants, including students, working professionals, and health professionals",
+            "Two prototype workflows, including a FastAPI service from Team B",
+            "2,537 lines of code in eight hours, as reported by the organizers",
+            "Two prototypes: the Nourish AI Chatbot and the Pilot Logistics Bot, with an estimated combined market value of more than $6,000"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "A Communal Energy of Purpose"
+        },
+        {
+          "type": "paragraph",
+          "text": "The teams spent the day sketching user flows, writing code, and testing a prototype against the same challenge."
+        },
+        {
+          "type": "figure",
+          "src": "/images/impact/nourishai-hackathon-session.webp",
+          "alt": "Hackathon teams discussing the project around a table.",
+          "caption": null,
+          "width": 1187,
+          "height": 950
+        },
+        {
+          "type": "paragraph",
+          "text": "Mentors and judges moved from table to table. Teams worked through practical questions: How would a busy parent use this? Could the tool work across languages and food preferences?"
+        },
+        {
+          "type": "figure",
+          "src": "/images/impact/nourishai-notes.webp",
+          "alt": "Two participants taking notes as they work on the NourishAI challenge.",
+          "caption": null,
+          "width": 1187,
+          "height": 950
+        },
+        {
+          "type": "heading",
+          "text": "The Challenge and Judging Framework"
+        },
+        {
+          "type": "paragraph",
+          "text": "Each team had eight hours to complete a fully functioning version of the NourishAI chatbot, which needed to:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Retrieve health metrics like BMI category, health status, etc.",
+            "Recommend personalized meal plans that adapt to dietary preferences and ingredient availability.",
+            "Schedule pickup or delivery based on user choice.",
+            "Provide relevant health tips tailored to user data."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Three community judges scored both teams on four equally weighted criteria: social impact and relevance, technical innovation, design and user experience, and feasibility and sustainability."
+        },
+        {
+          "type": "heading",
+          "text": "Team A and Team B: Two Approaches, One Goal"
+        },
+        {
+          "type": "paragraph",
+          "text": "Both teams met the same challenge, but they focused on different parts of the system."
+        },
+        {
+          "type": "figure",
+          "src": "/images/impact/nourishai-volunteers.webp",
+          "alt": "Volunteers collaborating at a laptop during the NourishAI Hackathon.",
+          "caption": null,
+          "width": 1187,
+          "height": 950
+        },
+        {
+          "type": "paragraph",
+          "text": "Team A focused on the experience for families. Its chatbot met all four requirements and used a conversational style designed for WhatsApp."
+        },
+        {
+          "type": "figure",
+          "src": "/images/impact/nourishai-team-a-workflow.webp",
+          "alt": "Screenshot of Team A’s chatbot automation workflow.",
+          "caption": "Team A connected its chatbot steps in a single workflow.",
+          "width": 1200,
+          "height": 621
+        },
+        {
+          "type": "paragraph",
+          "text": "Team B focused on infrastructure. Along with the chatbot features, they built a live database and a custom FastAPI service designed to connect logistics and resource teams. Team B scored 18 out of 20 and won the hackathon; Team A scored 17 out of 20 for its user-friendly chatbot."
+        },
+        {
+          "type": "figure",
+          "src": "/images/impact/nourishai-team-discussion.webp",
+          "alt": "Participants at a table discussing their work on the NourishAI challenge.",
+          "caption": null,
+          "width": 1187,
+          "height": 950
+        },
+        {
+          "type": "heading",
+          "text": "The final test"
+        },
+        {
+          "type": "paragraph",
+          "text": "As the deadline approached, both teams ran quick tests and fixed problems before the final presentation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Both prototypes were running by the final presentation. The teams generated a meal plan in the demo, showing that the core workflow could work. It was a prototype test, not an evaluation of a household’s experience."
+        },
+        {
+          "type": "heading",
+          "text": "Impact that Outlasts the Hackathon"
+        },
+        {
+          "type": "paragraph",
+          "text": "Team A demonstrated the chatbot integration. Team B demonstrated the API that could move information between the assistant and logistics systems. Each approach solved a different part of the problem."
+        },
+        {
+          "type": "paragraph",
+          "text": "The event gave volunteers a chance to apply their skills alongside health and community partners."
+        },
+        {
+          "type": "paragraph",
+          "text": "The event recap described the two prototypes as a foundation for G.I.V.E. Inc.’s planned Picking Matters pilot. The event did not test whether families used the tools over time or saw improved health outcomes."
+        },
+        {
+          "type": "figure",
+          "src": "/images/impact/nourishai-event-photo.webp",
+          "alt": "Three NourishAI Hackathon participants posing for a photo.",
+          "caption": null,
+          "width": 1200,
+          "height": 800
+        },
+        {
+          "type": "heading",
+          "text": "From G.I.V.E. Inc."
+        },
+        {
+          "type": "quote",
+          "text": "On behalf of G.I.V.E. Inc., we extend our deepest thanks to DSSG × NYC for partnering with us on our first civic-tech hackathon. Together, we mobilized more than 168 hours of collective service, representing an estimated $15,000 in social and technical value dedicated to advancing community-driven innovation."
+        },
+        {
+          "type": "quote",
+          "text": "Through your mentorship and technical expertise, we developed two functional AI prototypes, the Nourish AI Chatbot and the Pilot Logistics Bot, with a combined market value of over $6,000. These agents form the foundation of our upcoming Picking Matters pilot program designed to deliver culturally relevant, medically tailored meal plans and optimize grocery delivery for families across Queens."
+        },
+        {
+          "type": "quote",
+          "text": "This collaboration highlights what’s possible when civic-tech talent and community impact organizations unite to design AI systems that work for the public good. We are deeply grateful for your partnership and the lasting contribution your team has made to the future of equitable technology."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Data Science for Social Good NYC team thanks Sergio Monteroso at G.I.V.E. Inc., along with the judges and volunteers who took part."
+        },
+        {
+          "type": "heading",
+          "text": "What a pilot would measure"
+        },
+        {
+          "type": "paragraph",
+          "text": "Next measures for a pilot: households reached, meal plans used, and pickups or deliveries completed, tracked with consent and privacy protections. The test should also check whether recommendations fit the kinds of food families can actually buy, and clearly distinguish a completed demo from services delivered."
+        }
+      ]
     },
     {
       "id": "mcp-german-social-services",
       "tint": "orange",
       "kicker": "Access to social services, Germany",
       "title": "Building MCP server for German Social Services",
-      "dek": "An AI assistant connected to German welfare data that answers with accessible, open, nearby services.",
+      "dek": "A Berlin hackathon prototype that queried German welfare data to find nearby services and check accessibility, opening hours, and contact details.",
       "image": "",
       "imageAlt": "",
       "partners": [
@@ -88,18 +372,105 @@
           "label": "missing phone numbers surfaced"
         }
       ],
-      "challenge": "A listing is not the same as a referral. Someone seeking addiction support who uses a wheelchair needs to know whether a service is accessible, open today and reachable by phone.",
-      "built": "At a Berlin hackathon, volunteers built an MCP server that connects an AI assistant to the federated welfare data pool. It finds nearby services, counts facilities, calculates sites per 10,000 residents, and reports gaps in provider records. When a wheelchair requirement was added, the assistant returned a different, accessibility-marked option.",
-      "outcome": "The demo also exposed risks: one test returned legal advice before practical counseling, and a local model returned services outside the requested city. That is why testing is part of the next phase. The scenario is illustrative, not a documented client.",
-      "measure": "Next measures: records with usable contact, hours and accessibility fields, answer accuracy against source records, and time for professionals to find a suitable service.",
-      "link": null
+      "slug": "mcp-german-social-services",
+      "description": "How Berlin hackathon volunteers built a Model Context Protocol server to find German social services and identify missing accessibility and contact data.",
+      "body": [
+        {
+          "type": "heading",
+          "text": "The problem: a listing is not the same as a resource"
+        },
+        {
+          "type": "paragraph",
+          "text": "Imagine a wheelchair user who needs support for alcohol addiction. A search result might name a nearby organization, yet leave critical questions unanswered. Is the building accessible? Can they call before traveling? Is it open today?"
+        },
+        {
+          "type": "paragraph",
+          "text": "This is an illustrative scenario, adapted from a prompt tested during the hackathon. It is not an account of an identified person, yet it shows why the quality of a referral matters as much as the ability to find one."
+        },
+        {
+          "type": "paragraph",
+          "text": "Welfare organizations hold information that could help answer these questions. During the hackathon, the team worked with the Civic Data Lab and Federated Data Pool assembled by German welfare organizations. Yet useful data does not automatically become an easy-to-use service. People seeking help need to find support systems to cope with their circumstances. Professionals need dependable information they can use without searching through disconnected records."
+        },
+        {
+          "type": "paragraph",
+          "text": "The records themselves also need attention. In one demonstration, a data-quality report showed that only 80% of phone-number fields were filled, while approximately 6,000 remained missing. Many records also lacked opening hours. An AI assistant cannot tell someone when to visit if the source doesn't include that information."
+        },
+        {
+          "type": "heading",
+          "text": "The intervention: connect questions to trusted data"
+        },
+        {
+          "type": "paragraph",
+          "text": "At the hackathon, volunteers built an MCP (model context protocol) server that connects an AI assistant to the federated welfare data pool. Rather than relying on a general web search, the assistant calls tools that query the available service data. The team demonstrated nearby-service searches, facility counts, and a report identifying gaps in provider records."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the addiction-support demonstration, the assistant returned relevant facilities, along with available contact details and opening hours. When the team added a wheelchair requirement, the agent used an accessibility field in the dataset and returned a different, marked-accessible option. A second demonstration calculated service sites per 10,000 residents in Frankfurt. A third identified missing information in records and suggested fields to address first."
+        },
+        {
+          "type": "paragraph",
+          "text": "These demonstrations suggest two paths to value. A person seeking help could ask a question in ordinary language. A professional could use the same underlying data to find services, examine coverage, or identify records that need repair. The professional use case may offer an imminent opportunity: team members described business intelligence and data-gap analysis as a potential quick win, while a public-facing assistant would require more setup and outreach."
+        },
+        {
+          "type": "paragraph",
+          "text": "The prototype also exposed risks that funding must address. In a live test about rent in Berlin, the assistant offered legal advice before surfacing practical counseling resources. A locally hosted model returned services outside the requested city. The team had a benchmarking pipeline, but had not run it on the latest version. Those observations make testing a necessary part of deployment, not an optional finishing step."
+        },
+        {
+          "type": "heading",
+          "text": "The next phase: make the service dependable"
+        },
+        {
+          "type": "paragraph",
+          "text": "A funded first phase would focus on the information beneath the interface. Participating data providers would identify the fields essential to a useful referral, then prioritize missing phone numbers, email addresses, opening hours, and accessibility details. They would define who can correct records and how corrections reach the shared pool. This is proposed work; the hackathon did not establish a complete data-maintenance process."
+        },
+        {
+          "type": "paragraph",
+          "text": "The project would then test representative questions against the underlying records. Tests should check whether the assistant selects the appropriate search tool, respects location and accessibility filters, presents contact details accurately, and acknowledges missing information. They should also examine when the assistant answers without using the service data, as happened during some live prompts."
+        },
+        {
+          "type": "paragraph",
+          "text": "Next, partners could pilot an interface with professionals who already help people navigate services. That pilot would reveal whether the tool fits their work and where human review remains essential. A public-facing version could follow only after usability and safety testing. The team noted that people in need cannot reasonably be expected to install or configure an MCP connection themselves; any consumer service would need a simpler way to access it."
+        },
+        {
+          "type": "paragraph",
+          "text": "A practical funding period could begin with data assessment and record improvements, move into model and tool-call evaluation, and end with a limited professional pilot. Partners would use what they learn to decide whether a broader public service is warranted. The sequence leaves room to change course if answers remain unreliable."
+        },
+        {
+          "type": "heading",
+          "text": "What a pilot would measure"
+        },
+        {
+          "type": "paragraph",
+          "text": "The hackathon demonstrated working examples. It did not establish that people obtained services faster, that providers received more appropriate referrals, or that a deployed assistant performs consistently. A grant-funded evaluation would explore these possibilities."
+        },
+        {
+          "type": "paragraph",
+          "text": "Proposed measures include the percentage of records with usable contact, hours, and accessibility fields; the accuracy of answers against source records; and the rate at which the assistant follows stated location and accessibility needs. In a professional pilot, partners could measure time to identify a suitable service and document when staff must correct an answer. User interviews could explain what those numbers miss."
+        },
+        {
+          "type": "paragraph",
+          "text": "The goal is a referral process that is easier to navigate because its information is maintained and its answers are tested. Technology should reduce uncertainty for someone seeking help, not hide uncertainty behind a confident response."
+        },
+        {
+          "type": "heading",
+          "text": "The funder’s role"
+        },
+        {
+          "type": "paragraph",
+          "text": "A grantmaker focused on equitable access to care can be the catalyst between a successful demonstration and a trustworthy service. Funding would support the less visible work that determines impact: data stewardship, evaluation, professional testing, and an interface people can use."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a funder serving Germany, this is an opportunity to strengthen the value of welfare data that organizations have already brought together. The partnership would not purchase a chatbot and assume the problem is solved. It would help providers learn whether this approach can connect people to appropriate services; and establish the evidence needed before scaling it."
+        }
+      ]
     },
     {
       "id": "http-archive",
       "tint": "blue",
       "kicker": "Digital inclusion",
-      "title": "Making the Web Work Better for Nonprofits: What 10 Websites Taught Us",
-      "dek": "Volunteers used public web data to find why nonprofit pages load slowly for people on older phones.",
+      "title": "What 10 Nonprofit Websites Taught Us About Slow Pages",
+      "dek": "Volunteers analyzed ten nonprofit websites and found that large images were a common source of slow page loads.",
       "image": "",
       "imageAlt": "",
       "partners": [
@@ -115,11 +486,216 @@
           "label": "nonprofit websites examined"
         }
       ],
-      "challenge": "Access can fail before help begins. Heavy pages are hard to open on an older phone or a slow connection, and small nonprofits rarely have staff who can diagnose the problem.",
-      "built": "Using HTTP Archive data in Google BigQuery, volunteers analyzed page weight, a widely shared PHP vulnerability claim, and websites that block AI crawlers. One volunteer found image size was a common cause of slow loading on ten nonprofit sites and proposed compression and format changes to test.",
-      "outcome": "The team found that blocking of AI crawlers such as GPTBot and ClaudeBot had doubled since 2024, and that about half of tracked sites ran PHP. These are findings, not proof that nonprofit pages became faster.",
-      "measure": "Next measures for a pilot: page weight, image weight and load time before and after fixes, and how many sites keep the fixes.",
-      "link": null
+      "slug": "nonprofit-website-performance",
+      "description": "Volunteers found that large images were a common source of slow pages across ten nonprofit websites. See the analysis and the fixes they proposed to test.",
+      "body": [
+        {
+          "type": "heading",
+          "text": "The problem: access can fail before help begins"
+        },
+        {
+          "type": "paragraph",
+          "text": "Imagine someone trying to open a nonprofit’s service page on an older phone or a slow connection. The page may hold exactly the information they need. Yet oversized images can make it harder to load and use."
+        },
+        {
+          "type": "paragraph",
+          "text": "This is an illustrative scenario, not a documented account of a website visitor. It describes the access concern explored by volunteers analyzing page weight during the hackathon. The team also examined web security and signals of generative AI’s changing relationship with websites."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a nonprofit, a website is not merely a brochure. It can be a route to services, participation, or donations. The presenters discussed how heavy pages may create barriers for people with limited bandwidth or older hardware. They also noted that smaller organizations compete for online attention against groups with greater technical capacity."
+        },
+        {
+          "type": "paragraph",
+          "text": "Smaller organizations may not have staff who can analyze large web datasets or diagnose performance problems. That creates a gap between evidence about the web and changes a nonprofit can make. The HTTP Archive challenge explored whether publicly available data could help close it."
+        },
+        {
+          "type": "heading",
+          "text": "The intervention: turn web data into useful action"
+        },
+        {
+          "type": "paragraph",
+          "text": "Over the hackathon weekend, volunteers pursued three lines of analysis using HTTP Archive data: a recent PHP vulnerability, generative AI’s footprint, and page weight. They queried archive data through Google BigQuery and explored using an MCP connection to ask questions in natural language. A presenter described that approach as lowering the barrier to working with a complex dataset."
+        },
+        {
+          "type": "paragraph",
+          "text": "The page-weight work offers a direct starting point for nonprofit partners. One volunteer reported that images accounted for 76% of the data loaded in the sites examined in that analysis. Another looked at ten nonprofit websites and found image size or weight to be a common cause of longer loading. She proposed image compression and format changes as improvements to test."
+        },
+        {
+          "type": "paragraph",
+          "text": "The team also used the archive to examine a widely circulated claim that a PHP vulnerability affected 70% of the internet. Its analysis found that about half of the tracked websites in the dataset ran PHP. The presenter proposed short public posts to put evidence into that discussion. The archive finding does not, by itself, establish the proportion of the entire internet affected by the vulnerability. Any public claim would need careful checking of definitions, methods, and scope."
+        },
+        {
+          "type": "paragraph",
+          "text": "In a third thread, volunteers examined website rules that block AI crawlers. Their presentation reported that blocking of bots such as GPT Bot and Claude Bot had doubled from 2024. This was framed as one observable response to generative AI, rather than a direct count of AI-generated content on the web."
+        },
+        {
+          "type": "heading",
+          "text": "The next phase: a web-health pilot"
+        },
+        {
+          "type": "paragraph",
+          "text": "A grant could turn the weekend’s analyses into a defined pilot. First, the project would confirm baseline measures on each site and identify which page elements cause the most avoidable weight. Staff and volunteers would review the findings with each organization before proposing changes. That review matters: images may serve a purpose, and a recommendation should fit the organization’s audience and site."
+        },
+        {
+          "type": "paragraph",
+          "text": "Second, the project would help participating organizations test practical fixes. These might include compressing images or changing formats, as the hackathon presenters suggested. The team would compare pages before and after each change, checking both performance and whether important content remains clear. This would move the work from a general observation about large images to documented improvements on specific nonprofit sites."
+        },
+        {
+          "type": "paragraph",
+          "text": "Third, the project could publish plain-language guidance drawn from the pilot. Guidance should show organizations how to identify a problem, assess a proposed fix, and maintain improvements when they add content. The team could also develop a separate, carefully reviewed public-interest analysis track. The suggested PHP posts would be an initial candidate, provided the underlying claims withstand further verification."
+        },
+        {
+          "type": "paragraph",
+          "text": "A later phase might explore a product that makes parts of HTTP Archive data more understandable to non-specialists. During the closing discussion, participants considered ways to make web infrastructure more visible and useful to people outside the field. Such a product should follow demonstrated demand, rather than distract from the immediate nonprofit pilot."
+        },
+        {
+          "type": "heading",
+          "text": "What a pilot would measure"
+        },
+        {
+          "type": "paragraph",
+          "text": "The hackathon produced analyses and recommendations. It did not establish that nonprofit pages became faster, that more people reached services, or that donations increased. A funded pilot should measure changes it can substantiate and avoid claiming downstream outcomes without evidence."
+        },
+        {
+          "type": "paragraph",
+          "text": "Proposed measures include page weight, image weight, and loading performance before and after changes. The project could count how many participating sites adopt and maintain fixes. Testing on older devices and constrained connections would provide stronger evidence about usability than a performance score alone. Conversations with site users could reveal whether they can find and use the information they came for."
+        },
+        {
+          "type": "paragraph",
+          "text": "For public-interest research, the project should document its queries, definitions, and limitations. Success would mean producing findings that others can assess; not simply generating attention for a striking statistic."
+        },
+        {
+          "type": "paragraph",
+          "text": "The desired transformation is modest but meaningful. More nonprofit pages would work well for the people trying to use them. More organizations would understand which technical changes are worth making. More public discussion about the web would rest on clearly explained evidence."
+        },
+        {
+          "type": "heading",
+          "text": "What funders could support"
+        },
+        {
+          "type": "paragraph",
+          "text": "A community committed to digital inclusion or strong civic infrastructure can connect analysis with implementation. The grant would give smaller nonprofits access to measurement, practical support, and follow-through that a hackathon cannot provide."
+        },
+        {
+          "type": "paragraph",
+          "text": "For supporting organizations with limited technical resources, the partnership offers a way to strengthen an existing point of contact with the public. It also supports responsible research into the infrastructure those organizations depend on. The investment would not assume that every finding warrants a new product. It would test where better evidence and small, achievable improvements make the greatest difference."
+        }
+      ]
+    },
+    {
+      "id": "kavi-empower",
+      "tint": "blue",
+      "kicker": "Community safety and service navigation",
+      "title": "EMPOWER with KAVI: Building a Referral Map for Brooklyn Caseworkers",
+      "dek": "A volunteer-built prototype showed how caseworkers could search resource listings by service, audience, and location instead of looking across PDF sections.",
+      "image": "",
+      "imageAlt": "",
+      "partners": [
+        "Kings Against Violence Initiative (KAVI)"
+      ],
+      "stats": [
+        {
+          "value": "40+",
+          "label": "organizations in NYC’s Crisis Management System, per the project team"
+        },
+        {
+          "value": "3",
+          "label": "ways to search: service, audience, location"
+        }
+      ],
+      "slug": "kavi-empower",
+      "description": "Kings Against Violence Initiative and Data Diplomats demonstrated EMPOWER, a searchable resource-map prototype for Brooklyn caseworkers.",
+      "body": [
+        {
+          "type": "heading",
+          "text": "The problem: one person, more than one need"
+        },
+        {
+          "type": "paragraph",
+          "text": "Imagine a 22-year-old Brooklyn resident recovering from a gunshot injury. They want mental health support and a path into employment. Because travel is difficult, a useful referral must also be reachable."
+        },
+        {
+          "type": "paragraph",
+          "text": "This is the illustrative case used in the hackathon demonstration, not a documented client story. It captures the challenge facing a caseworker: finding a resource that fits several needs at once, rather than handing someone a list and asking them to sort it out."
+        },
+        {
+          "type": "paragraph",
+          "text": "Kings Against Violence Initiative, or KAVI, brought that challenge to the hackathon. Organizations in New York City’s Crisis Management System use the New York Public Library Connections Guide to find resources. The guide is distributed as a physical book and a digital PDF. Those formats contain information, but a caseworker must search across sections, compare descriptions, and check addresses to find options for a client with overlapping needs."
+        },
+        {
+          "type": "paragraph",
+          "text": "A referral also depends on trust in the underlying records. If an organization is missing, mislabeled, or out of date, a polished search screen cannot fix the problem. The KAVI team recognized this during the build: improving the data and clarifying its source were necessary steps before broader deployment."
+        },
+        {
+          "type": "heading",
+          "text": "The intervention: search by the way caseworkers work"
+        },
+        {
+          "type": "paragraph",
+          "text": "KAVI’s volunteer team initially considered mapping the guide’s resources. After discussing what would be most useful, they built a search platform with a map view. Users can filter by service type, target audience, and location. The prototype also displays in-person, phone, and online resources, allowing a search to include options that are not tied to a nearby address."
+        },
+        {
+          "type": "paragraph",
+          "text": "To build it, volunteers worked from the PDF and contributed CSV data. They cleaned and annotated records, used New York City GeoSearch to add location information, and loaded the resulting data into Supabase. The team used Claude during data cleaning, search-platform development, and the definition of search criteria. Those steps produced a prototype; not a verified, continuously maintained directory."
+        },
+        {
+          "type": "paragraph",
+          "text": "In the demonstration, a search for a Brooklyn youth needing employment and mental health support surfaced a program for young adults ages 12 to 27. Its listing included paid internships and mental health counseling. The presenter could review it in a results list and on a map. The demo showed how one search might replace several passes through a PDF; it did not measure how the tool would perform in everyday casework."
+        },
+        {
+          "type": "heading",
+          "text": "The next phase: verify before scaling"
+        },
+        {
+          "type": "paragraph",
+          "text": "The first funded task would be to establish a dependable source of truth. The team encountered information spread across the guide and CSV files. They proposed unifying the sources and pipeline, with the PDF serving as the starting point for a clearer update process. Partners would need to determine who owns corrections, how new resources enter the directory, and how often listings are checked."
+        },
+        {
+          "type": "paragraph",
+          "text": "The second task would bring caseworkers and other domain experts into the design. Volunteers made assumptions about how to label resources so they could be searched. Before deployment, practitioners should review example records and test whether the categories reflect the questions they ask during intake. A search that looks sensible to a developer may still miss the distinction a caseworker needs."
+        },
+        {
+          "type": "paragraph",
+          "text": "A limited pilot could then test the tool within participating organizations’ workflows. Staff could search for real referral needs, check the results against their judgment, and flag inaccurate or missing listings. Partners could assess whether a separate resident-facing experience is appropriate. The team discussed distinct views for professionals and community members because they may need different information and ways to search."
+        },
+        {
+          "type": "paragraph",
+          "text": "Later development could address travel time rather than distance alone, taking transportation and mobility into account. It could also explore how to prioritize one organization meeting several needs. Client profiles might support handoffs between organizations, but the team identified personal-information and security questions that would need careful resolution first. Natural-language search was raised as another possible layer, not a requirement for the initial pilot."
+        },
+        {
+          "type": "heading",
+          "text": "What a pilot would measure"
+        },
+        {
+          "type": "paragraph",
+          "text": "The prototype is a credible starting point, but its impact has not yet been established. The team has not reported a measured reduction in referral time, an increase in successful service connections, or a deployment cost. A funded pilot should test those questions rather than present anticipated benefits as results."
+        },
+        {
+          "type": "paragraph",
+          "text": "Proposed measures include the percentage of listings verified with providers, the number of missing or inaccurate records corrected, and the time caseworkers need to find options for clients with multiple needs. Staff could record whether results fit eligibility, location, and service requirements. Follow-up with participating organizations could help determine whether a suggested referral was usable, subject to appropriate consent and privacy protections."
+        },
+        {
+          "type": "paragraph",
+          "text": "The intended change is practical: a caseworker should spend less time navigating documents and more time discussing appropriate options with a client. The resident in the illustrative scenario should receive a referral shaped by their circumstances, not just by which PDF entry was easiest to find."
+        },
+        {
+          "type": "heading",
+          "text": "What funders could support"
+        },
+        {
+          "type": "paragraph",
+          "text": "A New York funder focused on community safety, youth wellbeing, or access to opportunity could bridge the gap between a volunteer-built prototype and a maintained referral tool. Funding would pay for data stewardship, practitioner validation, pilot testing, and decisions about long-term ownership."
+        },
+        {
+          "type": "paragraph",
+          "text": "That ownership matters. KAVI’s stakeholder described a Crisis Management System spanning more than 40 organizations and moving between city agencies over time. The project’s motivation includes giving organizations a stronger data foundation despite shifts in public investment."
+        },
+        {
+          "type": "paragraph",
+          "text": "The aim is to give people and their caseworkers useful information when they need it most. EMPOWER shows how that could work. A pilot can test whether it does."
+        }
+      ]
     }
   ],
   "faqs": [
@@ -137,7 +713,7 @@
     },
     {
       "q": "How can my nonprofit work with Data Diplomats?",
-      "a": "Book a free call. We will tell you whether a hackathon, a pro bono build or a paid project fits what your organization needs."
+      "a": "Tell us about your project in our pro bono intake form, or book a call to discuss whether a hackathon, pro bono build, or paid project fits."
     }
   ]
 }

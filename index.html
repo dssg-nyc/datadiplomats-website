@@ -90,7 +90,13 @@
         var link = event.target.closest && event.target.closest('a[href]');
         if (!link || typeof window.gtag !== 'function') return;
         if (!readAdvertisingConsent()) return;
-        if (/forms\.gle|docs\.google\.com\/forms/.test(link.href)) {
+        // Count the two application destinations only. Nonprofit inquiry links
+        // are measured separately and must never fire the volunteer Apply action.
+        var url = new URL(link.href);
+        var application = url.hostname === 'forms.gle' && url.pathname === '/wgRkfFC8ZSrMA7JU8';
+        var volunteer = url.hostname === 'docs.google.com' && url.pathname ===
+          '/forms/d/e/1FAIpQLSf8bvJdbx70NBQwizsA2UKAUiZ5AILtc7bWUH0KxOT_ej6MJw/viewform';
+        if (application || volunteer) {
           window.gtag('event', 'conversion', {
             send_to: 'AW-18527015092/Qx8ICPnR27MdELShr4JF',
           });

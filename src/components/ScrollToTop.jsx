@@ -7,7 +7,7 @@ const ScrollToTop = () => {
 
   useEffect(() => {
     if (!hash) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       return undefined;
     }
     // Wait a tick so the target page has rendered its sections.

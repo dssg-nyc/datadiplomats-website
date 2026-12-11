@@ -1,15 +1,40 @@
-// GitHub Pages serves a missing path as 404.html with a real 404 status,
-// which search engines will not index. Give every real route its own static
-// copy of the app shell so deep links answer 200; the React router renders
-// the right page from the path. Unknown paths still fall to 404.html.
-import { copyFileSync, mkdirSync } from 'node:fs';
+// GitHub Pages serves a missing path as a real 404. Emit files for known
+// deep links. Impact Stories also get visible HTML and unique metadata before JS.
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createServer } from 'vite';
+import { IMPACT_INDEX, SITE_URL, impactStoryPath } from '../src/data/impactRoutes.js';
 
-const ROUTES = ['workshops', 'research', 'apps', 'partner', 'impact-stories', 'give', 'privacy', 'cookies', 'ai-policy'];
-
+const ROUTES = ['workshops', 'research', 'apps', 'partner', 'give', 'privacy', 'cookies', 'ai-policy'];
 for (const route of ROUTES) {
   const dir = join('dist', route);
   mkdirSync(dir, { recursive: true });
   copyFileSync(join('dist', 'index.html'), join(dir, 'index.html'));
 }
-console.log(`Wrote route pages: ${ROUTES.join(', ')}`);
+
+const data = JSON.parse(readFileSync('src/data/impactnarratives.json', 'utf8'));
+const impactPaths = [IMPACT_INDEX, ...data.stories.map(({ slug }) => impactStoryPath(slug))];
+const shell = readFileSync('dist/index.html', 'utf8');
+const impactShell = shell
+  .replace(/\s*<title>[^<]*<\/title>/, '')
+  .replace(/\s*<meta (?:name="(?:description|twitter:[^"]*)"|property="og:(?!site_name)[^"]*")[^>]*>/g, '');
+const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
+try {
+  const { renderImpactPage } = await vite.ssrLoadModule('/scripts/render-impact-pages.jsx');
+  for (const path of impactPaths) {
+    const { head, markup } = renderImpactPage(path);
+    const dir = join('dist', path.slice(1));
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'index.html'), impactShell
+      .replace('</head>', () => `${head}\n  </head>`)
+      .replace('<div id="root"></div>', () => `<div id="root" data-impact-static>${markup}</div>`));
+  }
+} finally {
+  await vite.close();
+}
+
+const sitemapPath = 'dist/sitemap.xml';
+const sitemap = readFileSync(sitemapPath, 'utf8');
+const articles = impactPaths.slice(1).map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`).join('\n');
+writeFileSync(sitemapPath, sitemap.replace('</urlset>', `${articles}\n</urlset>`));
+console.log(`Wrote static route pages: ${[...ROUTES, ...impactPaths].join(', ')}`);

@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import './ImpactStories.css';
 import Seo from './Seo';
@@ -6,7 +7,7 @@ import narratives from '../data/impactnarratives.json';
 import tools from '../data/impactstories.json';
 import siteProperties from '../data/siteproperties.json';
 
-const SITE_URL = 'https://www.datadiplomats.org';
+import { IMPACT_INDEX, SITE_URL, impactStoryPath } from '../data/impactRoutes';
 const TINTS = ['blue', 'orange', 'green'];
 
 const jsonLd = {
@@ -27,7 +28,7 @@ const jsonLd = {
           '@type': 'ListItem',
           position: index + 1,
           name: story.title,
-          url: `${SITE_URL}/impact-stories/#${story.id}`,
+          url: `${SITE_URL}${impactStoryPath(story.slug)}`,
         })),
       },
     },
@@ -43,39 +44,36 @@ const jsonLd = {
 };
 
 const ImpactStories = () => (
-  <div className="impact-page">
+  <main className="impact-page">
     <Seo
       title="Impact Stories: Nonprofit Impact, Pro Bono Tech and Outcomes - Data Diplomats"
       description="Nonprofit impact stories from Data Diplomats: pro bono AI and data projects with Families for Safe Streets, G.I.V.E. Inc. and more. See the problem, the build, the outcome so far and how we measure it."
       type="website"
+      canonicalPath={IMPACT_INDEX}
       name="Impact Stories"
       image={`${SITE_URL}/images/impact/stop-super-speeders.webp`}
     />
-    <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+    <Helmet>
+      <script type="application/ld+json">{JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
+    </Helmet>
 
     <PageIntro eyebrow="Impact stories" title={<>Nonprofit impact, <em>shown with evidence.</em></>}>
-      Pro bono AI and data projects built with New York nonprofits. Each story names the problem, what
+      Pro bono AI and data projects built with nonprofits and community partners. Each story names the problem, what
       volunteers built, the outcome so far, and how we will measure what comes next.
     </PageIntro>
 
-    <nav className="impact-jump" aria-label="Jump to a story">
-      {narratives.stories.map((story) => (
-        <a key={story.id} href={`#${story.id}`}>{story.kicker}</a>
-      ))}
-      <a href="#tools">Open-source tools</a>
-    </nav>
 
     <section className="impact-stories" aria-label="Impact stories">
       {narratives.stories.map((story) => (
-        <article key={story.id} id={story.id} className={`impact-story paper-card accent-${story.tint}`}>
-          {story.image ? (
+        <article key={story.id} id={story.id} className={`impact-story paper-card accent-${story.tint}${story.image ? ' impact-feature' : ''}`}>
+          {story.image && (
             <div className="impact-story-image">
-              <img src={story.image} alt={story.imageAlt} loading="lazy" />
+              <img src={story.image} alt={story.imageAlt} loading={story === narratives.stories[0] ? 'eager' : 'lazy'} />
             </div>
-          ) : null}
+          )}
           <div className="impact-story-body">
             <span className={`impact-kicker tint-${story.tint}`}>{story.kicker}</span>
-            <h2 className="impact-story-title">{story.title}</h2>
+            <h2 className="impact-story-title"><Link to={impactStoryPath(story.slug)}>{story.title}</Link></h2>
             <p className="impact-dek">{story.dek}</p>
 
             <ul className="impact-stats">
@@ -87,19 +85,10 @@ const ImpactStories = () => (
               ))}
             </ul>
 
-            <dl className="impact-facts">
-              <div><dt>The problem</dt><dd>{story.challenge}</dd></div>
-              <div><dt>What we built</dt><dd>{story.built}</dd></div>
-              <div><dt>Outcome so far</dt><dd>{story.outcome}</dd></div>
-              <div><dt>How we will measure impact</dt><dd>{story.measure}</dd></div>
-            </dl>
-
             <p className="impact-partners">With {story.partners.join(', ')}</p>
-            {story.link ? (
-              <a className="impact-link" href={story.link.href} target="_blank" rel="noopener noreferrer">
-                {story.link.label} →
-              </a>
-            ) : null}
+            <Link className="impact-link" to={impactStoryPath(story.slug)} aria-label={`Read story: ${story.title}`}>
+              Read the impact story <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </article>
       ))}
@@ -154,7 +143,7 @@ const ImpactStories = () => (
         </a>
       </div>
     </section>
-  </div>
+  </main>
 );
 
 export default ImpactStories;

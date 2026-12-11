@@ -32,7 +32,7 @@ const Header = () => {
     setOpenDropdown(null);
   }, []);
 
-  const isWorkActive = OUR_WORK_LINKS.some(({ to }) => location.pathname === to);
+  const isWorkActive = OUR_WORK_LINKS.some(({ to }) => location.pathname === to || location.pathname.startsWith(`${to}/`));
 
   useEffect(() => {
     const handleScroll = () => {
