@@ -375,7 +375,7 @@ const DataDiplomats = () => {
           <div className="academy-preview-player">
             <div className="academy-graphic">
               <svg className="academy-svg" viewBox="47 61 986 1090" role="img"
-                aria-label="Three overlapping disciplines: Social Entrepreneurship (Business), Human-Centered AI (Engineering), and Social Impact Analytics (Science). Outside callouts point to the circles and their overlaps. The overlaps light up in turn.">
+                aria-label="Three overlapping disciplines: Social Entrepreneurship (Business), Human-Centered AI (Engineering), and Social Impact Analytics (Science). Outside callouts point to the circles and their overlaps.">
                 <defs>
                   <filter id="acGlow" x="-60%" y="-60%" width="220%" height="220%">
                     <feGaussianBlur stdDeviation="16" />
@@ -440,7 +440,6 @@ const DataDiplomats = () => {
                 </g>
               </svg>
             </div>
-            <p id="academy-preview-caption" className="academy-graphic-note">The overlapping regions light up in turn.</p>
           </div>
         </div>
       </section>

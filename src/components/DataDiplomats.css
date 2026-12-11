@@ -1253,7 +1253,8 @@
   }
 }
 
-.academy-preview {
+.academy-preview.dd-section {
+  padding-block: clamp(2rem, 5vw, 4.5rem);
   border-block: 1px solid var(--surface-border);
   background: var(--surface);
 }
@@ -1329,7 +1330,7 @@
   .academy-svg .ac-lens,
   .academy-svg .ac-dots circle { animation: none; }
 }
-.academy-graphic-note { margin: .55rem 0 0; font-size: .875rem; color: var(--gray-700); }
+.academy-preview + .dd-partner-logos { padding-block-start: clamp(1.5rem, 3.5vw, 3rem); }
 @media (max-width: 780px) {
   .academy-preview-wrap { grid-template-columns: minmax(0, 1fr); }
 }
