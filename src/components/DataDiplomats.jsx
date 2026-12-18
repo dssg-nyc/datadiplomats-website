@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import './DataDiplomats.css';
 import diplomatsData from '../data/diplomats.json';
@@ -211,6 +212,85 @@ const Duotone = ({ src, alt = '', tint, className = '', zoom, loading }) => (
   </span>
 );
 
+const REPORT_PATH = '/impact-report/2026/';
+const HERO_ROTATION_MS = 5000;
+const MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+const HeroFeature = () => {
+  const [showReport, setShowReport] = useState(true);
+  const [autoRotate, setAutoRotate] = useState(
+    () => typeof window === 'undefined' || !window.matchMedia(MOTION_QUERY).matches,
+  );
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+
+  useEffect(() => {
+    const preference = window.matchMedia(MOTION_QUERY);
+    const pauseForReducedMotion = (event) => {
+      if (event.matches) setAutoRotate(false);
+    };
+    preference.addEventListener('change', pauseForReducedMotion);
+    return () => preference.removeEventListener('change', pauseForReducedMotion);
+  }, []);
+
+  useEffect(() => {
+    if (!autoRotate || hovered || focused) return undefined;
+    const timer = window.setTimeout(() => setShowReport(!showReport), HERO_ROTATION_MS);
+    return () => window.clearTimeout(timer);
+  }, [autoRotate, hovered, focused, showReport]);
+
+  return (
+    <div
+      role="region"
+      className="dd-home-rotation"
+      aria-label="Impact report and cohort portraits"
+      onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(true); }}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
+    >
+      <div className="dd-home-rotation-slides">
+        <div className="dd-home-rotation-slide dd-home-rotation-report" aria-hidden={!showReport}>
+          <img src="/images/impact/speeders-team-work.webp" alt="" />
+          <div className="dd-home-rotation-cover">
+            <p>2026 impact report</p>
+            <h2>Built With Communities</h2>
+          </div>
+        </div>
+        <div className="dd-home-rotation-slide dd-portrait-grid" aria-hidden={showReport}>
+          {HERO_PORTRAITS.map(({ name, tint }) => {
+            const member = findMember(name);
+            if (!member) return null;
+            return (
+              <Duotone
+                key={name}
+                className="dd-portrait"
+                src={member.image}
+                alt={`${member.name}, Data Diplomat`}
+                tint={tint}
+                zoom={member.photoZoom}
+              />
+            );
+          })}
+        </div>
+      </div>
+      <div className="dd-home-rotation-bar">
+        <a className="dd-home-rotation-link" href={REPORT_PATH}>Read the impact report <span aria-hidden="true">→</span></a>
+        <div className="dd-home-rotation-controls">
+          <button type="button" onClick={() => setShowReport(!showReport)}>
+            {showReport ? 'Show portraits' : 'Show report cover'}
+          </button>
+          <button type="button" onClick={() => setAutoRotate(!autoRotate)}>
+            {autoRotate ? 'Pause' : 'Play'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const RoleChip = ({ role }) => (
   <span className={`dd-chip${role.fill ? ` dd-chip-${role.fill}` : ''}`}>{role.label}</span>
 );
@@ -330,22 +410,7 @@ const DataDiplomats = () => {
           </div>
 
           <div className="dd-hero-media">
-            <div className="dd-portrait-grid">
-              {HERO_PORTRAITS.map(({ name, tint }) => {
-                const member = findMember(name);
-                if (!member) return null;
-                return (
-                  <Duotone
-                    key={name}
-                    className="dd-portrait"
-                    src={member.image}
-                    alt={`${member.name}, Data Diplomat`}
-                    tint={tint}
-                    zoom={member.photoZoom}
-                  />
-                );
-              })}
-            </div>
+            <HeroFeature />
             {/* Swap for a Cohort 3 group photo once there is one. */}
             <figure className="dd-group-photo">
               <Duotone
