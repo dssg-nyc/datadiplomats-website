@@ -1086,39 +1086,30 @@
       .ir-smallstats div {
         font-size: 12px;
       }
-      .ir-story-topic {
-        display: grid;
-        place-items: center;
-        min-height: 220px;
-        background: var(--ir-paper);
-        padding: 20px;
-        text-align: center;
-      }
-      .ir-story-topic p {
-        color: var(--ir-muted);
-        font-size: inherit;
-        max-width: 24ch;
-      }
-      .ir-story-topic strong {
-        font: 700 clamp(26px, 4vw, 41px)/1.1 var(--ir-display);
-        color: var(--ir-navy);
-      }
-      .ir-story-topic span {
-        display: block;
-        margin-top: 7px;
-      }
-      .ir-app-type {
-        display: grid;
-        aspect-ratio: 16/9;
-        place-items: center;
+      .ir-map-photo {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
         background: var(--ir-pale);
-        text-align: center;
-        padding: 6px;
-        color: var(--ir-navy);
+      }
+      .ir-map-photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .ir-map-photo figcaption {
+        padding: 9px 12px;
+        color: white;
+        background: var(--ir-dark);
         font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
+        font-weight: 580;
+      }
+      .ir-app-grid .ir-map-thumb {
+        height: auto;
+        object-fit: contain;
+        object-position: center;
+        background: var(--ir-pale);
       }
       @media (min-width: 700px) {
         .ir-smallstats {
@@ -1152,12 +1143,6 @@
         }
         .ir-cover-foot {
           gap: 8px;
-        }
-        .ir-story-topic {
-          min-height: 160px;
-        }
-        .ir-app-type {
-          width: min(100%, 150px);
         }
         .ir-smallstats {
           grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1796,12 +1781,15 @@
         </header>
         <div class="ir-story-rows">
           <article class="ir-story-row">
-            <div aria-hidden="true" class="ir-story-topic">
-              <div>
-                <strong>Search by</strong
-                ><span>Service · Audience · Location</span>
-              </div>
-            </div>
+            <figure class="ir-map-photo">
+              <img
+                src="./empower-resource-map.webp"
+                alt="EMPOWER map with colored pins marking community resources across New York City"
+                width="1280"
+                height="400"
+              />
+              <figcaption>EMPOWER resource map · Screenshot</figcaption>
+            </figure>
             <div class="ir-story-panel">
               <p class="ir-kicker">Brooklyn · Community referrals</p>
               <h3>From a printed guide to a searchable referral map</h3>
@@ -1954,9 +1942,14 @@
             </p>
           </article>
           <article>
-            <div aria-hidden="true" class="ir-app-type">
-              Community resource map
-            </div>
+            <img
+              alt=""
+              class="ir-map-thumb"
+              decoding="async"
+              src="./empower-resource-map.webp"
+              width="1280"
+              height="400"
+            />
             <h3>EMPOWER</h3>
             <p>
               Searchable NYC map of housing, health, reentry and other community
