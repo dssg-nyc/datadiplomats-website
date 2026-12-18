@@ -1,0 +1,2007 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>2026 Impact Report | Data Diplomats for Nonprofits</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Playfair+Display:wght@700&display=swap");
+      .ir-edition {
+        --ir-navy: #0b254d;
+        --ir-dark: #0a1b34;
+        --ir-ink: #172e4e;
+        --ir-muted: #445572;
+        --ir-orange: #ed7d32;
+        --ir-orange-soft: #ffb97c;
+        --ir-paper: #f8f2e9;
+        --ir-pale: #e8eef4;
+        --ir-white: #fff;
+        --ir-rule: #dce2eb;
+        --ir-display: Georgia, serif;
+        color: var(--ir-ink);
+        font:
+          400 16px/1.5 system-ui,
+          sans-serif;
+        min-width: 0;
+      }
+      .ir-edition * {
+        box-sizing: border-box;
+      }
+      .ir-edition h1,
+      .ir-edition h2,
+      .ir-edition h3,
+      .ir-edition p,
+      .ir-edition figure {
+        margin: 0;
+      }
+      .ir-edition a {
+        color: inherit;
+        text-underline-offset: 3px;
+        font-weight: 650;
+      }
+      .ir-edition a:focus-visible,
+      .ir-edition summary:focus-visible,
+      .ir-point:focus-visible {
+        outline: 3px solid #c35412;
+        outline-offset: 3px;
+      }
+      .ir-edition h1,
+      .ir-edition h2 {
+        font-family: var(--ir-display);
+        font-weight: 700;
+        letter-spacing: -0.044em;
+        line-height: 0.99;
+      }
+      .ir-edition h3 {
+        line-height: 1.16;
+        letter-spacing: -0.022em;
+        font-weight: 750;
+        font-size: clamp(21px, 2.6vw, 28px);
+      }
+      .ir-edition p + p {
+        margin-top: 11px;
+      }
+      .ir-band {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 5px 15px;
+        padding: 0 0 12px;
+        border-bottom: 1px solid var(--ir-rule);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+      .ir-band a {
+        display: none;
+      }
+      .ir-spread {
+        padding: 38px 0;
+        border-bottom: 1px solid var(--ir-rule);
+      }
+      .ir-intro {
+        padding-top: 25px;
+        display: grid;
+        align-items: stretch;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+      .ir-cover-text {
+        padding: 26px 20px;
+        background: var(--ir-paper);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .ir-cover-text:before,
+      .ir-section-title:before {
+        content: "";
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 50px;
+        height: 5px;
+        background: var(--ir-orange);
+      }
+      .ir-cover-text h1 {
+        font-size: clamp(37px, 6.4vw, 78px);
+        max-width: 10ch;
+        margin: 12px 0 14px;
+      }
+      .ir-kicker {
+        font-size: 11px !important;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #934406;
+        line-height: 1.25;
+        margin-bottom: 7px !important;
+      }
+      .ir-lead {
+        font-size: clamp(15px, 1.65vw, 19px);
+        line-height: 1.38;
+        color: var(--ir-muted);
+        max-width: 62ch;
+      }
+      .ir-date {
+        font-size: 12px;
+        color: var(--ir-muted);
+        font-weight: 650;
+      }
+      .ir-cover-foot {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding: 20px 0 0;
+        grid-column: 1/-1;
+      }
+      .ir-cover-foot p {
+        color: var(--ir-muted);
+        max-width: 64ch;
+      }
+      .ir-smallstats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 118px), 1fr));
+        gap: 9px;
+      }
+      .ir-smallstats div {
+        min-width: 0;
+        border-top: 2px solid var(--ir-orange);
+        padding-top: 6px;
+        font-size: 11px;
+        font-weight: 650;
+        line-height: 1.32;
+        overflow-wrap: anywhere;
+      }
+      .ir-smallstats strong {
+        display: block;
+        font: 700 26px/1.2 var(--ir-display);
+      }
+      .ir-photo {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: var(--ir-dark);
+        color: white;
+        margin: 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+      }
+      .ir-photo > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 35%;
+        z-index: -2;
+      }
+      .ir-photo figcaption {
+        position: relative;
+        background: #0a1b34;
+        color: white;
+        padding: 9px 12px;
+        font-size: 11px;
+        font-weight: 580;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 3px 9px;
+        line-height: 1.33;
+      }
+      .ir-photo figcaption a {
+        color: #ffd0aa;
+      }
+      .ir-cover-photo {
+        min-height: 340px;
+      }
+      .ir-cover-photo > img {
+        object-position: 50% 28%;
+      }
+      .ir-section-title {
+        position: relative;
+        padding-top: 16px;
+        margin-bottom: 20px;
+      }
+      .ir-section-title h2 {
+        font-size: clamp(35px, 5.25vw, 64px);
+        max-width: 18ch;
+      }
+      .ir-split {
+        display: grid;
+        align-items: start;
+        gap: 20px;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ir-split > *,
+      .ir-schedule > * {
+        min-width: 0;
+      }
+      .ir-copy {
+        padding: 0;
+      }
+      .ir-copy h3 {
+        margin-bottom: 8px;
+      }
+      .ir-copy p {
+        color: var(--ir-muted);
+      }
+      .ir-pull {
+        background: var(--ir-paper);
+        border-left: 4px solid var(--ir-orange);
+        padding: 10px 13px;
+        margin: 16px 0 10px !important;
+        line-height: 1.4;
+      }
+      .ir-pull strong {
+        display: block;
+        color: var(--ir-navy);
+        font: 700 34px/1.04 var(--ir-display);
+        margin-bottom: 4px;
+      }
+      .ir-side-photo {
+        min-height: 330px;
+      }
+      .ir-nourish-photo > img {
+        object-position: 50% 16%;
+      }
+      .ir-demo-photo > img {
+        object-position: 50% 16%;
+      }
+      .ir-chart-card {
+        background: var(--ir-white);
+        border: 1px solid var(--ir-rule);
+        margin-top: 22px;
+      }
+      .ir-chart-card-flush {
+        margin-top: 0;
+      }
+      .ir-event-split {
+        margin-top: 24px;
+      }
+      .ir-plot-content {
+        padding: 14px 12px 8px;
+        min-width: 0;
+      }
+      .ir-plot-head {
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+      .ir-plot-head .ir-kicker {
+        color: #934406;
+      }
+      .ir-plot-head h3 {
+        font-size: clamp(17px, 2.25vw, 23px);
+      }
+      .ir-chart-current {
+        white-space: nowrap;
+        color: var(--ir-muted);
+        font-size: 11px;
+        font-weight: 650;
+        border-bottom: 1px solid #e5b48f;
+        padding-bottom: 3px;
+      }
+      .ir-chart-current strong {
+        font-size: 15px;
+        color: var(--ir-navy);
+      }
+      .ir-line {
+        display: block;
+        width: 100%;
+        max-height: 205px;
+        overflow: visible;
+      }
+      .ir-line text {
+        fill: var(--ir-muted);
+        font:
+          650 10px system-ui,
+          sans-serif;
+      }
+      .ir-gridline {
+        stroke: #d7dee9;
+        stroke-width: 0.8;
+      }
+      .ir-area {
+        fill: #ed7d32;
+        fill-opacity: 0.14;
+      }
+      .ir-series {
+        fill: none;
+        stroke: #c35412;
+        stroke-width: 2.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ir-dot {
+        fill: #ed7d32;
+        stroke: #fff;
+        stroke-width: 1.25;
+      }
+      .ir-hit {
+        fill: transparent;
+        cursor: pointer;
+      }
+      .ir-active .ir-dot {
+        fill: #0b254d;
+        stroke: #c35412;
+        stroke-width: 2.5;
+        r: 6;
+      }
+      .ir-plot-note {
+        font-size: 11px;
+        color: var(--ir-muted);
+        line-height: 1.2;
+      }
+      .ir-chart-data {
+        background: var(--ir-paper);
+        font-size: 13px;
+      }
+      .ir-chart-data summary {
+        font-weight: 750;
+        cursor: pointer;
+        min-height: 44px;
+        padding: 12px;
+        list-style-position: inside;
+      }
+      .ir-chart-data table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+      }
+      .ir-chart-data caption {
+        text-align: left;
+        padding: 5px 12px;
+        font-weight: 700;
+      }
+      .ir-chart-data td,
+      .ir-chart-data th {
+        padding: 4px 12px;
+        border-top: 1px solid var(--ir-rule);
+      }
+      .ir-chart-data tbody th {
+        font-weight: 500;
+      }
+      .ir-bars {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 4px;
+      }
+      .ir-bars li > div,
+      .ir-schedule-plot > div > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 1.3;
+      }
+      .ir-meter {
+        display: block;
+        width: 100%;
+        height: 5px;
+        background: #75819755;
+        margin: 3px 0 2px;
+        overflow: hidden;
+      }
+      .ir-meter > span {
+        display: block;
+        height: 100%;
+        background: var(--ir-orange);
+      }
+      .ir-schedule {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        background: var(--ir-pale);
+        padding: 15px;
+        margin-top: 17px;
+      }
+      .ir-schedule h3 {
+        font-size: 20px;
+        margin-bottom: 5px;
+      }
+      .ir-schedule p:not(.ir-kicker) {
+        font-size: 13px;
+        color: var(--ir-muted);
+      }
+      .ir-schedule-plot {
+        display: grid;
+        gap: 6px;
+        background: var(--ir-white);
+        border: 1px solid var(--ir-rule);
+        padding: 10px 12px;
+      }
+      .ir-schedule-plot .ir-meter > span {
+        background: #2a568d;
+      }
+      .ir-timeline-kicker {
+        margin: 0 0 2px !important;
+      }
+      .ir-timeline {
+        padding: 0;
+        margin: 6px 0 0;
+        list-style: none;
+      }
+      .ir-timeline li {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 9px;
+        border-top: 1px solid var(--ir-rule);
+        padding: 10px 0;
+      }
+      .ir-timeline b {
+        color: #934406;
+        font-size: 12px;
+      }
+      .ir-timeline p {
+        font-size: 13px;
+        line-height: 1.35;
+        margin-top: 3px;
+        color: var(--ir-muted);
+      }
+      .ir-timeline a {
+        font-size: 14px;
+        font-weight: 750;
+      }
+      .ir-story-rows {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+      }
+      .ir-story-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        min-width: 0;
+        background: var(--ir-white);
+        border: 1px solid var(--ir-rule);
+      }
+      .ir-story-photo {
+        min-height: 330px;
+        height: 100%;
+      }
+      .ir-kavi-photo > img {
+        object-position: 78% center;
+      }
+      .ir-lescc-photo > img {
+        object-fit: contain;
+        object-position: center 15%;
+        background: #f6f6f6;
+      }
+      .ir-story-panel {
+        padding: 22px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+      }
+      .ir-story-panel h3 {
+        margin-bottom: 8px;
+      }
+      .ir-story-panel p,
+      .ir-story-panel > a {
+        font-size: 14px;
+      }
+      .ir-story-panel p {
+        color: var(--ir-muted);
+        margin-bottom: 6px;
+      }
+      .ir-story-panel p.ir-story-stat {
+        border-top: 2px solid var(--ir-orange);
+        padding-top: 7px;
+        font-size: 12px;
+        font-weight: 650;
+        color: var(--ir-ink);
+        margin-top: 8px;
+      }
+      .ir-story-stat strong {
+        display: block;
+        font: 700 26px/1.2 var(--ir-display);
+        color: var(--ir-navy);
+      }
+      .ir-archive-inline {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 18px !important;
+        background: var(--ir-pale);
+      }
+      .ir-archive-inline img {
+        width: 100%;
+        height: 100%;
+        max-height: 166px;
+        object-fit: cover;
+        object-position: center 37%;
+      }
+      .ir-archive-inline figcaption {
+        display: grid;
+        align-content: center;
+        gap: 5px;
+        padding: 11px 13px;
+        font-size: 13px;
+        color: var(--ir-muted);
+      }
+      .ir-archive-inline b {
+        font-size: 15px;
+        color: var(--ir-navy);
+      }
+      .ir-tools {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .ir-tools .ir-lead {
+        margin-bottom: 15px;
+      }
+      .ir-app-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+        gap: 10px;
+      }
+      .ir-app-grid article {
+        min-width: 0;
+        background: var(--ir-paper);
+        padding: 8px;
+      }
+      .ir-app-grid img {
+        width: 100%;
+        aspect-ratio: 16/9;
+        display: block;
+        object-fit: cover;
+        object-position: top;
+      }
+      .ir-app-grid h3 {
+        font-size: 14px;
+        margin: 6px 0 4px;
+      }
+      .ir-app-grid p {
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--ir-muted);
+      }
+      .ir-more {
+        margin: 15px 0 !important;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 5px 15px;
+        font-size: 13px;
+      }
+      .ir-more span {
+        color: var(--ir-muted);
+      }
+      .ir-method {
+        background: var(--ir-pale);
+        padding: 15px;
+      }
+      .ir-method h3 {
+        margin-bottom: 6px;
+      }
+      .ir-method p:not(.ir-kicker) {
+        max-width: 84ch;
+        font-size: 13px;
+        color: var(--ir-muted);
+      }
+      .ir-footer {
+        border-top: 1px solid var(--ir-rule);
+        margin: 14px 0 0;
+        padding: 10px 0 0;
+        font-size: 11px;
+        color: var(--ir-muted);
+        font-weight: 650;
+      }
+      @media (min-width: 700px) {
+        .ir-intro {
+          grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+        }
+        .ir-cover-text {
+          padding: 29px;
+        }
+        .ir-cover-photo {
+          min-height: 440px;
+        }
+        .ir-cover-foot {
+          grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+          align-items: center;
+          gap: 25px;
+        }
+        .ir-smallstats div {
+          font-size: 13px;
+        }
+        .ir-smallstats strong {
+          font-size: 32px;
+        }
+        .ir-split {
+          grid-template-columns: minmax(0, 0.79fr) minmax(0, 1.21fr);
+          gap: 24px;
+        }
+        .ir-split.ir-reverse {
+          grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        }
+        .ir-schedule {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 20px;
+        }
+        .ir-plot-content {
+          padding: 18px 16px 10px;
+        }
+        .ir-story-row {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .ir-story-row.ir-flip > .ir-photo {
+          order: 2;
+        }
+        .ir-archive-inline {
+          grid-template-columns: minmax(0, 0.37fr) minmax(0, 1fr);
+        }
+        .ir-archive-inline img {
+          max-height: 145px;
+        }
+        .ir-app-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 370px) {
+        .ir-cover-photo {
+          min-height: 305px;
+        }
+        .ir-plot-content {
+          padding: 12px 8px 8px;
+        }
+        .ir-photo figcaption {
+          padding: 8px;
+        }
+        .ir-chart-current {
+          font-size: 10px;
+        }
+        .ir-smallstats div {
+          font-size: 10px;
+        }
+        .ir-story-photo {
+          min-height: 230px;
+        }
+        .ir-side-photo {
+          min-height: 250px;
+        }
+      }
+
+      .ir-print-values {
+        display: none;
+      }
+
+      .ir-band .ir-host-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+      }
+      .ir-band .ir-host-actions a {
+        display: inline-flex;
+        padding: 6px 8px;
+        border: 1px solid #0b254d;
+        font-size: 10px;
+        min-height: 32px;
+        align-items: center;
+      }
+      .ir-band .ir-host-actions a:hover {
+        background: #e8eef4;
+      }
+      @media (max-width: 699px) {
+        .ir-band .ir-host-actions a {
+          min-height: 44px;
+        }
+      }
+      html {
+        margin: 0;
+        background: #fbfaf7;
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+      }
+      .ir-edition {
+        max-width: 1130px;
+        padding: 24px 24px 32px;
+        margin: auto;
+        background: #fff;
+      }
+      .ir-band .ir-actions {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .ir-band .ir-actions a {
+        display: inline-flex;
+      }
+      .ir-band .ir-download {
+        background: #0b254d;
+        padding: 9px 12px;
+        color: #fff;
+        text-decoration: none;
+      }
+      .ir-band .ir-download:hover {
+        background: #193f6d;
+      }
+      @media (max-width: 430px) {
+        .ir-edition {
+          padding: 14px;
+        }
+        .ir-band {
+          font-size: 10px;
+        }
+        .ir-band .ir-actions {
+          gap: 8px;
+        }
+        .ir-band .ir-download {
+          padding: 8px;
+        }
+      }
+      @page {
+        size: letter landscape;
+        margin: 0.35in 0.45in 0.34in;
+      }
+      @media print {
+        html,
+        body,
+        .ir-edition {
+          margin: 0;
+          padding: 0;
+          background: #fff;
+        }
+        .ir-edition {
+          font-size: 12px;
+          line-height: 1.34;
+          max-width: none;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .ir-band {
+          font-size: 9px;
+          padding: 0 0 8px;
+        }
+        .ir-band .ir-actions a,
+        .ir-chart-data {
+          display: none;
+        }
+        .ir-spread {
+          padding: 12px 0 0;
+          border: 0;
+          break-after: page;
+          break-inside: avoid;
+        }
+        .ir-spread:last-child {
+          break-after: auto;
+        }
+        .ir-intro {
+          grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+        }
+        .ir-cover-text {
+          padding: 20px;
+        }
+        .ir-cover-text h1 {
+          font-size: 59px;
+        }
+        .ir-cover-photo {
+          min-height: 502px;
+        }
+        .ir-cover-foot {
+          padding-top: 16px;
+        }
+        .ir-cover-foot p {
+          font-size: 13px;
+        }
+        .ir-smallstats div {
+          font-size: 11px;
+        }
+        .ir-section-title {
+          margin-bottom: 10px;
+          padding-top: 12px;
+        }
+        .ir-section-title h2 {
+          font-size: 40px;
+          max-width: none;
+        }
+        .ir-edition h3 {
+          font-size: 18px;
+        }
+        .ir-side-photo {
+          min-height: 200px;
+        }
+        .ir-chart-card {
+          margin-top: 10px;
+        }
+        .ir-photo figcaption {
+          font-size: 10px;
+          padding: 7px 11px;
+        }
+        .ir-plot-content {
+          padding: 10px 13px 6px;
+        }
+        .ir-line {
+          max-height: 116px;
+        }
+        .ir-pull {
+          padding: 9px 11px;
+        }
+        .ir-schedule {
+          padding: 10px;
+          margin-top: 10px;
+        }
+        .ir-schedule-plot {
+          padding: 7px 9px;
+        }
+        .ir-story-photo {
+          min-height: 190px;
+        }
+        .ir-story-rows {
+          gap: 12px;
+        }
+        .ir-story-row {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .ir-story-panel {
+          padding: 11px;
+        }
+        .ir-story-panel p,
+        .ir-story-panel > a {
+          font-size: 12px;
+        }
+        .ir-story-stat strong {
+          font-size: 18px;
+        }
+        .ir-archive-inline {
+          margin-top: 10px !important;
+        }
+        .ir-archive-inline img {
+          max-height: 64px;
+        }
+        .ir-app-grid p {
+          font-size: 11px;
+        }
+        .ir-app-grid h3 {
+          font-size: 14px;
+        }
+        .ir-edition .ir-kicker {
+          font-size: 10px !important;
+        }
+        .ir-tools .ir-lead {
+          margin-bottom: 13px;
+        }
+        .ir-archive-inline figcaption {
+          font-size: 11px;
+        }
+        .ir-footer {
+          margin: 12px 0 0;
+        }
+        .ir-print-values {
+          display: grid;
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          gap: 1px;
+          background: #eef1f6;
+          padding: 4px 6px;
+          font-size: 8px;
+          text-align: center;
+        }
+        .ir-print-values span,
+        .ir-print-values b {
+          display: block;
+        }
+      }
+
+      .ir-point:focus-visible .ir-dot {
+        stroke: #0b254d;
+        stroke-width: 3;
+      }
+
+      .ir-signup-spread {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 12px;
+        margin-top: 22px;
+      }
+      .ir-signup-spread > .ir-chart-card {
+        margin-top: 0;
+      }
+      .ir-signup-context {
+        background: #fff;
+        border: 1px solid var(--ir-rule);
+        padding: 14px 12px;
+      }
+      .ir-signup-context .ir-kicker {
+        color: #934406;
+      }
+      .ir-signup-context h3 {
+        font-size: 17px;
+        margin: 10px 0 7px;
+      }
+      .ir-signup-fact {
+        font-weight: 650;
+        font-size: 13px;
+        line-height: 1.32;
+        color: var(--ir-navy);
+      }
+      .ir-signup-context blockquote {
+        margin: 0 0 7px;
+        padding-left: 9px;
+        border-left: 2px solid var(--ir-orange);
+        font-size: 14px;
+        line-height: 1.28;
+        color: var(--ir-navy);
+        font-style: italic;
+      }
+      .ir-signup-context q {
+        quotes: '"' '"';
+      }
+      .ir-signup-source,
+      .ir-signup-rights {
+        font-size: 11px;
+        color: var(--ir-muted);
+        line-height: 1.3;
+      }
+      .ir-signup-rights {
+        margin-top: 6px;
+        font-weight: 700;
+      }
+      @media (min-width: 700px) {
+        .ir-signup-spread {
+          grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+          gap: 14px;
+        }
+      }
+
+      @media print {
+        .ir-signup-spread {
+          grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+          margin-top: 10px;
+          gap: 10px;
+        }
+        .ir-signup-spread > .ir-chart-card {
+          margin-top: 0;
+        }
+        .ir-signup-context {
+          padding: 8px 10px;
+        }
+        .ir-signup-context .ir-kicker {
+          margin-bottom: 4px;
+        }
+        .ir-signup-context h3 {
+          font-size: 14px;
+          margin: 6px 0 5px;
+        }
+        .ir-signup-context blockquote {
+          font-size: 11px;
+          margin-bottom: 5px;
+        }
+        .ir-signup-fact {
+          font-size: 11px;
+        }
+        .ir-signup-source,
+        .ir-signup-rights {
+          font-size: 9px;
+        }
+        .ir-signup-rights {
+          margin-top: 4px;
+        }
+      }
+
+      .ir-app-grid h3 a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .ir-app-grid h3 a:hover,
+      .ir-app-grid h3 a:focus-visible {
+        color: var(--ir-accent, #18396a);
+      }
+      @media print {
+        .ir-tools .ir-section-title {
+          padding-top: 6px;
+          margin-bottom: 7px;
+        }
+        .ir-tools .ir-lead {
+          max-width: none;
+          margin-bottom: 10px;
+        }
+        .ir-app-grid {
+          gap: 8px;
+        }
+        .ir-app-grid article {
+          padding: 7px;
+        }
+        .ir-app-grid img {
+          width: min(100%, 150px);
+        }
+        .ir-tools .ir-method {
+          padding: 11px;
+          break-inside: avoid;
+        }
+        .ir-tools .ir-method p:not(.ir-kicker) {
+          max-width: none;
+        }
+        .ir-tools .ir-method p + p {
+          margin-top: 6px;
+        }
+        .ir-tools .ir-more {
+          margin: 8px 0 !important;
+        }
+        .ir-tools .ir-footer {
+          margin-top: 9px;
+          padding-top: 7px;
+        }
+      }
+
+      .ir-edition {
+        --ir-display: "Playfair Display", Georgia, serif;
+        --ir-body: Inter, system-ui, sans-serif;
+        font-family: var(--ir-body);
+      }
+      .ir-line text {
+        font-family: var(--ir-body);
+      }
+      .ir-band .ir-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        min-height: 44px;
+      }
+      .ir-brand img {
+        width: 41px;
+        height: 41px;
+        object-fit: contain;
+      }
+      .ir-band .ir-actions {
+        flex-wrap: wrap;
+      }
+      .ir-band .ir-actions .ir-site-link {
+        padding: 8px 1px;
+        align-items: center;
+        min-height: 44px;
+      }
+      .ir-band .ir-download {
+        border-radius: 4px;
+        min-height: 44px;
+        align-items: center;
+      }
+      .ir-cover-foot {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+      }
+      .ir-smallstats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ir-smallstats div:first-child {
+        grid-column: 1/-1;
+      }
+      .ir-smallstats div {
+        font-size: 12px;
+      }
+      .ir-story-topic {
+        display: grid;
+        place-items: center;
+        min-height: 220px;
+        background: var(--ir-paper);
+        padding: 20px;
+        text-align: center;
+      }
+      .ir-story-topic p {
+        color: var(--ir-muted);
+        font-size: inherit;
+        max-width: 24ch;
+      }
+      .ir-story-topic strong {
+        font: 700 clamp(26px, 4vw, 41px)/1.1 var(--ir-display);
+        color: var(--ir-navy);
+      }
+      .ir-story-topic span {
+        display: block;
+        margin-top: 7px;
+      }
+      .ir-app-type {
+        display: grid;
+        aspect-ratio: 16/9;
+        place-items: center;
+        background: var(--ir-pale);
+        text-align: center;
+        padding: 6px;
+        color: var(--ir-navy);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      @media (min-width: 700px) {
+        .ir-smallstats {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+        .ir-smallstats div:first-child {
+          grid-column: auto;
+        }
+      }
+      @media (max-width: 430px) {
+        .ir-band .ir-actions .ir-download,
+        .ir-band .ir-actions .ir-site-link {
+          min-height: 44px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      @media print {
+        .ir-band .ir-brand {
+          min-height: 0;
+        }
+        .ir-brand img {
+          width: 31px;
+          height: 31px;
+        }
+        .ir-cover-photo {
+          min-height: 452px;
+        }
+        .ir-cover-foot {
+          gap: 8px;
+        }
+        .ir-story-topic {
+          min-height: 160px;
+        }
+        .ir-app-type {
+          width: min(100%, 150px);
+        }
+        .ir-smallstats {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+        .ir-smallstats div:first-child {
+          grid-column: auto;
+        }
+        .ir-smallstats div {
+          font-size: 10px;
+        }
+      }
+    </style>
+    <meta
+      content="Read Data Diplomats for Nonprofits’ preliminary 2026 impact report: volunteer signups, pro bono technology projects, and tools built with nonprofits."
+      name="description"
+    />
+    <link
+      href="https://www.datadiplomats.org/impact-report/2026/"
+      rel="canonical"
+    />
+    <meta content="2026 Impact Report | Data Diplomats" property="og:title" />
+    <meta
+      content="https://www.datadiplomats.org/images/impact/speeders-team-work.webp"
+      property="og:image"
+    />
+    <link href="/images/favicon.ico" rel="icon" />
+  </head>
+  <body>
+    <main class="ir-edition">
+      <div class="ir-band">
+        <a class="ir-brand" href="/"
+          ><img alt="" height="41" src="/images/logo3.png" width="41" /><span
+            >Data Diplomats for Nonprofits</span
+          ></a
+        ><span class="ir-actions"
+          ><a class="ir-site-link" href="/impact-stories/">Impact Stories</a
+          ><a
+            class="ir-download"
+            download=""
+            href="data-diplomats-2026-impact-report.pdf"
+            >Download PDF</a
+          ></span
+        >
+      </div>
+      <section aria-label="Cover and key findings" class="ir-spread ir-intro">
+        <div class="ir-cover-text">
+          <p class="ir-kicker">2026 impact report</p>
+          <h1>Built With Communities</h1>
+          <p class="ir-lead">
+            A year of pro bono technology built with nonprofits and volunteers.
+          </p>
+          <p class="ir-date">January 1 to December 15, 2026 · Preliminary</p>
+        </div>
+        <figure class="ir-photo ir-cover-photo">
+          <img
+            alt="Hackathon volunteers working together at a long table with laptops"
+            decoding="sync"
+            src="/images/impact/speeders-team-work.webp"
+          />
+          <figcaption>
+            <span>Archive photo · Stop Super Speeders, 2025</span
+            ><a href="/impact-stories/families-for-safe-streets/"
+              >Impact Stories</a
+            >
+          </figcaption>
+        </figure>
+        <div class="ir-cover-foot">
+          <p>
+            Data Diplomats runs a tech leadership cohort program that brings
+            together nonprofit teams and emerging technologists.
+          </p>
+          <div class="ir-smallstats">
+            <div>
+              <strong>408</strong> volunteer signup submissions through Dec 15
+            </div>
+            <div><strong>8</strong> project intake submissions</div>
+            <div><strong>3</strong> hosted hackathon challenges</div>
+            <div><strong>7</strong> featured builds</div>
+            <div><strong>12</strong> happy hours</div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="ir-interest" class="ir-spread" id="volunteers">
+        <header class="ir-section-title">
+          <p class="ir-kicker">01 / People and time</p>
+          <h2 id="ir-interest">Volunteer Interest and Time</h2>
+        </header>
+        <div class="ir-split">
+          <div class="ir-copy">
+            <h3>408 volunteer signups through Dec 15</h3>
+            <p>
+              This is the number of signup form submissions, not a count of
+              unique or active volunteers.
+            </p>
+            <p class="ir-pull">
+              <strong>35–40h</strong> estimated pro bono time per active week,
+              for a five-person core team.
+            </p>
+            <p>
+              The program lead estimated 15–20 hours per week; the estimate for
+              the other four was about five hours each. This estimate is neither
+              annualized nor added to scheduled time.
+            </p>
+          </div>
+          <figure class="ir-photo ir-side-photo ir-nourish-photo">
+            <img
+              alt="NourishAI volunteers collaborating at a laptop"
+              decoding="sync"
+              src="/images/impact/nourishai-volunteers.webp"
+            />
+            <figcaption>
+              <span>Archive photo · NourishAI, 2025</span
+              ><a href="/impact-stories/nourishai-queens/">Impact Stories</a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="ir-signup-spread">
+          <div class="ir-chart-card">
+            <div class="ir-plot-content">
+              <div class="ir-plot-head">
+                <div>
+                  <p class="ir-kicker">Volunteer signup submissions</p>
+                  <h3>Running total in 2026</h3>
+                </div>
+                <div
+                  aria-live="polite"
+                  class="ir-chart-current"
+                  data-chart-current="true"
+                >
+                  Through Dec 15 <strong>408</strong>
+                </div>
+              </div>
+              <svg
+                aria-label="Cumulative volunteer signup submissions. Select a point for its running total or open the chart data table."
+                class="ir-line"
+                role="group"
+                viewbox="0 0 343 142"
+              >
+                <g>
+                  <line
+                    class="ir-gridline"
+                    x1="26"
+                    x2="323"
+                    y1="118"
+                    y2="118"
+                  ></line>
+                  <text x="0" y="121">0</text>
+                </g>
+                <g>
+                  <line
+                    class="ir-gridline"
+                    x1="26"
+                    x2="323"
+                    y1="94"
+                    y2="94"
+                  ></line>
+                  <text x="0" y="97">100</text>
+                </g>
+                <g>
+                  <line
+                    class="ir-gridline"
+                    x1="26"
+                    x2="323"
+                    y1="70"
+                    y2="70"
+                  ></line>
+                  <text x="0" y="73">200</text>
+                </g>
+                <g>
+                  <line
+                    class="ir-gridline"
+                    x1="26"
+                    x2="323"
+                    y1="46"
+                    y2="46"
+                  ></line>
+                  <text x="0" y="49">300</text>
+                </g>
+                <g>
+                  <line
+                    class="ir-gridline"
+                    x1="26"
+                    x2="323"
+                    y1="22"
+                    y2="22"
+                  ></line>
+                  <text x="0" y="25">400</text>
+                </g>
+                <polygon
+                  class="ir-area"
+                  points="26,118 26,116.08 53,114.16 80,66.16 107,58.72 134,54.4 161,50.08 188,44.56 215,40.72 242,36.4 269,29.92 296,24.64 323,20.08 323,118"
+                ></polygon>
+                <polyline
+                  class="ir-series"
+                  points="26,116.08 53,114.16 80,66.16 107,58.72 134,54.4 161,50.08 188,44.56 215,40.72 242,36.4 269,29.92 296,24.64 323,20.08"
+                ></polyline>
+                <g
+                  aria-label="Through Jan: 8 cumulative submissions"
+                  aria-pressed="false"
+                  class="ir-point"
+                  data-month="Jan"
+                  data-value="8"
+                  role="button"
+                  tabindex="0"
+                >
+                  <title>Through Jan: 8 cumulative submissions</title>
+                  <circle class="ir-hit" cx="26" cy="116.08" r="12"></circle>
+                  <circle class="ir-dot" cx="26" cy="116.08" r="4.4"></circle>
+                </g>
+                <g
+                  aria-label="Through Feb: 16 cumulative submissions"
+                  aria-pressed="false"
+                  class="ir-point"
+                  data-month="Feb"
+                  data-value="16"
+                  role="button"
+                  tabindex="0"
+                >
+                  <title>Through Feb: 16 cumulative submissions</title>
+                  <circle class="ir-hit" cx="53" cy="114.16" r="12"></circle>
+                  <circle class="ir-dot" cx="53" cy="114.16" r="4.4"></circle>
+                </g>
+                <g
+                  aria-label="Through Mar: 216 cumulative submissions"
+                  aria-pressed="false"
+                  class="ir-point"
+                  data-month="Mar"
+                  data-value="216"
+                  role="button"
+                  tabindex="0"
+                >
+                  <title>Through Mar: 216 cumulative submissions</title>
+                  <circle class="ir-hit" cx="80" cy="66.16" r="12"></circle>
+                  <circle class="ir-dot" cx="80" cy="66.16" r="4.4"></circle>
+                </g>
+                <g
+                  aria-label="Through Apr: 247 cumulative submissions"
+                  aria-pressed="false"
+                  class="ir-point"
+                  data-month="Apr"
+                  data-value="247"
+                  role="button"
+                  tabindex="0"
+                >
+                  <title>Through Apr: 247 cumulative submissions</title>
+                  <circle class="ir-hit" cx="107" cy="58.72" r="12"></circle>
+                  <circle class="ir-dot" cx="107" cy="58.72" r="4.4"></circle>
+                </g>
+                <g
+                  aria-label="Through May: 265 cumulative submissions"
+                  aria-pressed="false"
+                  class="ir-point"
+                  data-month="May"
+                  data-value="265"
+                  role="button"
+                  tabindex="0"
+                >
+                  <title>Through May: 265 cumulative submissions</title>
+                  <circle class="ir-hit" cx="134" cy="54.4" r="12"></circle>
+                  <circle class="ir-dot" cx="134" cy="54.4" r="4.4"></circle>
+                </g>
+                <g
+                  aria-label="Through Jun: 283 cumulative submissions"
+                  aria-pressed="false"
+                  class="ir-point"
+                  data-month="Jun"
+                  data-value="283"
+                  role="button"
+                  tabindex="0"
+                >
+                  <title>Through Jun: 283 cumulative submissions</title>
+                  <circle class="ir-hit" cx="161" cy="50.08" r="12"></circle>
+                  <circle class="ir-dot" cx="161" cy="50.08" r="4.4"></circle>
+                </g>
+                <g
+                  aria-label="Through Jul: 306 cumulative submissions"
+                  aria-pressed="false"
+                  class="ir-point"
+                  data-month="Jul"
+                  data-value="306"
+                  role="button"
+                  tabindex="0"
+                >
+                  <title>Through Jul: 306 cumulative submissions</title>
+                  <circle class="ir-hit" cx="188" cy="44.56" r="12"></circle>
+                  <circle class="ir-dot" cx="188" cy="44.56" r="4.4"></circle>
+                </g>
+                <g
+                  aria-label="Through Aug: 322 cumulative submissions"
+                  aria-pressed="false"
+                  class="ir-point"
+                  data-month="Aug"
+                  data-value="322"
+                  role="button"
+                  tabindex="0"
+                >
+                  <title>Through Aug: 322 cumulative submissions</title>
+                  <circle class="ir-hit" cx="215" cy="40.72" r="12"></circle>
+                  <circle class="ir-dot" cx="215" cy="40.72" r="4.4"></circle>
+                </g>
+                <g
+                  aria-label="Through Sep: 340 cumulative submissions"
+                  aria-pressed="false"
+                  class="ir-point"
+                  data-month="Sep"
+                  data-value="340"
+                  role="button"
+                  tabindex="0"
+                >
+                  <title>Through Sep: 340 cumulative submissions</title>
+                  <circle class="ir-hit" cx="242" cy="36.4" r="12"></circle>
+                  <circle class="ir-dot" cx="242" cy="36.4" r="4.4"></circle>
+                </g>
+                <g
+                  aria-label="Through Oct: 367 cumulative submissions"
+                  aria-pressed="false"
+                  class="ir-point"
+                  data-month="Oct"
+                  data-value="367"
+                  role="button"
+                  tabindex="0"
+                >
+                  <title>Through Oct: 367 cumulative submissions</title>
+                  <circle class="ir-hit" cx="269" cy="29.92" r="12"></circle>
+                  <circle class="ir-dot" cx="269" cy="29.92" r="4.4"></circle>
+                </g>
+                <g
+                  aria-label="Through Nov: 389 cumulative submissions"
+                  aria-pressed="false"
+                  class="ir-point"
+                  data-month="Nov"
+                  data-value="389"
+                  role="button"
+                  tabindex="0"
+                >
+                  <title>Through Nov: 389 cumulative submissions</title>
+                  <circle class="ir-hit" cx="296" cy="24.64" r="12"></circle>
+                  <circle class="ir-dot" cx="296" cy="24.64" r="4.4"></circle>
+                </g>
+                <g
+                  aria-label="Through Dec 15: 408 cumulative submissions"
+                  aria-pressed="true"
+                  class="ir-point ir-active"
+                  data-month="Dec 15"
+                  data-value="408"
+                  role="button"
+                  tabindex="0"
+                >
+                  <title>Through Dec 15: 408 cumulative submissions</title>
+                  <circle class="ir-hit" cx="323" cy="20.08" r="12"></circle>
+                  <circle class="ir-dot" cx="323" cy="20.08" r="4.4"></circle>
+                </g>
+                <text text-anchor="middle" x="26" y="137">Jan</text>
+                <text text-anchor="middle" x="80" y="137">Mar</text>
+                <text text-anchor="middle" x="134" y="137">May</text>
+                <text text-anchor="middle" x="188" y="137">Jul</text>
+                <text text-anchor="middle" x="242" y="137">Sep</text>
+                <text text-anchor="middle" x="323" y="137">Dec*</text>
+              </svg>
+              <p class="ir-plot-note">
+                Each point includes submissions from Jan 1 through the end of
+                that month. * December ends on Dec 15.
+              </p>
+            </div>
+            <details class="ir-chart-data">
+              <summary>View cumulative chart data</summary>
+              <table>
+                <caption>
+                  2026 cumulative volunteer signup submissions
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Through</th>
+                    <th scope="col">Running total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Jan</th>
+                    <td>8</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Feb</th>
+                    <td>16</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Mar</th>
+                    <td>216</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Apr</th>
+                    <td>247</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">May</th>
+                    <td>265</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Jun</th>
+                    <td>283</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Jul</th>
+                    <td>306</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Aug</th>
+                    <td>322</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sep</th>
+                    <td>340</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Oct</th>
+                    <td>367</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Nov</th>
+                    <td>389</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Dec 15</th>
+                    <td>408</td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
+            <div
+              aria-label="Cumulative volunteer signup values"
+              class="ir-print-values"
+            >
+              <div><span>Jan</span><b>8</b></div>
+              <div><span>Feb</span><b>16</b></div>
+              <div><span>Mar</span><b>216</b></div>
+              <div><span>Apr</span><b>247</b></div>
+              <div><span>May</span><b>265</b></div>
+              <div><span>Jun</span><b>283</b></div>
+              <div><span>Jul</span><b>306</b></div>
+              <div><span>Aug</span><b>322</b></div>
+              <div><span>Sep</span><b>340</b></div>
+              <div><span>Oct</span><b>367</b></div>
+              <div><span>Nov</span><b>389</b></div>
+              <div><span>Dec*</span><b>408</b></div>
+            </div>
+          </div>
+          <aside
+            aria-labelledby="ir-signup-context-title"
+            class="ir-signup-context"
+          >
+            <p class="ir-kicker" id="ir-signup-context-title">
+              The March signup surge
+            </p>
+            <p class="ir-signup-fact">
+              March brought in 200 of 408 submissions (49%). The busiest week,
+              March 23–29, accounted for 117 of those 200.
+            </p>
+          </aside>
+        </div>
+        <div class="ir-schedule">
+          <div>
+            <p class="ir-kicker">Core-team volunteer time</p>
+            <h3>800–1,000 estimated core-team volunteer hours</h3>
+            <p>
+              Estimated for 2026; not taken from time logs. The estimate is
+              separate from the 75 scheduled calendar entries below.
+            </p>
+          </div>
+          <div class="ir-schedule-plot">
+            <p class="ir-kicker">75 scheduled calendar entries</p>
+            <div>
+              <div>
+                <span>Program meetings · 53</span><strong>39h 30m</strong>
+              </div>
+            </div>
+            <div>
+              <div>
+                <span>Workshops, orientation &amp; office hours · 18</span
+                ><strong>22h 15m</strong>
+              </div>
+            </div>
+            <div>
+              <div>
+                <span>Timed public events · 4</span><strong>50h</strong>
+              </div>
+            </div>
+            <p>Scheduled time by category, not hours worked.</p>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="ir-partners" class="ir-spread" id="partners">
+        <header class="ir-section-title">
+          <p class="ir-kicker">02 / Nonprofit outreach and events</p>
+          <h2 id="ir-partners">Where Projects Begin</h2>
+        </header>
+        <div class="ir-split">
+          <div class="ir-copy">
+            <h3>
+              Eight project intake submissions came in through the intake form.
+            </h3>
+            <p>
+              Requests received are not partners served. The separate NYC
+              prospect register is a research list. An organization can appear
+              in more than one category. The chart excludes the separate
+              newsroom prospect list.
+            </p>
+          </div>
+          <div class="ir-chart-card ir-chart-card-flush">
+            <div class="ir-plot-content">
+              <div class="ir-plot-head">
+                <div>
+                  <p class="ir-kicker">
+                    NYC prospective partners for 2027 outreach
+                  </p>
+                  <h3>548 category listings</h3>
+                </div>
+              </div>
+              <ul
+                aria-label="Prospect register category listings"
+                class="ir-bars"
+              >
+                <li>
+                  <div>
+                    <span>Youth &amp; education</span><strong>100</strong>
+                  </div>
+                  <span aria-hidden="true" class="ir-meter"
+                    ><span style="width: 100%"></span
+                  ></span>
+                </li>
+                <li>
+                  <div><span>Sustainability</span><strong>100</strong></div>
+                  <span aria-hidden="true" class="ir-meter"
+                    ><span style="width: 100%"></span
+                  ></span>
+                </li>
+                <li>
+                  <div><span>Mental health</span><strong>96</strong></div>
+                  <span aria-hidden="true" class="ir-meter"
+                    ><span style="width: 96%"></span
+                  ></span>
+                </li>
+                <li>
+                  <div><span>Immigration</span><strong>82</strong></div>
+                  <span aria-hidden="true" class="ir-meter"
+                    ><span style="width: 82%"></span
+                  ></span>
+                </li>
+                <li>
+                  <div><span>Museums</span><strong>63</strong></div>
+                  <span aria-hidden="true" class="ir-meter"
+                    ><span style="width: 63%"></span
+                  ></span>
+                </li>
+                <li>
+                  <div><span>Democracy</span><strong>49</strong></div>
+                  <span aria-hidden="true" class="ir-meter"
+                    ><span style="width: 49%"></span
+                  ></span>
+                </li>
+                <li>
+                  <div><span>Transportation</span><strong>38</strong></div>
+                  <span aria-hidden="true" class="ir-meter"
+                    ><span style="width: 38%"></span
+                  ></span>
+                </li>
+                <li>
+                  <div><span>Food access</span><strong>20</strong></div>
+                  <span aria-hidden="true" class="ir-meter"
+                    ><span style="width: 20%"></span
+                  ></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="ir-split ir-event-split">
+          <figure class="ir-photo ir-side-photo ir-demo-photo">
+            <img
+              alt="A hackathon project demonstration at Transportation Alternatives"
+              decoding="sync"
+              src="/images/impact/speeders-team-demo.webp"
+            />
+            <figcaption>
+              <span>Archive photo · Stop Super Speeders, 2025</span
+              ><a href="/impact-stories/families-for-safe-streets/"
+                >Impact Stories</a
+              >
+            </figcaption>
+          </figure>
+          <div class="ir-copy">
+            <p class="ir-kicker ir-timeline-kicker">
+              Three documented 2026 challenges
+            </p>
+            <ol class="ir-timeline">
+              <li>
+                <b>Jul 25</b>
+                <div>
+                  <a href="https://luma.com/climate-otz1"
+                    >Community Climate Innovation Challenge</a
+                  >
+                  <p>
+                    42 tickets issued through Eventbrite. This does not count
+                    attendance or registrations through other channels.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <b>Oct 23–25</b>
+                <div>
+                  <a href="https://luma.com/5k9144jb">Berlin–NYC Datathon</a>
+                  <p>
+                    Four challenge tracks with Civic Data Lab and DSSG Berlin. A
+                    challenge track is not a shipped app.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <b>Nov 21</b>
+                <div>
+                  <a href="https://luma.com/fhv0vg95">LESCC Code for Culture</a>
+                  <p>
+                    A hackathon around the proposed Lower East Side Cultural
+                    Center. Attendance and community outcomes are not reported
+                    here.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="ir-stories" class="ir-spread" id="stories">
+        <header class="ir-section-title">
+          <p class="ir-kicker">03 / The work in practice</p>
+          <h2 id="ir-stories">Two Prototypes in Practice</h2>
+        </header>
+        <div class="ir-story-rows">
+          <article class="ir-story-row">
+            <div aria-hidden="true" class="ir-story-topic">
+              <div>
+                <strong>Search by</strong
+                ><span>Service · Audience · Location</span>
+              </div>
+            </div>
+            <div class="ir-story-panel">
+              <p class="ir-kicker">Brooklyn · Community referrals</p>
+              <h3>From a printed guide to a searchable referral map</h3>
+              <p>
+                Volunteers turned a PDF and printed resource guide into a
+                searchable map prototype. It gives caseworkers a way to filter
+                resources by service, audience and location.
+              </p>
+              <p class="ir-story-stat">
+                <strong>3</strong> ways to search: service, audience, location
+              </p>
+              <p>
+                <b>Next:</b> Check listings with providers, measure the time to
+                find a suitable referral and test whether results fit
+                caseworkers’ needs.
+              </p>
+            </div>
+          </article>
+          <article class="ir-story-row ir-flip">
+            <figure class="ir-photo ir-story-photo ir-lescc-photo">
+              <img
+                alt="Opening screen of the Code for Culture public-data story prototype"
+                decoding="sync"
+                src="data:image/webp;base64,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"
+              />
+              <figcaption>
+                <span>Code for Culture prototype · Lower East Side, 2026</span
+                ><a href="https://lescc-hackathon.vercel.app/"
+                  >Open prototype</a
+                >
+              </figcaption>
+            </figure>
+            <div class="ir-story-panel">
+              <p class="ir-kicker">
+                Manhattan · Lower East Side Cultural Center
+              </p>
+              <h3>A public-data story about the future of one corner</h3>
+              <p>
+                A volunteer-built prototype uses public data to tell the story
+                of a proposed cultural center on Delancey Street. It shows a
+                possible way to make the case for neighborhood cultural space.
+              </p>
+              <a href="https://luma.com/fhv0vg95"
+                >See the Code for Culture event</a
+              >
+            </div>
+          </article>
+        </div>
+        <figure class="ir-archive-inline">
+          <img
+            alt="Two NourishAI participants taking notes during a hackathon"
+            decoding="sync"
+            src="/images/impact/nourishai-notes.webp"
+          />
+          <figcaption>
+            <b>From the Impact Stories archive</b
+            ><span
+              >NourishAI participants at work in 2025. NourishAI and the
+              original Stop Super Speeders build are not counted in 2026.
+              Families for Safe Streets work this year focused on scoping a
+              January 2027 event.</span
+            ><a href="/impact-stories/nourishai-queens/"
+              >Read the NourishAI story</a
+            >
+          </figcaption>
+        </figure>
+      </section>
+      <section aria-labelledby="ir-tools" class="ir-spread ir-tools" id="tools">
+        <header class="ir-section-title">
+          <p class="ir-kicker">04 / Selected tools and what comes next</p>
+          <h2 id="ir-tools">What You Can Explore Now</h2>
+        </header>
+        <p class="ir-lead">
+          Explore 7 tools from 2026, including the two prototypes featured in
+          this report.
+        </p>
+        <div class="ir-app-grid">
+          <article>
+            <img
+              alt=""
+              decoding="sync"
+              src="/images/showcase/foia-fluent.webp"
+            />
+            <h3><a href="https://www.foiafluent.com/">FOIA Fluent</a></h3>
+            <p>Find, draft and track public-records requests.</p>
+          </article>
+          <article>
+            <img
+              alt=""
+              decoding="sync"
+              src="/images/showcase/unredacted.webp"
+            />
+            <h3><a href="https://unredacted.us/">Unredacted Monitor</a></h3>
+            <p>
+              Explore federal spending, campaign finance and oversight records.
+            </p>
+          </article>
+          <article>
+            <img
+              alt=""
+              decoding="sync"
+              src="/images/showcase/grantpilot.webp"
+            />
+            <h3>
+              <a href="https://grantpilot-snowy.vercel.app/">GrantPilot AI</a>
+            </h3>
+            <p>Find grant opportunities that fit a nonprofit’s mission.</p>
+          </article>
+          <article>
+            <img
+              alt=""
+              decoding="sync"
+              src="/images/showcase/zap-tracker.webp"
+            />
+            <h3>
+              <a href="https://nyc-cpc-hearing-tracker.ai.studio/"
+                >NYC Land Use &amp; ZAP Tracker</a
+              >
+            </h3>
+            <p>
+              Explore NYC land-use applications and neighborhood indicators.
+            </p>
+          </article>
+          <article>
+            <img
+              alt=""
+              decoding="sync"
+              src="/images/showcase/city-ledger.webp"
+            />
+            <h3><a href="https://budget.nyc-dssg.org/">The City Ledger</a></h3>
+            <p>Explore NYC discretionary budgets and awards.</p>
+          </article>
+          <article>
+            <img
+              alt="Title screen of the interactive story about 76 Delancey Street"
+              decoding="sync"
+              src="data:image/webp;base64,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"
+            />
+            <h3>
+              <a
+                href="https://lescc-hackathon.vercel.app/"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Lower East Side Cultural Center</a
+              >
+            </h3>
+            <p>
+              Interactive public-data story about a proposed cultural center on
+              Delancey Street.
+            </p>
+          </article>
+          <article>
+            <div aria-hidden="true" class="ir-app-type">
+              Community resource map
+            </div>
+            <h3>EMPOWER</h3>
+            <p>
+              Searchable NYC map of housing, health, reentry and other community
+              resources.
+            </p>
+          </article>
+        </div>
+        <p class="ir-more">
+          <a href="/apps/">Explore the Apps showcase</a>
+          <span
+            >Nonprofit Success AI, a separate Berlin Datathon track, is work in
+            progress and is not included in this selection.</span
+          >
+        </p>
+        <footer class="ir-footer">
+          Data Diplomats for Nonprofits · 2026 Impact Report · Preliminary
+          through December 15
+        </footer>
+      </section>
+    </main>
+    <script>
+      const chart = document.querySelector(".ir-line"),
+        current = document.querySelector("[data-chart-current]");
+      function choose(p) {
+        if (!p) return;
+        for (const item of chart.querySelectorAll(".ir-point")) {
+          item.classList.toggle("ir-active", item === p);
+          item.setAttribute("aria-pressed", String(item === p));
+        }
+        const value = document.createElement("strong");
+        value.textContent = p.dataset.value;
+        current.replaceChildren(
+          document.createTextNode("Through " + p.dataset.month + " "),
+          value,
+        );
+      }
+      for (const p of chart.querySelectorAll(".ir-point")) {
+        for (const event of ["focus", "pointerenter", "click", "keydown"])
+          p.addEventListener(event, (e) => {
+            if (event === "keydown" && e.key !== "Enter" && e.key !== " ")
+              return;
+            if (event === "keydown") e.preventDefault();
+            choose(p);
+          });
+      }
+    </script>
+  </body>
+</html>

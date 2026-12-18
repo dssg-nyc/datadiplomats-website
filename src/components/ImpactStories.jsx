@@ -59,7 +59,8 @@ const ImpactStories = () => (
 
     <PageIntro eyebrow="Impact stories" title={<>Nonprofit impact, <em>shown with evidence.</em></>}>
       Pro bono AI and data projects built with nonprofits and community partners. Each story names the problem, what
-      volunteers built, the outcome so far, and how we will measure what comes next.
+      volunteers built, the outcome so far, and how we will measure what comes next.{' '}
+      <a className="impact-link" href="/impact-report/2026/">Read the 2026 Impact Report <span aria-hidden="true">→</span></a>
     </PageIntro>
 
 
