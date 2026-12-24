@@ -9,7 +9,7 @@ const [prior, recent] = pool.periods;
 const cards = [
   { key:'growth', color:'sun', topic:'The jump', title:'The applicant pool more than tripled.', note:'97 more unique applicants. That is 262% growth across the two cohorts.', footer:'One person counted once per cohort.' },
   { key:'reach', color:'navy', topic:'The reach', title:'Most of the newer pool was outside Greater NYC.', note:'Greater NYC grew too, from 37 to 45 applicants.', footer:'Location was self-reported. Four applicants were unsure.' },
-  { key:'timing', color:'mint', topic:'The late surge', title:'The newer pool pulled ahead late.', note:'Both had 31 applicants at day 28. Then the newer pool jumped to 53 by day 31.', footer:'The newer window was eight days longer. Timing does not explain why people applied.' },
+  { key:'timing', color:'mint', topic:'The late surge', title:'The newer pool pulled ahead late.', note:'Both had 31 applicants at day 28. Then the newer pool jumped to 53 by day 31.', footer:'The newer submission span was eight days longer. Timing does not explain why people applied.' },
   { key:'practice', color:'sunset', topic:'The work', title:'Hands-on work came up more often.', note:'Hands-on practice showed up in 44% of newer motivation answers, up from 27%.', footer:'Phrase-based coding; prompts differed and themes can overlap.' },
   ...extraSlides,
   { key:'voices', color:'paper', topic:'In their words', title:'Build with communities.', note:'A 2027 cohort applicant on building community trust.', source:'2027 applicant questionnaires' },
@@ -51,7 +51,7 @@ function ReelFigure({ kind, active }) {
         <circle cx={X(28)} cy={Y(31)} r="4" fill="#102951" stroke="white"/><circle cx={X(39)} cy={Y(134)} r="4" fill="#b64a10" stroke="white"/>
         <text x={X(39)+7} y={Y(134)+4} className="ar-warm">134</text><text x={X(28)-5} y={Y(31)-9} textAnchor="end">31</text>
       </svg>
-      <figcaption><span>┄ 2026 cohort applicants</span><span className="ar-warm">━ 2027 cohort applicants</span><span>Horizontal axis: day since first submission</span></figcaption>
+      <figcaption><span>┄ 2026 cohort applicants</span><span className="ar-warm">━ 2027 cohort applicants</span><span>Application day (first submission date = day 1)</span></figcaption>
     </figure>;
   }
   if(kind!=='practice') return <ExtraPlot kind={kind} active={active} />;
@@ -118,7 +118,7 @@ export function ApplicantReel(){
           <p className="ar-note">{s.note}</p>
           <ReelFigure kind={s.key} active={step===i}/>
           {s.footer && <p className="ar-footnote">{s.footer}</p>}
-          {s.key==='growth' && <div className="ar-context"><b>Application windows</b><span>{prior.days} days before · {recent.days} days this time</span></div>}
+          {s.key==='growth' && <div className="ar-context"><b>Recorded submission spans</b><span>{prior.days} days before · {recent.days} days this time · first to last date, inclusive</span></div>}
           <p className="ar-source">datadiplomats.org <span>{s.source || 'Applicant questionnaires'}</span></p>
           {s.key==='voices' && <a className="ar-join" tabIndex={step===i?0:-1} href={siteProperties.volunteerFormUrl} target="_blank" rel="noopener noreferrer">Join the movement</a>}
         </div>)}
