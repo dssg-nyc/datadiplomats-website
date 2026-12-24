@@ -4,6 +4,7 @@ import siteProperties from '../data/siteproperties.json';
 import voices from '../data/applicantVoices.json';
 import './ApplicantReel.css';
 import { extraSlides, ExtraPlot } from './ApplicantReelExtra';
+import ApplicantAffiliationSankey from './ApplicantAffiliationSankey';
 
 const [prior, recent] = pool.periods;
 const cards = [
@@ -12,9 +13,10 @@ const cards = [
   { key:'timing', color:'mint', topic:'The late surge', title:'The newer pool pulled ahead late.', note:'Both had 31 applicants at day 28. Then the newer pool jumped to 53 by day 31.', footer:'The newer submission span was eight days longer. Timing does not explain why people applied.' },
   { key:'practice', color:'sunset', topic:'The work', title:'Hands-on work came up more often.', note:'Hands-on practice showed up in 44% of newer motivation answers, up from 27%.', footer:'Phrase-based coding; prompts differed and themes can overlap.' },
   ...extraSlides,
+  { key:'affiliation-motivation', color:'mint', topic:'Goals by affiliation', title:'Hands-on work and public benefit showed the clearest gaps.', note:'What applicants mentioned, by the type of affiliation they listed.', footer:'Affiliation does not establish enrollment or full-time work.' },
   { key:'voices', color:'paper', topic:'In their words', title:'Build with communities.', note:'A 2027 cohort applicant on building community trust.', source:'2027 applicant questionnaires' },
 ];
-const deck = ['growth','reach','world','timing','practice','affiliations','employment','goals','voices'].map(key=>cards.find(c=>c.key===key));
+const deck = ['growth','reach','world','timing','practice','affiliations','employment','goals','affiliation-motivation','voices'].map(key=>cards.find(c=>c.key===key));
 const fmt = (n) => String(n).padStart(2,'0');
 const pct = (n, d) => Math.round(100*n/d);
 
@@ -36,6 +38,7 @@ function ReelFigure({ kind, active }) {
     </div>)}
   </div>;
   if (kind==='growth') return <GrowthPlot />;
+  if (kind==='affiliation-motivation') return <ApplicantAffiliationSankey />;
   if (kind==='reach') return <figure className="ar-plot ar-reach">
     <div className="ar-reach-stat"><strong>{pct(recent.outside,recent.people)}%</strong><span>of 2027 cohort applicants<br/>outside Greater NYC</span></div>
     <svg viewBox="0 0 240 74" role="img" aria-label="134 applicants: 45 in Greater NYC, 85 outside and four unsure">

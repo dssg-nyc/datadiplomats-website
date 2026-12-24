@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import PropTypes from 'prop-types';
 import { ApplicantReel, GrowthPlot, ReachExplorer } from './ApplicantReel';
 import { ExtraPlot } from './ApplicantReelExtra';
+import ApplicantAffiliationSankey from './ApplicantAffiliationSankey';
 import { ThemeChart, VolumeChart } from './ApplicantDataCharts';
 import './ApplicantPreviewArticle.css';
 
@@ -13,6 +14,7 @@ const figures = {
   employment: <ExtraPlot kind="employment" active />,
   affiliations: <ExtraPlot kind="affiliations" active />,
   motivation: <div className="ap-story ap-editorial-chart"><ThemeChart /></div>,
+  'affiliation-motivation': <ApplicantAffiliationSankey />,
 };
 
 export default function ApplicantEditorial({ story }) {
