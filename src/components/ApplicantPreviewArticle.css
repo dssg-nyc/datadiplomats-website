@@ -1,6 +1,36 @@
-.impact-applicant-copy .ap-editorial-chart { margin: 1.5rem 0; background: transparent; }
-.impact-applicant-copy .ap-editorial-chart .ap-card { margin: 0; }
-.impact-applicant-copy .ap-editorial-chart figcaption { font-size: inherit; }
-.impact-applicant-copy .ap-editorial-chart .ap-caption { margin: 0; }
-.impact-applicant-stats strong { white-space: nowrap; }
-@media (max-width: 365px) { .impact-applicant-stats strong { font-size: 1.65rem; } }
+.applicant-editorial { margin: 0 auto; max-width: 58rem; color: var(--ink); }
+.applicant-editorial .applicant-chapter {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'viz';
+  gap: 1.15rem; align-items: center; margin: 0; padding: clamp(1.45rem, 4vw, 2.6rem) 0;
+  border-top: 1px solid var(--surface-border);
+}
+.applicant-chapter-copy { grid-area: copy; min-width: 0; }
+.applicant-chapter-copy h2 {
+  font-family: var(--font-display); font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+  line-height: 1.12; margin: .35rem 0 .75rem; text-wrap: balance;
+}
+.applicant-chapter-copy p:not(.applicant-chapter-label) { margin: 0 0 .85rem; line-height: 1.62; }
+.applicant-chapter-copy p:last-child { margin-bottom: 0; }
+.applicant-chapter-label { margin: 0; font-size: .76rem; font-weight: 760; letter-spacing: .095em; text-transform: uppercase; color: #a4440d; }
+.applicant-chapter-viz {
+  grid-area: viz; min-width: 0; background: #fff; border: 1px solid #c2ccdb;
+  border-radius: .55rem; padding: clamp(.9rem, 2.5vw, 1.3rem);
+}
+.applicant-chapter-viz .ap-editorial-chart { margin: 0; background: transparent; }
+.applicant-chapter-viz .ap-card, .applicant-chapter-viz .ar-plot, .applicant-chapter-viz .ar-explorer { margin: 0; border: 0; border-radius: 0; padding: 0; background: #fff; box-shadow: none; }
+.applicant-chapter-viz .ap-caption { margin: 0; }
+.applicant-chapter-viz .ar-explorer p { margin: .25rem 0 .75rem; font-size: .9rem; color: #445572; }
+.applicant-chapter-viz .ar-pool-row>div:first-child, .applicant-chapter-viz .ar-pack>p { font-size: .85rem; }
+.applicant-chapter-viz .ar-plot figcaption { font-size: .76rem; }
+.applicant-chart-credit { margin: .65rem 0 0; padding-top: .55rem; border-top: 1px solid #e3e8f0; display: flex; align-items: center; gap: .35rem; font-size: .69rem; color: #425471; }
+.applicant-chart-credit img { object-fit: contain; }
+.applicant-editorial-methods { padding: 1rem 0; border-top: 1px solid var(--surface-border); font-size: .88rem; color: var(--gray-700); }
+.applicant-editorial-methods p { margin: 0 0 .4rem; }
+.applicant-quote-jump { grid-area: viz; padding: 1.15rem 0 1.15rem 1.1rem; border-left: 3px solid var(--accent-orange); }
+.applicant-quote-jump h3 { margin: .35rem 0; font: 700 clamp(1.35rem, 3vw, 1.7rem)/1.18 var(--font-display); }
+.applicant-quote-jump button { background: transparent; padding: .35rem 0; border: 0; cursor: pointer; text-align: left; min-height: 44px; }
+.impact-applicant-shell .ar-deck, .impact-applicant-intro { scroll-margin-top: 5rem; }
+@media (min-width: 760px) {
+  .applicant-editorial .applicant-chapter { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); grid-template-areas: 'copy viz'; column-gap: clamp(1.4rem, 4vw, 3.2rem); }
+  .applicant-editorial .applicant-chapter:is(.applicant-chapter-timing,.applicant-chapter-world,.applicant-chapter-affiliations) { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-areas: 'viz copy'; }
+}

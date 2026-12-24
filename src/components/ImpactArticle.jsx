@@ -9,9 +9,7 @@ import { readConsent } from '../consent/consent';
 import { recordImpactStoryClick } from '../tracking/impactStoryClick';
 import './ImpactStories.css';
 import applicantStory from '../data/applicantStory';
-import { ThemeChart, VolumeChart } from './ApplicantDataCharts';
-import { ApplicantReel, ReachExplorer } from './ApplicantReel';
-import './ApplicantPreviewArticle.css';
+import ApplicantEditorial from './ApplicantEditorial';
 
 const impactArticleSchema = (story) => {
   const url = `${SITE_URL}${impactStoryPath(story.slug)}`;
@@ -44,10 +42,6 @@ const impactArticleSchema = (story) => {
 };
 
 const sections = {
-  reach: () => <ReachExplorer />,
-  timing: () => <div className="ap-story ap-editorial-chart"><VolumeChart /></div>,
-  motivation: () => <div className="ap-story ap-editorial-chart"><ThemeChart /></div>,
-  report: () => <p><a className="impact-link" href="/impact-report/2026/data-diplomats-2026-impact-report.pdf">Read the full analysis and methods in the impact report appendix →</a></p>,
   heading: ({ text }) => <h2>{text}</h2>,
   paragraph: ({ text }) => <p>{text}</p>,
   quote: ({ text }) => <blockquote>{text}</blockquote>,
@@ -125,23 +119,17 @@ export default function ImpactArticle() {
           {story !== applicantStory && <p className="impact-article-dek">{story.dek}</p>}
           {story.partners?.length > 0 && <p className="impact-partners">With {story.partners.join(', ')}</p>}
         </header>
-        {story === applicantStory && <>
-          <div className="impact-applicant-shell"><ApplicantReel /></div>
-          <div className="impact-applicant-intro" id="applicant-article-body" tabIndex="-1">
-            <p className="impact-partners">Data Diplomats for Nonprofits · 2026 Impact Report</p>
-            <p className="impact-article-dek">{story.dek}</p>
-          </div>
-        </>}
+        {story === applicantStory && <ApplicantEditorial story={story} />}
         {story.image && <img className="impact-article-image" src={story.image} alt={story.imageAlt} />}
         {story !== applicantStory && <ul className="impact-stats impact-article-stats" aria-label="Project at a glance">
           {story.stats.map(({ value, label }) => <li key={label}><strong>{value}</strong><span>{label}</span></li>)}
         </ul>}
-        <div className={`impact-article-copy${story === applicantStory ? ' impact-applicant-copy' : ''}`}>
+        {story !== applicantStory && <div className="impact-article-copy">
           {story.body.map((block, index) => {
             const render = sections[block.type];
             return render ? <div key={index} className="impact-copy-block">{render(block)}</div> : null;
           })}
-        </div>
+        </div>}
         <ArticleActions slug={slug} />
       </article>
       <aside className="impact-related" aria-label="More impact stories">

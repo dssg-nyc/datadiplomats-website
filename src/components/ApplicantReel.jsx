@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import pool from '../data/applicantPool2026.json';
 import siteProperties from '../data/siteproperties.json';
 import voices from '../data/applicantVoices.json';
@@ -18,6 +18,16 @@ const deck = ['growth','reach','world','timing','practice','affiliations','emplo
 const fmt = (n) => String(n).padStart(2,'0');
 const pct = (n, d) => Math.round(100*n/d);
 
+export function GrowthPlot() {
+  return <figure className="ar-plot ar-pool">
+    {pool.periods.map((item, i)=><div key={item.label} className="ar-pool-row">
+      <div><span>{item.label}</span><strong>{item.people}</strong></div>
+      <div aria-hidden="true"><b style={{width:`${item.people/recent.people*100}%`}} className={i?'ar-bar ar-bar-hot':'ar-bar'} /></div>
+    </div>)}
+    <figcaption>Unique applicants · bars use the same scale</figcaption>
+  </figure>;
+}
+
 function ReelFigure({ kind, active }) {
   if (kind==='voices') return <div className="ar-voices">
     {voices.map((quote,i)=><div className="ar-voice" key={quote}>
@@ -25,13 +35,7 @@ function ReelFigure({ kind, active }) {
       <span className="ar-a11y">Applicant excerpt {i+1}</span>
     </div>)}
   </div>;
-  if (kind==='growth') return <figure className="ar-plot ar-pool">
-    {pool.periods.map((item, i)=><div key={item.label} className="ar-pool-row">
-      <div><span>{item.label}</span><strong>{item.people}</strong></div>
-      <div aria-hidden="true"><b style={{width:`${item.people/recent.people*100}%`}} className={i?'ar-bar ar-bar-hot':'ar-bar'} /></div>
-    </div>)}
-    <figcaption>Unique applicants · bars use the same scale</figcaption>
-  </figure>;
+  if (kind==='growth') return <GrowthPlot />;
   if (kind==='reach') return <figure className="ar-plot ar-reach">
     <div className="ar-reach-stat"><strong>{pct(recent.outside,recent.people)}%</strong><span>of 2027 cohort applicants<br/>outside Greater NYC</span></div>
     <svg viewBox="0 0 240 74" role="img" aria-label="134 applicants: 45 in Greater NYC, 85 outside and four unsure">
@@ -64,7 +68,7 @@ function ReelFigure({ kind, active }) {
   </figure>;
 }
 
-export function ApplicantReel(){
+export const ApplicantReel = forwardRef(function ApplicantReel(_, ref) {
   const carousel=useRef(null), track=useRef(null), selected=useRef(0), target=useRef(null);
   const [step,setStep]=useState(0),[play,setPlay]=useState(false);
   const [inView,setInView]=useState(false),[hovering,setHovering]=useState(false);
@@ -75,6 +79,14 @@ export function ApplicantReel(){
     setStep(bound);
     track.current?.scrollTo({left:bound*track.current.clientWidth,behavior:'instant'});
   };
+  useImperativeHandle(ref, () => ({
+    showQuote() {
+      setPlay(false);
+      move(deck.length - 1);
+      track.current?.focus({ preventScroll: true });
+      carousel.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    },
+  }));
   useEffect(()=>{
     if(!play||!inView||hovering)return;
     const id=window.setInterval(()=>{
@@ -143,7 +155,7 @@ export function ApplicantReel(){
     <div className="ar-a11y" aria-live={play?'off':'polite'}>Card {step+1} of {deck.length}. {deck[step].title}</div>
     <a className="ar-skip" href="#applicant-article-body">Read the story and explore the data ↓</a>
   </section>;
-}
+});
 
 export function ReachExplorer(){
   const [index,setIndex]=useState(1);
