@@ -34,3 +34,112 @@
   .applicant-editorial .applicant-chapter { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); grid-template-areas: 'copy viz'; column-gap: clamp(1.4rem, 4vw, 3.2rem); }
   .applicant-editorial .applicant-chapter:is(.applicant-chapter-timing,.applicant-chapter-world,.applicant-chapter-affiliations) { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-areas: 'viz copy'; }
 }
+
+/* Keep the editorial column readable while giving the carousel its own width. */
+.impact-article-applicant > article { max-width: none; }
+.impact-article-applicant :is(.impact-applicant-hero, .impact-article-cta) { max-width: 57rem; margin-inline: auto; }
+.impact-applicant-mobile-back, .impact-applicant-mobile-title { display: none; }
+.impact-applicant-shell .ar-deck { max-width: none; }
+
+@media (max-width: 768px) {
+  .impact-article.impact-article-applicant { position: relative; padding-top: 71px; }
+  .impact-article-applicant > .impact-article-back,
+  .impact-article-applicant .impact-applicant-hero .eyebrow { display: none; }
+  /* Keep the page's accessible name and H1 without using space above the cards. */
+  .impact-article-applicant .impact-applicant-hero {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); padding: 0; border: 0; margin: 0;
+  }
+  .impact-article-applicant .impact-applicant-shell {
+    --applicant-gutter: var(--space-lg);
+    --applicant-card-inset: max(1rem, calc((100% - 35rem) / 2));
+    margin: 0 calc(-1 * var(--applicant-gutter));
+  }
+  .impact-applicant-shell .ar-stage {
+    display: flex; flex-direction: column; min-height: calc(100svh - 71px);
+    border: 0; border-radius: 0;
+  }
+  .impact-applicant-shell :is(.ar-progress, .ar-controls, .ar-bottom) { padding-inline: var(--applicant-card-inset); }
+  .impact-applicant-shell .ar-progress { flex-shrink: 0; margin-top: .7rem; }
+  .impact-applicant-shell .ar-track { flex: 1; }
+  .impact-applicant-shell .ar-slide { padding: .55rem var(--applicant-card-inset) 0; }
+  .impact-applicant-shell .ar-layout { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: .85rem; }
+  .impact-applicant-shell .ar-note { max-width: 28ch; margin-bottom: .3rem; }
+  .impact-applicant-shell .ar-footnote { margin-top: .1rem; }
+  .impact-applicant-shell .ar-bottom { padding-block: .65rem 1rem; }
+  .impact-applicant-intro { margin-top: 1.15rem; }
+  .impact-applicant-mobile-title {
+    display: block; margin-bottom: 1rem; padding: 1.15rem 1rem;
+    border-top: 4px solid var(--accent-orange); background: var(--surface);
+  }
+  .impact-applicant-mobile-title p { margin: 0; }
+  .impact-applicant-mobile-title p:last-child { color: var(--gray-700); font-size: .92rem; line-height: 1.45; }
+  .impact-applicant-mobile-title h2 {
+    margin: .35rem 0 .5rem; color: var(--ink); text-wrap: balance;
+    font: 700 clamp(1.65rem, 7vw, 2.35rem)/1.08 var(--font-display);
+  }
+  .impact-applicant-mobile-back { display: block; }
+}
+
+@media (max-width: 620px) {
+  .impact-article-applicant .impact-applicant-shell { --applicant-gutter: 1rem; }
+}
+
+@media (min-width: 769px) {
+  .impact-applicant-shell { margin-inline: calc(-1 * var(--space-lg)); }
+  .impact-applicant-shell .ar-stage { border: 0; border-radius: 0; }
+  .impact-applicant-shell :is(.ar-progress, .ar-controls, .ar-bottom) {
+    max-width: 76rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+  .impact-applicant-shell .ar-slide {
+    min-height: 25rem;
+    padding: 1rem max(clamp(1.25rem, 4vw, 3rem), calc((100% - 70rem) / 2)) 0;
+  }
+  .impact-applicant-shell .ar-layout {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr; grid-template-areas: 'text visual' 'details visual';
+    align-items: start; gap: 0 clamp(1.5rem, 4vw, 4rem); padding-block: 1.2rem;
+  }
+  .impact-applicant-shell .ar-text { grid-area: text; min-width: 0; }
+  .impact-applicant-shell .ar-visual { grid-area: visual; min-width: 0; align-self: center; }
+  .impact-applicant-shell .ar-details { grid-area: details; }
+  .impact-applicant-shell .ar-slide h2 { font-size: clamp(2.5rem, 4.5vw, 4.25rem); margin-top: 0; }
+  .impact-applicant-shell .ar-note { font-size: clamp(1rem, 1.4vw, 1.2rem); }
+  .impact-applicant-shell .ar-footnote { font-size: .83rem; }
+  .impact-applicant-shell .ar-timing svg { max-width: 24rem; }
+  .impact-applicant-shell .ar-join { align-self: flex-start; }
+}
+
+/* Off-screen cards should not set the height of the visible card. */
+.impact-applicant-shell .ar-slide[aria-hidden] { contain: size; min-height: 0; overflow: hidden; }
+@media (max-width: 768px) {
+  .impact-applicant-shell .ar-slide { min-height: 0; }
+  .impact-applicant-shell .ar-slide h2 { font-size: clamp(1.75rem, 10vw, 2.45rem); }
+  .impact-applicant-shell .ar-progress { height: 24px; }
+}
+@media (min-width: 769px) {
+  .impact-article.impact-article-applicant { padding-top: calc(80px + 1.15rem); }
+  .impact-article-applicant .impact-applicant-hero h1 { font-size: clamp(2.25rem, 4.2vw, 3.45rem); margin-bottom: 0; }
+  .impact-applicant-shell .ar-world svg { max-width: 24rem; }
+  .impact-applicant-shell .ar-pack-pair { max-width: 27rem; margin-inline: auto; }
+}
+
+/* Keep the opening chart and its controls in view on short phones. */
+@media (max-width: 365px) and (max-height: 650px) {
+  .impact-applicant-shell .ar-stage { position: relative; }
+  .impact-applicant-shell .ar-progress { height: 19px; margin-top: 0; }
+  .impact-applicant-shell .ar-layout { gap: 0; }
+  .impact-applicant-shell .ar-slide { padding-top: .3rem; }
+  .impact-applicant-shell .ar-controls { position: absolute; top: 19px; right: 5px; z-index: 1; padding-inline: 0; }
+  .impact-applicant-shell .ar-step { display: none; }
+  .impact-applicant-shell .ar-brand { padding: 0 2.4rem .3rem 0; min-height: 2.55rem; }
+  .impact-applicant-shell .ar-slide h2 { margin-block: .45rem .32rem; font-size: 1.63rem; }
+  .impact-applicant-shell .ar-note { margin-bottom: .44rem; }
+  .impact-applicant-shell .ar-pool-row strong { font-size: 1.6rem; }
+  .impact-applicant-shell .ar-pool-row + .ar-pool-row { margin-top: .38rem; }
+  .impact-applicant-shell .ar-pool figcaption { margin-top: .35rem; }
+  .impact-applicant-shell .ar-footnote { margin-block: .35rem; }
+  .impact-applicant-shell .ar-context { padding-block: .16rem; margin-bottom: .36rem; }
+  .impact-applicant-shell .ar-source { padding-top: .25rem; }
+  .impact-applicant-shell .ar-bottom { padding-block: 0 .22rem; }
+}

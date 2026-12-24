@@ -94,10 +94,11 @@ export default function ImpactArticle() {
     );
   }
 
+  const isApplicantStory = story === applicantStory;
   const previewImage = story.socialImage || story.image;
   const related = narratives.stories.filter((entry) => entry.slug !== slug);
   return (
-    <main className="impact-page impact-article">
+    <main className={`impact-page impact-article${isApplicantStory ? ' impact-article-applicant' : ''}`}>
       <Seo
         title={`${story.title} | Data Diplomats`}
         description={story.description}
@@ -113,18 +114,18 @@ export default function ImpactArticle() {
         <Link to={IMPACT_INDEX}>← All impact stories</Link>
       </nav>
       <article aria-labelledby="impact-article-title">
-        <header className={`impact-article-hero impact-hero-${story.tint}${story === applicantStory ? ' impact-applicant-hero' : ''}`}>
+        <header className={`impact-article-hero impact-hero-${story.tint}${isApplicantStory ? ' impact-applicant-hero' : ''}`}>
           <p className="eyebrow">{story.kicker}</p>
           <h1 id="impact-article-title">{story.title}</h1>
-          {story !== applicantStory && <p className="impact-article-dek">{story.dek}</p>}
+          {!isApplicantStory && <p className="impact-article-dek">{story.dek}</p>}
           {story.partners?.length > 0 && <p className="impact-partners">With {story.partners.join(', ')}</p>}
         </header>
-        {story === applicantStory && <ApplicantEditorial story={story} />}
+        {isApplicantStory && <ApplicantEditorial story={story} />}
         {story.image && <img className="impact-article-image" src={story.image} alt={story.imageAlt} />}
-        {story !== applicantStory && <ul className="impact-stats impact-article-stats" aria-label="Project at a glance">
+        {!isApplicantStory && <ul className="impact-stats impact-article-stats" aria-label="Project at a glance">
           {story.stats.map(({ value, label }) => <li key={label}><strong>{value}</strong><span>{label}</span></li>)}
         </ul>}
-        {story !== applicantStory && <div className="impact-article-copy">
+        {!isApplicantStory && <div className="impact-article-copy">
           {story.body.map((block, index) => {
             const render = sections[block.type];
             return render ? <div key={index} className="impact-copy-block">{render(block)}</div> : null;

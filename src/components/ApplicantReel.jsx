@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import PropTypes from 'prop-types';
 import pool from '../data/applicantPool2026.json';
 import siteProperties from '../data/siteproperties.json';
 import voices from '../data/applicantVoices.json';
@@ -70,6 +71,8 @@ function ReelFigure({ kind, active }) {
     <figcaption>Share mentioning hands-on building or applied practice</figcaption>
   </figure>;
 }
+
+ReelFigure.propTypes = { kind: PropTypes.string.isRequired, active: PropTypes.bool.isRequired };
 
 export const ApplicantReel = forwardRef(function ApplicantReel(_, ref) {
   const carousel=useRef(null), track=useRef(null), selected=useRef(0), target=useRef(null);
@@ -144,11 +147,17 @@ export const ApplicantReel = forwardRef(function ApplicantReel(_, ref) {
       <div className="ar-track" ref={track} tabIndex="0" aria-label={`Swipe or use left and right arrow keys to move through ${deck.length} cards`} onScroll={sync} onKeyDown={keyboard} onPointerDown={()=>{target.current=null;setPlay(false);}}>
         {deck.map((s,i)=><div className={`ar-slide ar-${s.color}`} key={s.key} role="group" aria-roledescription="slide" aria-label={`${i+1} of ${deck.length}: ${s.topic}`} aria-hidden={step===i?undefined:true}>
           <div className="ar-brand"><img src="/images/logo3.png" alt="" /><span>Data Diplomats<br/><small>For Nonprofits</small></span><b>{s.topic}</b></div>
-          <h2>{s.title}</h2>
-          <p className="ar-note">{s.note}</p>
-          <ReelFigure kind={s.key} active={step===i}/>
-          {s.footer && <p className="ar-footnote">{s.footer}</p>}
-          {s.key==='growth' && <div className="ar-context"><b>Recorded submission spans</b><span>{prior.days} days before · {recent.days} days this time · first to last date, inclusive</span></div>}
+          <div className="ar-layout">
+            <div className="ar-text">
+              <h2>{s.title}</h2>
+              <p className="ar-note">{s.note}</p>
+            </div>
+            <div className="ar-visual"><ReelFigure kind={s.key} active={step===i}/></div>
+            <div className="ar-details">
+              {s.footer && <p className="ar-footnote">{s.footer}</p>}
+              {s.key==='growth' && <div className="ar-context"><b>Recorded submission spans</b><span>{prior.days} days before · {recent.days} days this time · first to last date, inclusive</span></div>}
+            </div>
+          </div>
           <p className="ar-source">datadiplomats.org <span>{s.source || 'Applicant questionnaires'}</span></p>
           {s.key==='voices' && <a className="ar-join" tabIndex={step===i?0:-1} href={siteProperties.volunteerFormUrl} target="_blank" rel="noopener noreferrer">Join the movement</a>}
         </div>)}
