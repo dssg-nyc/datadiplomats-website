@@ -23,6 +23,14 @@ test('applicant story aggregates reconcile and its small motivation count stays 
   assert.doesNotMatch(JSON.stringify(data), /docs\.google\.com|[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]{2,}/i);
 });
 
+test('affiliation motivation counts match the independently checked two-group split', () => {
+  const split = JSON.parse(read('../src/data/applicantAffiliationMotivations.json'));
+  assert.deepEqual(split.scope, { college: 75, company: 36, none: 15, other: 4, both: 3, mixed_uncertain: 1 });
+  assert.equal(Object.values(split.scope).reduce((n, value) => n + value, 0), data.periods[1].people);
+  assert.deepEqual(split.themes.map(({ counts }) => counts), [[55, 22], [54, 16], [41, 10], [31, 6], [23, 6]]);
+  assert.ok(split.themes.every(({ counts }) => counts.every((count, g) => count >= 5 && count <= [75, 36][g])));
+});
+
 test('production artifacts link the applicant story and the same report download path', { skip: !existsSync('dist/impact-stories/index.html') }, () => {
   const story = read(`../dist${APPLICANT_STORY}index.html`);
   const index = read('../dist/impact-stories/index.html');
@@ -32,14 +40,14 @@ test('production artifacts link the applicant story and the same report download
   assert.ok(story.includes('See chart data'));
   assert.ok(story.includes('The Tech Volunteer Boom: Data Diplomats’ Applicant Pool More Than Triples'));
   assert.ok(index.includes('The Tech Volunteer Boom'));
-  assert.equal((story.match(/class="applicant-chapter-viz"/g) || []).length, 7);
+  assert.equal((story.match(/class="applicant-chapter-viz"/g) || []).length, 8);
   assert.ok(story.includes('Read the applicant’s words'));
   assert.ok(story.includes('whether they were currently employed'));
   assert.ok(story.includes('56 said they were interested'));
   assert.ok(story.includes('27% used language about responsible or accessible AI'));
   assert.doesNotMatch(story, /Global Demand for Nonprofit Tech Surges|surged from negligible/i);
   assert.ok(story.includes('Applicant data story carousel'));
-  assert.equal((story.match(/aria-roledescription="slide"/g) || []).length, 9);
+  assert.equal((story.match(/aria-roledescription="slide"/g) || []).length, 10);
   assert.ok(story.includes('Estimated locations'));
   assert.ok(story.includes('2027 cohort only.'));
   assert.ok(!story.includes('The 2026 form did not ask this question'));
@@ -51,8 +59,13 @@ test('production artifacts link the applicant story and the same report download
   assert.ok(story.includes('Universities &amp; education'));
   assert.ok(story.includes('Companies &amp; workplaces'));
   assert.ok(story.includes('Four ambitions in 134 answers'));
-  assert.ok(story.includes('9 of 9: In their words'));
+  assert.ok(story.includes('10 of 10: In their words'));
   assert.ok(story.includes('Join the movement'));
+  assert.ok(story.includes('9 of 10: Goals by affiliation'));
+  assert.equal((story.match(/class="ar-plot ar-sankey"/g) || []).length, 2);
+  assert.ok(story.includes('Not charted:'));
+  assert.ok(story.includes('41/75'));
+  assert.ok(story.includes('16/36'));
   assert.ok(story.includes('A 2027 cohort applicant on building community trust.'));
   assert.equal((story.match(/class="ar-voice"/g) || []).length, 1);
   assert.ok(story.includes('class="ar-voices"'));
