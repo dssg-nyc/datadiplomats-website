@@ -1,5 +1,7 @@
 import { useRef } from 'react';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
+import { IMPACT_INDEX } from '../data/impactRoutes';
 import { ApplicantReel, GrowthPlot, ReachExplorer } from './ApplicantReel';
 import { ExtraPlot } from './ApplicantReelExtra';
 import ApplicantAffiliationSankey from './ApplicantAffiliationSankey';
@@ -22,6 +24,9 @@ export default function ApplicantEditorial({ story }) {
   return <>
     <div className="impact-applicant-shell"><ApplicantReel ref={reel} /></div>
     <div className="impact-applicant-intro" id="applicant-article-body" tabIndex="-1">
+      <nav className="impact-article-back impact-applicant-mobile-back" aria-label="Breadcrumb">
+        <Link to={IMPACT_INDEX}>← All impact stories</Link>
+      </nav>
       <p className="impact-partners">Data Diplomats for Nonprofits · 2026 Impact Report</p>
       <p className="impact-article-dek">{story.dek}</p>
     </div>

@@ -1,7 +1,7 @@
 .impact-applicant-hero { padding-block: clamp(1.25rem,3vw,2rem); }
 .impact-applicant-hero h1 { font-size: clamp(1.75rem,4vw,3.5rem); margin-block: .45rem 0; }
 .impact-applicant-shell { margin-top: clamp(1rem,3vw,1.9rem); }
-.impact-applicant-shell .ar-deck { max-width: 390px; margin: 0 auto; padding: 0; display: block; min-height: 0; color: #0b254d; }
+.impact-applicant-shell .ar-deck { margin: 0 auto; padding: 0; display: block; min-height: 0; color: #0b254d; }
 .ar-stage { --ar-ink: #102951; --ar-paper:var(--primary-orange,#f47e2d); background:var(--ar-paper); color:var(--ar-ink); border:1px solid #102951; border-radius: 1rem; overflow:hidden; }
 .ar-stage[data-theme=navy], .ar-navy { --ar-paper:var(--primary-blue,#002d72); --ar-ink:var(--paper,#f3ecdd); }
 .ar-stage[data-theme=mint], .ar-mint { --ar-paper:var(--accent-green,#2f6b52); --ar-ink:var(--paper,#f3ecdd); }
