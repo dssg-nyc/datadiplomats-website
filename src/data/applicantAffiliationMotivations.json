@@ -1,0 +1,47 @@
+{
+  "scope": {
+    "college": 75,
+    "company": 36,
+    "none": 15,
+    "mixed_uncertain": 1,
+    "other": 4,
+    "both": 3
+  },
+  "themes": [
+    {
+      "label": "Learning or career growth",
+      "counts": [
+        55,
+        22
+      ]
+    },
+    {
+      "label": "Public or nonprofit benefit",
+      "counts": [
+        54,
+        16
+      ]
+    },
+    {
+      "label": "Hands-on work or practice",
+      "counts": [
+        41,
+        10
+      ]
+    },
+    {
+      "label": "Learning or building with peers",
+      "counts": [
+        31,
+        6
+      ]
+    },
+    {
+      "label": "Responsible or accessible AI/data",
+      "counts": [
+        23,
+        6
+      ]
+    }
+  ]
+}

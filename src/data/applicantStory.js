@@ -55,6 +55,13 @@ export default {
         'The prompts differed and themes can overlap. These are patterns in what people wrote, not rankings or proof of how individual preferences changed.',
       ],
     },
+    {
+      key: 'affiliation-motivation', label: 'Goals by affiliation', title: 'Hands-on work and public benefit showed the clearest gaps',
+      paragraphs: [
+        'Among the 75 applicants who listed only a college or university, 55% mentioned hands-on building or practice and 72% mentioned a public or nonprofit benefit. Among the 36 who listed only a company, the shares were 28% and 44%, respectively.',
+        'Affiliations were self-reported, not proof of current enrollment or full-time work. Few applicants in either group explicitly said they wanted to lead a project, so the answers do not establish a difference in who wants to lead.',
+      ],
+    },
   ],
   closing: 'A small first task, a project mentor and a way to contribute without a live meeting could make it easier for volunteers to join from different places or work on different schedules. The chapter responses offer a reason to test a local pilot. Whether these ideas lead to more useful tools for nonprofits will depend on what volunteers and community partners can build together.',
 };
