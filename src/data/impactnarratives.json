@@ -373,6 +373,8 @@
         }
       ],
       "slug": "mcp-german-social-services",
+      "image": "/images/impact/german-social-services-cover.jpg",
+      "imageAlt": "Illustration of a route to a lit, accessible doorway beside a clock and phone.",
       "description": "How Berlin hackathon volunteers built a Model Context Protocol server to find German social services and identify missing accessibility and contact data.",
       "body": [
         {
@@ -487,6 +489,8 @@
         }
       ],
       "slug": "nonprofit-website-performance",
+      "image": "/images/impact/lighter-nonprofit-websites-cover.jpg",
+      "imageAlt": "Illustration of image tiles moving around a phone displaying a nonprofit web page.",
       "description": "Volunteers found that large images were a common source of slow pages across ten nonprofit websites. See the analysis and the fixes they proposed to test.",
       "body": [
         {
