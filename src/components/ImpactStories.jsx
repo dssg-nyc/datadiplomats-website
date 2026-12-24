@@ -78,9 +78,8 @@ const ImpactStories = () => (
 
     <div className="weekend-paper">
       <header className="weekend-masthead">
-        <p className="weekend-edition">Data Diplomats · The Weekend Edition</p>
-        <h1>Impact Stories</h1>
-        <p className="weekend-tagline">Reporting on civic tech for the public good.</p>
+        <h1>The Data Diplomat</h1>
+        <p className="weekend-tagline">Impact stories for social good</p>
       </header>
       <nav className="weekend-folio" aria-label="Impact Stories edition">
         <span>Front page</span>
@@ -88,31 +87,30 @@ const ImpactStories = () => (
       </nav>
       <div className="weekend-front">
         <article className="weekend-lead" aria-labelledby="weekend-lead-title">
+          <div className="weekend-lead-head">
+            <p className="weekend-kicker">Featured story · Applicant research</p>
+            <h2 id="weekend-lead-title"><Link to={APPLICANT_STORY}>{applicantStory.title}</Link></h2>
+          </div>
           <figure className="weekend-cover">
             <img src={applicantStory.socialImage} width="1200" height="630" alt="Applicant growth from 37 to 134, a rise of 262 percent" fetchpriority="high" />
           </figure>
-          <div className="weekend-copy">
-            <p className="weekend-kicker">Lead story · Applicant research</p>
-            <h2 id="weekend-lead-title"><Link to={APPLICANT_STORY}>{applicantStory.title}</Link></h2>
+          <div className="weekend-lead-foot">
             <p className="weekend-dek">From 37 to 134 applicants: who applied, what they want to build, and how to make it easier to volunteer.</p>
             <Link className="weekend-link" to={APPLICANT_STORY}>Read the lead story <span aria-hidden="true">↗</span></Link>
           </div>
         </article>
-        <section className="weekend-field" aria-labelledby="weekend-field-title">
-          <header className="weekend-sectionhead"><h2 id="weekend-field-title">From the field</h2><p>Impact desk</p></header>
-          <div className="weekend-grid">
-            {narratives.stories.map((story) => (
-              <article key={story.id} id={story.id} className={`weekend-tile${story.slug === 'kavi-empower' ? ' weekend-map-tile' : ''}`}>
-                <StoryCover story={story} />
-                <div className="weekend-copy">
-                  <p className="weekend-kicker">{story.kicker}</p>
-                  <h3><Link to={impactStoryPath(story.slug)}>{story.title}</Link></h3>
-                  <p className="weekend-dek">{story.dek}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <h2 className="weekend-sectionhead">From the field</h2>
+        <p className="weekend-desk">Impact desk</p>
+        {narratives.stories.map((story) => (
+          <article key={story.id} id={story.id} className={`weekend-tile weekend-${story.slug}`}>
+            <header className="weekend-tile-head">
+              <p className="weekend-kicker">{story.kicker}</p>
+              <h3><Link to={impactStoryPath(story.slug)}>{story.title}</Link></h3>
+            </header>
+            <StoryCover story={story} />
+            <p className="weekend-dek">{story.dek}</p>
+          </article>
+        ))}
       </div>
       <nav className="weekend-directory" aria-label="More in this edition">
         <a href="#tools">Open-source tools <span aria-hidden="true">↘</span></a>

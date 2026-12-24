@@ -132,62 +132,84 @@ section.impact-article-cta { display: block; margin: clamp(2rem, 6vw, 3.5rem) 0 
 .impact-copy-block figure img { width: 100%; height: auto; display: block; border-radius: var(--radius-lg); }
 .impact-copy-block figcaption { font-size: 0.9rem; color: var(--gray-700); margin-top: 0.4rem; }
 
-/* Weekend Edition front page. Other Impact Stories routes keep their own layout. */
+/* The Data Diplomat index. The article routes keep their own layout. */
+@font-face {
+  font-family: 'Data Diplomat Masthead';
+  src: url('/fonts/UnifrakturMaguntia-Book.ttf') format('truetype');
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
 .impact-weekend { background: #f8ede0; color: #102951; padding-top: 81px; }
-.weekend-paper { max-width: 70rem; margin: 0 auto; padding: 0 1rem 1.55rem; }
-.weekend-masthead { background: #102951; margin-inline: -1rem; padding: 1.35rem 1rem .95rem; }
-.weekend-masthead h1, .weekend-front h2, .weekend-front h3 {
-  font-family: Georgia, "Times New Roman", serif; letter-spacing: -.035em; line-height: 1.08; margin: 0; color: #102951;
-}
-.weekend-masthead h1 { color: #fff9ea; font-size: clamp(2.5rem, 11vw, 5.4rem); font-style: italic; }
-.weekend-masthead .weekend-edition, .weekend-folio, .weekend-kicker, .weekend-sectionhead p, .weekend-link {
-  font-size: .64rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase;
-}
-.weekend-masthead .weekend-edition { color: #ffd0a7; margin: 0 0 .3rem; }
-.weekend-masthead .weekend-tagline { color: #f5d7ba; font-family: Georgia, serif; font-style: italic; font-size: .95rem; margin: .55rem 0 0; }
+.weekend-paper { max-width: 80rem; margin: 0 auto; padding: 0 1rem 1.55rem; }
+.weekend-masthead { background: #102951; margin-inline: -1rem; padding: 1rem 1rem 1.1rem; text-align: center; }
+.weekend-masthead h1 { color: #fff9ea; font: 400 clamp(2.15rem, 10vw, 4.75rem)/1.02 'Data Diplomat Masthead', Georgia, serif; letter-spacing: -.015em; margin: 0; }
+.weekend-masthead .weekend-tagline { color: #f5d7ba; font: italic 1.06rem Georgia, serif; margin: .45rem 0 0; }
+.weekend-folio, .weekend-kicker, .weekend-link { font-size: .64rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
 .weekend-folio { background: #e88447; color: #102951; display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: space-between; margin: 0 -1rem; padding: .45rem 1rem; }
 .weekend-folio a { color: inherit; text-underline-offset: .18em; }
-.weekend-front { padding-top: .8rem; }
-.weekend-lead, .weekend-tile { background: #fff9ee; border: 1px solid #d8c3ae; min-width: 0; }
-.weekend-lead .weekend-copy { padding: .7rem .75rem .85rem; }
-.weekend-front h2 { font-size: clamp(1.85rem, 8vw, 3.5rem); }
-.weekend-front h3 { font-size: clamp(.95rem, 4vw, 1.23rem); overflow-wrap: break-word; }
-.weekend-front :is(h2, h3) a { text-decoration: none; color: inherit; }
+.weekend-front { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; padding-top: .8rem; }
+.weekend-front h2, .weekend-front h3, .weekend-desk { font-family: Georgia, 'Times New Roman', serif; letter-spacing: -.026em; line-height: 1.08; margin: 0; color: #102951; }
+.weekend-front :is(h2, h3) a { text-decoration: none; color: inherit; font-weight: inherit; }
 .weekend-front :is(h2, h3) a:hover, .weekend-front :is(h2, h3) a:focus-visible { text-decoration: underline; text-underline-offset: .12em; }
-.weekend-kicker { color: #98370d; line-height: 1.4; margin: 0 0 .42rem; }
-.weekend-front .weekend-dek { margin: .45rem 0 0; font: 1rem/1.46 Georgia, serif; color: #354867; }
+.weekend-lead, .weekend-tile { background: #fff9ee; border: 1px solid #d8c3ae; min-width: 0; }
+.weekend-lead { grid-column: 1 / -1; display: grid; }
+.weekend-lead .weekend-cover { grid-row: 1; }
+.weekend-lead-head { padding: .7rem .75rem 0; }
+.weekend-lead-foot { padding: 0 .75rem .85rem; }
+.weekend-lead h2 { font-size: clamp(1.75rem, 7.7vw, 3.05rem); text-wrap: balance; }
+.weekend-front h3 { font-size: clamp(1rem, 4.1vw, 1.35rem); overflow-wrap: break-word; }
+.weekend-kicker { color: #90350c; line-height: 1.4; margin: 0 0 .35rem; }
+.weekend-front .weekend-dek { margin: .45rem 0 0; font: 1rem/1.42 Georgia, serif; color: #354867; }
 .weekend-link { display: inline-block; color: #912f07; margin-top: .55rem; padding: .28rem 0; text-underline-offset: .2em; }
-.weekend-front .weekend-field { display: block; margin: 1.15rem 0 0; padding: 0; overflow: visible; }
-.weekend-sectionhead { display: flex; gap: .5rem; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #c89273; padding: 0 0 .4rem; margin-bottom: .55rem; }
-.weekend-sectionhead h2 { font-size: 1.35rem; font-style: italic; }
-.weekend-sectionhead p { color: #425575; margin: 0; }
-.weekend-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-.weekend-tile { scroll-margin-top: 6rem; }
-.weekend-tile .weekend-copy { padding: .55rem .5rem .62rem; }
-.weekend-tile .weekend-kicker { font-size: .56rem; letter-spacing: .1em; }
+.weekend-front .weekend-sectionhead { font-size: 1.3rem; font-style: italic; margin: .45rem 0 0; }
+.weekend-desk { text-align: right; align-self: end; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .11em; }
+.weekend-sectionhead, .weekend-desk { border-bottom: 1px solid #c89273; padding-bottom: .4rem; }
+.weekend-tile { scroll-margin-top: 6rem; display: grid; grid-template-rows: auto 1fr; }
+.weekend-tile-head { padding: .5rem .45rem .65rem; }
+.weekend-tile .weekend-kicker { font-size: .56rem; letter-spacing: .09em; }
 .weekend-tile .weekend-dek { display: none; }
-.weekend-cover { position: relative; overflow: hidden; margin: 0; background-color: #e9e1d2; }
-.weekend-cover img, .weekend-cover svg { display: block; width: 100%; height: auto; }
+.weekend-cover { overflow: hidden; margin: 0; background-color: #e9e1d2; }
+.weekend-cover img { display: block; width: 100%; height: auto; }
 .weekend-lead .weekend-cover img { aspect-ratio: 1200 / 630; }
+.weekend-tile .weekend-cover { grid-row: 1; }
 .weekend-tile .weekend-cover img { aspect-ratio: 16 / 10; object-fit: cover; }
-.weekend-cover figcaption { color: #374a64; background: #fffaf1; padding: .2rem .3rem; font-size: .56rem; line-height: 1.35; }
-.weekend-cover figcaption a { color: inherit; text-underline-offset: .12em; }
-.weekend-cover-pending { background: repeating-linear-gradient(140deg, #eee7dc, #eee7dc 7px, #e8dfd0 7px, #e8dfd0 8px); text-transform: uppercase; letter-spacing: .09em; font-weight: 700; aspect-ratio: 16 / 10; display: grid; place-items: center; color: #425575; font-size: .76rem; text-align: center; padding: .4rem; }
-.weekend-map-tile { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
-.weekend-map-tile .weekend-map img { object-fit: contain; aspect-ratio: 1.55; }
-.weekend-map-tile .weekend-map figcaption { text-align: center; }
+.weekend-cover figcaption { color: #374a64; background: #fffaf1; padding: .2rem .3rem; font-size: .57rem; line-height: 1.35; text-align: center; }
+.weekend-cover-pending { background: repeating-linear-gradient(140deg, #eee7dc, #eee7dc 7px, #e8dfd0 7px, #e8dfd0 8px); aspect-ratio: 16 / 10; display: grid; place-items: center; color: #425575; text-transform: uppercase; letter-spacing: .09em; font-size: .66rem; font-weight: 700; text-align: center; padding: .4rem; }
+.weekend-kavi-empower { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; align-items: center; }
+.weekend-kavi-empower .weekend-cover { grid-column: 1; }
+.weekend-kavi-empower .weekend-tile-head { grid-column: 2; grid-row: 1; }
+.weekend-kavi-empower .weekend-map img { aspect-ratio: 1280 / 400; object-fit: contain; }
 .weekend-directory { display: flex; flex-wrap: wrap; gap: .55rem 1.4rem; border-block: 1px solid #c49b84; margin-top: 1rem; padding: .65rem 0; }
-.weekend-directory a { color: #102951; font-family: var(--font-display); font-weight: 700; text-underline-offset: .19em; }
+.weekend-directory a { color: #102951; font-family: Georgia, serif; font-weight: 700; text-underline-offset: .19em; }
 .weekend-directory a span { color: #98370d; }
+.impact-weekend #tools, .impact-weekend #funder-faq { scroll-margin-top: 6rem; }
 @media (max-width: 768px) { .impact-weekend { padding-top: 71px; } }
 @media (min-width: 850px) {
-  .weekend-masthead { padding: 1.75rem 1.3rem 1.15rem; }
-  .weekend-folio { padding-inline: 1.3rem; }
-  .weekend-front { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 1.35rem; padding-top: .95rem; }
-  .weekend-front .weekend-field { margin-top: .2rem; }
-  .weekend-lead .weekend-copy { padding: 1rem 1.15rem 1.25rem; }
-  .weekend-tile .weekend-dek { display: block; font-size: .88rem; }
-  .weekend-tile .weekend-copy { padding: .65rem .65rem .75rem; }
-  .weekend-cover figcaption { font-size: .65rem; }
+  .weekend-masthead, .weekend-folio { margin-inline: 0; }
+  .weekend-front h2, .weekend-front h3 { font-weight: 700; }
+  .weekend-front { grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: .85rem; row-gap: 0; padding: .7rem .85rem 0; border-top: 3px double #102951; margin-top: .65rem; }
+  .weekend-lead { grid-area: 1 / 2 / 4; display: block; padding: 0 1.1rem .85rem; border-inline: 1px solid #b6a392; border-block: none; background: transparent; }
+  .weekend-lead-head, .weekend-lead-foot { padding: 0; }
+  .weekend-lead h2 { margin: .4rem 0 .7rem; font-size: clamp(1.95rem, 3.4vw, 3.0625rem); }
+  .weekend-lead .weekend-dek { font-size: 1.18rem; margin-top: .65rem; }
+  .weekend-front .weekend-sectionhead { grid-area: 1 / 1; margin: 0; }
+  .weekend-desk { grid-area: 1 / 3; text-align: left; font-size: 1.3rem; letter-spacing: -.026em; text-transform: none; font-style: italic; }
+  .weekend-families-for-safe-streets { grid-area: 2 / 1; }
+  .weekend-nourishai-queens { grid-area: 2 / 3; }
+  .weekend-mcp-german-social-services { grid-area: 3 / 1; }
+  .weekend-nonprofit-website-performance { grid-area: 3 / 3; }
+  .weekend-tile { display: block; padding-block: .6rem .7rem; border: 0; background: transparent; }
+  .weekend-families-for-safe-streets, .weekend-nourishai-queens { border-bottom: 1px solid #c9ab93; }
+  .weekend-tile-head { padding: 0 0 .4rem; }
+  .weekend-tile .weekend-dek { display: block; font-size: .94rem; }
+  .weekend-tile .weekend-cover img { aspect-ratio: 2.08; }
+  .weekend-cover-pending { aspect-ratio: auto; min-height: 3.875rem; font-size: .57rem; }
+  .weekend-kavi-empower { grid-area: 4 / 2; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 .8rem; align-items: start; padding: .85rem 1.1rem .15rem; border-inline: 1px solid #b6a392; position: relative; }
+  .weekend-kavi-empower::before { content: ''; position: absolute; top: 0; inset-inline: 1.1rem; border-top: 1px solid #b6a392; }
+  .weekend-kavi-empower .weekend-cover { grid-row: 1 / span 2; align-self: center; }
+  .weekend-kavi-empower .weekend-map img { aspect-ratio: 1280 / 400; }
+  .weekend-kavi-empower .weekend-dek { grid-area: 2 / 2; margin: 0; }
+  .weekend-kavi-empower h3 { font-size: clamp(1.1rem, 2vw, 1.55rem); }
+  .weekend-directory { margin-inline: .85rem; }
 }
-.impact-weekend #tools, .impact-weekend #funder-faq { scroll-margin-top: 6rem; }
