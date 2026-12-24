@@ -1,0 +1,1035 @@
+{
+ "notes": {
+  "statusOnly": 14,
+  "incompleteIdentityEntries": 3
+ },
+ "groups": [
+  {
+   "id": "education",
+   "title": "Universities & education",
+   "items": [
+    {
+     "name": "Addis Ababa University",
+     "abbr": "AAU",
+     "asset": "m-dfdc58fb.png",
+     "featured": false,
+     "x": 70,
+     "y": 74.5,
+     "r": 7.8,
+     "square": true
+    },
+    {
+     "name": "Alabama School of Cyber Technology and Engineering",
+     "abbr": "ASOC",
+     "asset": null,
+     "featured": false,
+     "x": 86.7,
+     "y": 74.5,
+     "r": 7.8
+    },
+    {
+     "name": "Amity University, Noida",
+     "abbr": "AUN",
+     "asset": null,
+     "featured": false,
+     "x": 78.3,
+     "y": 89,
+     "r": 7.8
+    },
+    {
+     "name": "Aror University of Art, Architecture, Design and Heritage",
+     "abbr": "AUOA",
+     "asset": null,
+     "featured": false,
+     "x": 78.3,
+     "y": 60,
+     "r": 7.8
+    },
+    {
+     "name": "Baruch College",
+     "abbr": "BC",
+     "asset": "14-42510ae9.png",
+     "featured": false,
+     "x": 61.6,
+     "y": 60,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Bhavan’s Vivekananda College",
+     "abbr": "BVC",
+     "asset": null,
+     "featured": false,
+     "x": 95.1,
+     "y": 60,
+     "r": 7.8
+    },
+    {
+     "name": "Brooklyn College",
+     "abbr": "BC",
+     "asset": "16-db5f1215.png",
+     "featured": false,
+     "x": 95.1,
+     "y": 89,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Cal Poly San Luis Obispo",
+     "abbr": "CP",
+     "asset": "24-30fedc6d.png",
+     "featured": false,
+     "x": 61.6,
+     "y": 89,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "City College of New York",
+     "abbr": "CCON",
+     "asset": "24-7a99fd9c.png",
+     "featured": false,
+     "x": 53.2,
+     "y": 74.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "CodePath",
+     "abbr": "C",
+     "asset": "8-3ecae950.png",
+     "featured": false,
+     "x": 103.4,
+     "y": 74.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "College of Southern Nevada",
+     "abbr": "COSN",
+     "asset": "26-9c5dac42.png",
+     "featured": false,
+     "x": 111.8,
+     "y": 89,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Columbia University",
+     "abbr": "CU",
+     "asset": "19-597be3ec.png",
+     "featured": false,
+     "x": 44.9,
+     "y": 89,
+     "r": 7.8,
+     "square": true
+    },
+    {
+     "name": "CUNY School of Professional Studies",
+     "abbr": "CSOP",
+     "asset": "35-5d6cbde0.png",
+     "featured": false,
+     "x": 70,
+     "y": 45.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "ESSEC Business School",
+     "abbr": "EBS",
+     "asset": "21-c3c07fb8.png",
+     "featured": false,
+     "x": 86.7,
+     "y": 45.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Federal University of Paraíba",
+     "abbr": "FUOP",
+     "asset": "29-caab56e7.png",
+     "featured": false,
+     "x": 86.7,
+     "y": 103.5,
+     "r": 7.8,
+     "square": true
+    },
+    {
+     "name": "Georgia Tech",
+     "abbr": "GT",
+     "asset": "12-5ef5a9c9.png",
+     "featured": false,
+     "x": 70,
+     "y": 103.5,
+     "r": 7.8,
+     "square": true
+    },
+    {
+     "name": "Higher Institute of Science and Technology of Mozambique",
+     "abbr": "HIOS",
+     "asset": null,
+     "featured": false,
+     "x": 44.9,
+     "y": 60,
+     "r": 7.8
+    },
+    {
+     "name": "IIT Kharagpur",
+     "abbr": "IK",
+     "asset": "m-cc3a1006.png",
+     "featured": false,
+     "x": 111.8,
+     "y": 60,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "IIT Madras",
+     "abbr": "IM",
+     "asset": "10-45e99f75.png",
+     "featured": false,
+     "x": 78.3,
+     "y": 118,
+     "r": 7.8,
+     "square": true
+    },
+    {
+     "name": "Izmir University of Economics",
+     "abbr": "IUOE",
+     "asset": "29-75a55db1.png",
+     "featured": false,
+     "x": 78.3,
+     "y": 31,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Livingstone College",
+     "abbr": "LC",
+     "asset": "19-43d5a5bc.png",
+     "featured": false,
+     "x": 103.4,
+     "y": 45.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "London School of Economics",
+     "abbr": "LSOE",
+     "asset": "26-50d9af52.png",
+     "featured": false,
+     "x": 103.4,
+     "y": 103.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Monroe University",
+     "abbr": "MU",
+     "asset": null,
+     "featured": false,
+     "x": 53.2,
+     "y": 103.5,
+     "r": 7.8
+    },
+    {
+     "name": "NED University of Engineering & Technology",
+     "abbr": "NUOE",
+     "asset": "42-98187a67.png",
+     "featured": false,
+     "x": 53.2,
+     "y": 45.5,
+     "r": 7.8,
+     "square": true
+    },
+    {
+     "name": "New Jersey Institute of Technology",
+     "abbr": "NJIO",
+     "asset": "34-56c638df.png",
+     "featured": false,
+     "x": 120.2,
+     "y": 45.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "New York University",
+     "abbr": "NYU",
+     "asset": "19-755b0306.png",
+     "featured": false,
+     "x": 120.2,
+     "y": 103.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Northwestern University",
+     "abbr": "NU",
+     "asset": "m-2e41c1b3.png",
+     "featured": false,
+     "x": 36.5,
+     "y": 103.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Rajiv Gandhi Institute of Petroleum Technology",
+     "abbr": "RGIO",
+     "asset": null,
+     "featured": false,
+     "x": 36.5,
+     "y": 45.5,
+     "r": 7.8
+    },
+    {
+     "name": "Rutgers University - New Brunswick",
+     "abbr": "RUNB",
+     "asset": "m-3d88d7fb.png",
+     "featured": false,
+     "x": 120.2,
+     "y": 74.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "San Jose State University",
+     "abbr": "SJSU",
+     "asset": "25-ca6a3277.png",
+     "featured": false,
+     "x": 128.6,
+     "y": 89,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Stony Brook University",
+     "abbr": "SBU",
+     "asset": "22-940b8de6.png",
+     "featured": false,
+     "x": 36.5,
+     "y": 74.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Symbiosis International University",
+     "abbr": "SIU",
+     "asset": "34-445e160d.png",
+     "featured": false,
+     "x": 28.1,
+     "y": 60,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Tribhuvan University",
+     "abbr": "TU",
+     "asset": "20-6dd5bdec.png",
+     "featured": false,
+     "x": 61.6,
+     "y": 31,
+     "r": 7.8,
+     "square": true
+    },
+    {
+     "name": "UC Berkeley",
+     "abbr": "UB",
+     "asset": "11-16f781da.png",
+     "featured": false,
+     "x": 95.1,
+     "y": 31,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "United International University",
+     "abbr": "UIU",
+     "asset": "31-e54bf6c5.png",
+     "featured": false,
+     "x": 95.1,
+     "y": 118,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Universidad Cenfotec",
+     "abbr": "UC",
+     "asset": "20-079c60dd.png",
+     "featured": false,
+     "x": 61.6,
+     "y": 118,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Universidade Aberta",
+     "abbr": "UA",
+     "asset": null,
+     "featured": false,
+     "x": 70,
+     "y": 16.5,
+     "r": 7.8
+    },
+    {
+     "name": "Université Marie et Louis Pasteur",
+     "abbr": "UMEL",
+     "asset": null,
+     "featured": false,
+     "x": 86.7,
+     "y": 16.5,
+     "r": 7.8
+    },
+    {
+     "name": "University of Arizona",
+     "abbr": "UOA",
+     "asset": "21-2c23332f.png",
+     "featured": false,
+     "x": 86.7,
+     "y": 132.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Central Florida",
+     "abbr": "UOCF",
+     "asset": "m-4451bf0b.png",
+     "featured": false,
+     "x": 70,
+     "y": 132.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Chicago",
+     "abbr": "UOC",
+     "asset": "21-b28e8b21.png",
+     "featured": false,
+     "x": 28.1,
+     "y": 89,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Cincinnati",
+     "abbr": "UOC",
+     "asset": "24-9853a7e1.png",
+     "featured": false,
+     "x": 128.6,
+     "y": 60,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Delaware",
+     "abbr": "UOD",
+     "asset": "22-81c4ff14.png",
+     "featured": false,
+     "x": 111.8,
+     "y": 118,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Exeter",
+     "abbr": "UOE",
+     "asset": "20-b01ee490.png",
+     "featured": false,
+     "x": 44.9,
+     "y": 118,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Hong Kong",
+     "abbr": "UOHK",
+     "asset": "m-6b014b07.png",
+     "featured": false,
+     "x": 44.9,
+     "y": 31,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Ibadan",
+     "abbr": "UOI",
+     "asset": "20-1b0021df.png",
+     "featured": false,
+     "x": 111.8,
+     "y": 31,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Illinois Urbana-Champaign",
+     "abbr": "UOIU",
+     "asset": "39-26c86e8b.png",
+     "featured": false,
+     "x": 136.9,
+     "y": 45.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Michigan",
+     "abbr": "UOM",
+     "asset": "22-fdd02d31.png",
+     "featured": false,
+     "x": 136.9,
+     "y": 103.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Michigan Institute for Social Research",
+     "abbr": "UOMI",
+     "asset": null,
+     "featured": false,
+     "x": 19.7,
+     "y": 103.5,
+     "r": 7.8
+    },
+    {
+     "name": "University of North Carolina at Charlotte",
+     "abbr": "UNCC",
+     "asset": "41-c402ecdd.png",
+     "featured": false,
+     "x": 19.7,
+     "y": 45.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Palermo",
+     "abbr": "UOP",
+     "asset": "21-37341b7f.png",
+     "featured": false,
+     "x": 28.1,
+     "y": 31,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Seville",
+     "abbr": "UOS",
+     "asset": "21-6f164710.png",
+     "featured": false,
+     "x": 128.6,
+     "y": 31,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of South Florida",
+     "abbr": "UOSF",
+     "asset": "27-e0fe16e3.png",
+     "featured": false,
+     "x": 128.6,
+     "y": 118,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Southern California",
+     "abbr": "UOSC",
+     "asset": "33-9282b939.png",
+     "featured": false,
+     "x": 28.1,
+     "y": 118,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Texas at Dallas",
+     "abbr": "UOTA",
+     "asset": "29-5d793db7.png",
+     "featured": false,
+     "x": 19.7,
+     "y": 74.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of the People",
+     "abbr": "UOTP",
+     "asset": "24-d4a09b58.png",
+     "featured": false,
+     "x": 11.4,
+     "y": 60,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Waterloo",
+     "abbr": "UOW",
+     "asset": "22-a07da6c1.png",
+     "featured": false,
+     "x": 136.9,
+     "y": 74.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "University of Wisconsin–Madison",
+     "abbr": "UOW",
+     "asset": "31-4899c7eb.png",
+     "featured": false,
+     "x": 145.3,
+     "y": 89,
+     "r": 7.8,
+     "square": true
+    },
+    {
+     "name": "University of Wollongong",
+     "abbr": "UOW",
+     "asset": "24-e172d6c8.png",
+     "featured": false,
+     "x": 103.4,
+     "y": 132.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Vanier College",
+     "abbr": "VC",
+     "asset": "14-15da2778.png",
+     "featured": false,
+     "x": 53.2,
+     "y": 132.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Virginia Tech",
+     "abbr": "VT",
+     "asset": "13-09f36d36.png",
+     "featured": false,
+     "x": 53.2,
+     "y": 16.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Virtual University of Pakistan",
+     "abbr": "VUOP",
+     "asset": "m-99ffcd76.png",
+     "featured": false,
+     "x": 103.4,
+     "y": 16.5,
+     "r": 7.8,
+     "square": false
+    },
+    {
+     "name": "Wellesley College",
+     "abbr": "WC",
+     "asset": "17-aa290765.png",
+     "featured": false,
+     "x": 78.3,
+     "y": 147,
+     "r": 7.8,
+     "square": false
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "title": "Companies & workplaces",
+   "items": [
+    {
+     "name": "A+E Global Media",
+     "abbr": "AGM",
+     "asset": "16-554e2b15.png",
+     "featured": false,
+     "x": 55.9,
+     "y": 95.9,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "Alarm.com",
+     "abbr": "A",
+     "asset": "9-9382222c.png",
+     "featured": false,
+     "x": 39.6,
+     "y": 67.5,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "Anthropic",
+     "abbr": "A",
+     "asset": "9-b780a23b.png",
+     "featured": false,
+     "x": 43,
+     "y": 86,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "ASAPP",
+     "abbr": "ASAPP",
+     "asset": "5-909970d8.png",
+     "featured": false,
+     "x": 120.3,
+     "y": 67.5,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "Balyasny Asset Management",
+     "abbr": "BAM",
+     "asset": "25-841ba4a2.png",
+     "featured": false,
+     "x": 128,
+     "y": 81.8,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "Business Insider",
+     "abbr": "BI",
+     "asset": "16-2c23991f.png",
+     "featured": false,
+     "x": 58.1,
+     "y": 112,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "Citigroup",
+     "abbr": "Citi",
+     "asset": "9-c1c9e70d.png",
+     "featured": true,
+     "x": 63.5,
+     "y": 72.6,
+     "r": 15.7,
+     "square": false
+    },
+    {
+     "name": "Cytel Inc",
+     "abbr": "CI",
+     "asset": "9-e15f1d84.png",
+     "featured": false,
+     "x": 28.2,
+     "y": 79.2,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "Deloitte",
+     "abbr": "D",
+     "asset": "8-b9f6b197.png",
+     "featured": false,
+     "x": 63.5,
+     "y": 26,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "EliseAI",
+     "abbr": "E",
+     "asset": "7-8e6e4d3c.png",
+     "featured": false,
+     "x": 96.3,
+     "y": 26,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "Endava",
+     "abbr": "E",
+     "asset": "6-a69b5b76.png",
+     "featured": false,
+     "x": 96.3,
+     "y": 119.2,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "Engineers on the Way",
+     "abbr": "EOTW",
+     "asset": null,
+     "featured": false,
+     "x": 40.9,
+     "y": 102.1,
+     "r": 7.5
+    },
+    {
+     "name": "EPAM",
+     "abbr": "EPAM",
+     "asset": null,
+     "featured": false,
+     "x": 69.8,
+     "y": 123.3,
+     "r": 7.5
+    },
+    {
+     "name": "Google",
+     "abbr": "G",
+     "asset": "6-2b681c0a.png",
+     "featured": true,
+     "x": 96.3,
+     "y": 72.6,
+     "r": 15.7,
+     "square": false
+    },
+    {
+     "name": "Insider Union",
+     "abbr": "IU",
+     "asset": null,
+     "featured": false,
+     "x": 43,
+     "y": 118.2,
+     "r": 7.5
+    },
+    {
+     "name": "Intel Corporation",
+     "abbr": "Intel",
+     "asset": "17-7cb65b48.png",
+     "featured": true,
+     "x": 79.9,
+     "y": 100.9,
+     "r": 15.7,
+     "square": false
+    },
+    {
+     "name": "JPMorganChase",
+     "abbr": "JPM",
+     "asset": "13-257d34fd.png",
+     "featured": true,
+     "x": 79.9,
+     "y": 44.2,
+     "r": 15.7,
+     "square": false
+    },
+    {
+     "name": "KwaraTech",
+     "abbr": "K",
+     "asset": null,
+     "featured": false,
+     "x": 26.7,
+     "y": 57.6,
+     "r": 7.5
+    },
+    {
+     "name": "Lagos State Health Service Commission",
+     "abbr": "LSHS",
+     "asset": null,
+     "featured": false,
+     "x": 133.2,
+     "y": 57.6,
+     "r": 7.5
+    },
+    {
+     "name": "Lenox Hill Hospital",
+     "abbr": "LHH",
+     "asset": "m-1a0963b6.png",
+     "featured": false,
+     "x": 84.4,
+     "y": 130.3,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "Louis Vuitton",
+     "abbr": "LV",
+     "asset": "13-96930f2a.png",
+     "featured": true,
+     "x": 47.2,
+     "y": 44.2,
+     "r": 15.7,
+     "square": true
+    },
+    {
+     "name": "Mailchimp",
+     "abbr": "M",
+     "asset": "9-af789924.png",
+     "featured": false,
+     "x": 78.6,
+     "y": 19.8,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "Merchant Wealth Partners",
+     "abbr": "MWP",
+     "asset": null,
+     "featured": false,
+     "x": 91.8,
+     "y": 10.4,
+     "r": 7.5
+    },
+    {
+     "name": "Microsoft",
+     "abbr": "MS",
+     "asset": "9-11f32421.png",
+     "featured": true,
+     "x": 112.7,
+     "y": 44.2,
+     "r": 15.7,
+     "square": false
+    },
+    {
+     "name": "Mizuho",
+     "abbr": "M",
+     "asset": "6-d36c4df5.png",
+     "featured": false,
+     "x": 26.1,
+     "y": 95.3,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "mLAi Analytics Inc.",
+     "abbr": "MAI",
+     "asset": null,
+     "featured": false,
+     "x": 140.9,
+     "y": 71.9,
+     "r": 7.5
+    },
+    {
+     "name": "National Star Services",
+     "abbr": "NSS",
+     "asset": null,
+     "featured": false,
+     "x": 136.6,
+     "y": 95.7,
+     "r": 7.5
+    },
+    {
+     "name": "Norm Ai",
+     "abbr": "NA",
+     "asset": null,
+     "featured": false,
+     "x": 15.3,
+     "y": 69.3,
+     "r": 7.5
+    },
+    {
+     "name": "Pixida GmbH",
+     "abbr": "PG",
+     "asset": "11-a0a478c3.png",
+     "featured": false,
+     "x": 48.5,
+     "y": 19.8,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "Prime Diagnostics Laboratory",
+     "abbr": "PDL",
+     "asset": null,
+     "featured": false,
+     "x": 111.3,
+     "y": 19.8,
+     "r": 7.5
+    },
+    {
+     "name": "Product Manager Accelerator",
+     "abbr": "PMA",
+     "asset": "27-bc6a578c.png",
+     "featured": false,
+     "x": 111.3,
+     "y": 125.4,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "PwC",
+     "abbr": "P",
+     "asset": "3-588b46a9.png",
+     "featured": false,
+     "x": 54.8,
+     "y": 129.5,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "Renapter Technologies (Events Freeby)",
+     "abbr": "RTF",
+     "asset": "37-2a8aa7cc.png",
+     "featured": false,
+     "x": 22.8,
+     "y": 41.8,
+     "r": 7.5,
+     "square": true
+    },
+    {
+     "name": "Renosystems",
+     "abbr": "R",
+     "asset": null,
+     "featured": false,
+     "x": 137,
+     "y": 41.8,
+     "r": 7.5
+    },
+    {
+     "name": "SpaceRanker",
+     "abbr": "S",
+     "asset": null,
+     "featured": false,
+     "x": 65.7,
+     "y": 9.9,
+     "r": 7.5
+    },
+    {
+     "name": "Spinwheel Solutions",
+     "abbr": "SS",
+     "asset": null,
+     "featured": false,
+     "x": 99.5,
+     "y": 136.6,
+     "r": 7.5
+    },
+    {
+     "name": "Study Smart Tutors",
+     "abbr": "SST",
+     "asset": null,
+     "featured": false,
+     "x": 27.6,
+     "y": 111.5,
+     "r": 7.5
+    },
+    {
+     "name": "Suvera Tech",
+     "abbr": "ST",
+     "asset": null,
+     "featured": false,
+     "x": 29.8,
+     "y": 127.7,
+     "r": 7.5
+    },
+    {
+     "name": "The Hartford",
+     "abbr": "TH",
+     "asset": "m-e8f7001f.png",
+     "featured": false,
+     "x": 71,
+     "y": 139.5,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "Trao.ai",
+     "abbr": "T",
+     "asset": "7-d33c3322.png",
+     "featured": false,
+     "x": 134.6,
+     "y": 111.8,
+     "r": 7.5,
+     "square": false
+    },
+    {
+     "name": "Wells Fargo",
+     "abbr": "WF",
+     "asset": "11-56d0c829.png",
+     "featured": true,
+     "x": 112.7,
+     "y": 100.9,
+     "r": 15.7,
+     "square": true
+    }
+   ]
+  }
+ ]
+}
