@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import { IMPACT_INDEX } from '../data/impactRoutes';
+import pool from '../data/applicantPool2026.json';
 import { ApplicantReel, GrowthPlot, ReachExplorer } from './ApplicantReel';
 import { ExtraPlot } from './ApplicantReelExtra';
 import ApplicantAffiliationSankey from './ApplicantAffiliationSankey';
@@ -19,11 +20,19 @@ const figures = {
   'affiliation-motivation': <ApplicantAffiliationSankey />,
 };
 
+const [prior, recent] = pool.periods;
+const applicantGrowth = Math.round((recent.people - prior.people) / prior.people * 100);
+
 export default function ApplicantEditorial({ story }) {
   const reel = useRef(null);
   return <>
     <div className="impact-applicant-shell"><ApplicantReel ref={reel} /></div>
     <div className="impact-applicant-intro" id="applicant-article-body" tabIndex="-1">
+      <header className="impact-applicant-mobile-title">
+        <p className="eyebrow">Applicant research</p>
+        <h2>Who are our Data Diplomat applicants?</h2>
+        <p><strong>{applicantGrowth}% growth YoY</strong> · {prior.people} to {recent.people} unique applicants</p>
+      </header>
       <nav className="impact-article-back impact-applicant-mobile-back" aria-label="Breadcrumb">
         <Link to={IMPACT_INDEX}>← All impact stories</Link>
       </nav>

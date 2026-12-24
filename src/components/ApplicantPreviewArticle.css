@@ -38,7 +38,7 @@
 /* Keep the editorial column readable while giving the carousel its own width. */
 .impact-article-applicant > article { max-width: none; }
 .impact-article-applicant :is(.impact-applicant-hero, .impact-article-cta) { max-width: 57rem; margin-inline: auto; }
-.impact-applicant-mobile-back { display: none; }
+.impact-applicant-mobile-back, .impact-applicant-mobile-title { display: none; }
 .impact-applicant-shell .ar-deck { max-width: none; }
 
 @media (max-width: 768px) {
@@ -67,6 +67,17 @@
   .impact-applicant-shell .ar-note { max-width: 28ch; margin-bottom: .3rem; }
   .impact-applicant-shell .ar-footnote { margin-top: .1rem; }
   .impact-applicant-shell .ar-bottom { padding-block: .65rem 1rem; }
+  .impact-applicant-intro { margin-top: 1.15rem; }
+  .impact-applicant-mobile-title {
+    display: block; margin-bottom: 1rem; padding: 1.15rem 1rem;
+    border-top: 4px solid var(--accent-orange); background: var(--surface);
+  }
+  .impact-applicant-mobile-title p { margin: 0; }
+  .impact-applicant-mobile-title p:last-child { color: var(--gray-700); font-size: .92rem; line-height: 1.45; }
+  .impact-applicant-mobile-title h2 {
+    margin: .35rem 0 .5rem; color: var(--ink); text-wrap: balance;
+    font: 700 clamp(1.65rem, 7vw, 2.35rem)/1.08 var(--font-display);
+  }
   .impact-applicant-mobile-back { display: block; }
 }
 
