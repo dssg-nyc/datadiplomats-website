@@ -30,7 +30,14 @@ test('production artifacts link the applicant story and the same report download
   const sitemap = read('../dist/sitemap.xml');
   assert.ok(story.includes(`rel="canonical" href="${SITE_URL}${APPLICANT_STORY}"`));
   assert.ok(story.includes('See chart data'));
-  assert.ok(story.includes(data.title));
+  assert.ok(story.includes('The Tech Volunteer Boom: Data Diplomats’ Applicant Pool More Than Triples'));
+  assert.ok(index.includes('The Tech Volunteer Boom'));
+  assert.equal((story.match(/class="applicant-chapter-viz"/g) || []).length, 7);
+  assert.ok(story.includes('Read the applicant’s words'));
+  assert.ok(story.includes('whether they were currently employed'));
+  assert.ok(story.includes('56 said they were interested'));
+  assert.ok(story.includes('27% used language about responsible or accessible AI'));
+  assert.doesNotMatch(story, /Global Demand for Nonprofit Tech Surges|surged from negligible/i);
   assert.ok(story.includes('Applicant data story carousel'));
   assert.equal((story.match(/aria-roledescription="slide"/g) || []).length, 9);
   assert.ok(story.includes('Estimated locations'));
@@ -40,7 +47,7 @@ test('production artifacts link the applicant story and the same report download
   assert.ok(story.includes('Self-reported affiliations.'));
   assert.ok(!story.includes('Browse all affiliations'));
   assert.ok(!story.includes('One circle per organization.'));
-  assert.equal((story.match(/class="ar-pack-mark"/g) || []).length, 104);
+  assert.equal((story.match(/class="ar-pack-mark"/g) || []).length, 208);
   assert.ok(story.includes('Universities &amp; education'));
   assert.ok(story.includes('Companies &amp; workplaces'));
   assert.ok(story.includes('Four ambitions in 134 answers'));
@@ -50,7 +57,7 @@ test('production artifacts link the applicant story and the same report download
   assert.equal((story.match(/class="ar-voice"/g) || []).length, 1);
   assert.ok(story.includes('class="ar-voices"'));
   assert.ok(!story.includes('ar-plot ar-voices'));
-  assert.ok(story.indexOf('Applicant data story carousel') < story.indexOf('A bigger pool, near and far'));
+  assert.ok(story.indexOf('Applicant data story carousel') < story.indexOf('From 37 to 134 applicants'));
   assert.ok(story.includes('Request pro bono help'));
   assert.ok(!story.includes('applicant-story-editorial-preview'));
   assert.ok(story.includes('Data Diplomats application questionnaires'));
