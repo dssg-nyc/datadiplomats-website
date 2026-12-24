@@ -1,0 +1,72 @@
+import { useRef } from 'react';
+import PropTypes from 'prop-types';
+import { ApplicantReel, GrowthPlot, ReachExplorer } from './ApplicantReel';
+import { ExtraPlot } from './ApplicantReelExtra';
+import ApplicantAffiliationSankey from './ApplicantAffiliationSankey';
+import { ThemeChart, VolumeChart } from './ApplicantDataCharts';
+import './ApplicantPreviewArticle.css';
+
+const figures = {
+  growth: <GrowthPlot />,
+  timing: <div className="ap-story ap-editorial-chart"><VolumeChart /></div>,
+  reach: <ReachExplorer />,
+  world: <ExtraPlot kind="world" active />,
+  employment: <ExtraPlot kind="employment" active />,
+  affiliations: <ExtraPlot kind="affiliations" active />,
+  motivation: <div className="ap-story ap-editorial-chart"><ThemeChart /></div>,
+  'affiliation-motivation': <ApplicantAffiliationSankey />,
+};
+
+export default function ApplicantEditorial({ story }) {
+  const reel = useRef(null);
+  return <>
+    <div className="impact-applicant-shell"><ApplicantReel ref={reel} /></div>
+    <div className="impact-applicant-intro" id="applicant-article-body" tabIndex="-1">
+      <p className="impact-partners">Data Diplomats for Nonprofits · 2026 Impact Report</p>
+      <p className="impact-article-dek">{story.dek}</p>
+    </div>
+    <div className="applicant-editorial">
+      {story.chapters.map(({ key, label, title, paragraphs }) => (
+        <section className={`applicant-chapter applicant-chapter-${key}`} key={key} aria-labelledby={`applicant-chapter-${key}`}>
+          <div className="applicant-chapter-copy">
+            <p className="applicant-chapter-label">{label}</p>
+            <h2 id={`applicant-chapter-${key}`}>{title}</h2>
+            {paragraphs.map((copy) => <p key={copy}>{copy}</p>)}
+          </div>
+          <div className="applicant-chapter-viz">
+            {figures[key]}
+            <p className="applicant-chart-credit"><img src="/images/logo3.png" width="16" height="16" alt="" loading="lazy" />datadiplomats.org</p>
+          </div>
+        </section>
+      ))}
+      <section className="applicant-chapter applicant-chapter-next" aria-labelledby="applicant-chapter-next">
+        <div className="applicant-chapter-copy">
+          <p className="applicant-chapter-label">What comes next</p>
+          <h2 id="applicant-chapter-next">Make the first step easier</h2>
+          <p>{story.closing}</p>
+        </div>
+        <div className="applicant-quote-jump">
+          <p className="applicant-chapter-label">In their words</p>
+          <h3>Build with communities.</h3>
+          <button className="impact-link" type="button" onClick={() => reel.current?.showQuote()}>
+            Read the applicant’s words <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </section>
+      <div className="applicant-editorial-methods">
+        <p>Source: Data Diplomats application questionnaires for the 2026 and 2027 cohorts. Applicant-level records are private.</p>
+        <a className="impact-link" href="/impact-report/2026/data-diplomats-2026-impact-report.pdf">Read the full analysis and methods <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </>;
+}
+ApplicantEditorial.propTypes = {
+  story: PropTypes.shape({
+    dek: PropTypes.string.isRequired,
+    chapters: PropTypes.arrayOf(PropTypes.shape({
+      key: PropTypes.string.isRequired, label: PropTypes.string.isRequired,
+      title: PropTypes.string.isRequired, paragraphs: PropTypes.arrayOf(PropTypes.string).isRequired,
+    })).isRequired,
+    closing: PropTypes.string.isRequired,
+  }).isRequired,
+};

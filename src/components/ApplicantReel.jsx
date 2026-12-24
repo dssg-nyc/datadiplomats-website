@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import pool from '../data/applicantPool2026.json';
 import siteProperties from '../data/siteproperties.json';
 import voices from '../data/applicantVoices.json';
 import './ApplicantReel.css';
 import { extraSlides, ExtraPlot } from './ApplicantReelExtra';
+import ApplicantAffiliationSankey from './ApplicantAffiliationSankey';
 
 const [prior, recent] = pool.periods;
 const cards = [
@@ -12,11 +13,22 @@ const cards = [
   { key:'timing', color:'mint', topic:'The late surge', title:'The newer pool pulled ahead late.', note:'Both had 31 applicants at day 28. Then the newer pool jumped to 53 by day 31.', footer:'The newer submission span was eight days longer. Timing does not explain why people applied.' },
   { key:'practice', color:'sunset', topic:'The work', title:'Hands-on work came up more often.', note:'Hands-on practice showed up in 44% of newer motivation answers, up from 27%.', footer:'Phrase-based coding; prompts differed and themes can overlap.' },
   ...extraSlides,
+  { key:'affiliation-motivation', color:'mint', topic:'Goals by affiliation', title:'Hands-on work and public benefit showed the clearest gaps.', note:'What applicants mentioned, by the type of affiliation they listed.', footer:'Affiliation does not establish enrollment or full-time work.' },
   { key:'voices', color:'paper', topic:'In their words', title:'Build with communities.', note:'A 2027 cohort applicant on building community trust.', source:'2027 applicant questionnaires' },
 ];
-const deck = ['growth','reach','world','timing','practice','affiliations','employment','goals','voices'].map(key=>cards.find(c=>c.key===key));
+const deck = ['growth','reach','world','timing','practice','affiliations','employment','goals','affiliation-motivation','voices'].map(key=>cards.find(c=>c.key===key));
 const fmt = (n) => String(n).padStart(2,'0');
 const pct = (n, d) => Math.round(100*n/d);
+
+export function GrowthPlot() {
+  return <figure className="ar-plot ar-pool">
+    {pool.periods.map((item, i)=><div key={item.label} className="ar-pool-row">
+      <div><span>{item.label}</span><strong>{item.people}</strong></div>
+      <div aria-hidden="true"><b style={{width:`${item.people/recent.people*100}%`}} className={i?'ar-bar ar-bar-hot':'ar-bar'} /></div>
+    </div>)}
+    <figcaption>Unique applicants · bars use the same scale</figcaption>
+  </figure>;
+}
 
 function ReelFigure({ kind, active }) {
   if (kind==='voices') return <div className="ar-voices">
@@ -25,13 +37,8 @@ function ReelFigure({ kind, active }) {
       <span className="ar-a11y">Applicant excerpt {i+1}</span>
     </div>)}
   </div>;
-  if (kind==='growth') return <figure className="ar-plot ar-pool">
-    {pool.periods.map((item, i)=><div key={item.label} className="ar-pool-row">
-      <div><span>{item.label}</span><strong>{item.people}</strong></div>
-      <div aria-hidden="true"><b style={{width:`${item.people/recent.people*100}%`}} className={i?'ar-bar ar-bar-hot':'ar-bar'} /></div>
-    </div>)}
-    <figcaption>Unique applicants · bars use the same scale</figcaption>
-  </figure>;
+  if (kind==='growth') return <GrowthPlot />;
+  if (kind==='affiliation-motivation') return <ApplicantAffiliationSankey />;
   if (kind==='reach') return <figure className="ar-plot ar-reach">
     <div className="ar-reach-stat"><strong>{pct(recent.outside,recent.people)}%</strong><span>of 2027 cohort applicants<br/>outside Greater NYC</span></div>
     <svg viewBox="0 0 240 74" role="img" aria-label="134 applicants: 45 in Greater NYC, 85 outside and four unsure">
@@ -64,7 +71,7 @@ function ReelFigure({ kind, active }) {
   </figure>;
 }
 
-export function ApplicantReel(){
+export const ApplicantReel = forwardRef(function ApplicantReel(_, ref) {
   const carousel=useRef(null), track=useRef(null), selected=useRef(0), target=useRef(null);
   const [step,setStep]=useState(0),[play,setPlay]=useState(false);
   const [inView,setInView]=useState(false),[hovering,setHovering]=useState(false);
@@ -75,6 +82,14 @@ export function ApplicantReel(){
     setStep(bound);
     track.current?.scrollTo({left:bound*track.current.clientWidth,behavior:'instant'});
   };
+  useImperativeHandle(ref, () => ({
+    showQuote() {
+      setPlay(false);
+      move(deck.length - 1);
+      track.current?.focus({ preventScroll: true });
+      carousel.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    },
+  }));
   useEffect(()=>{
     if(!play||!inView||hovering)return;
     const id=window.setInterval(()=>{
@@ -143,7 +158,7 @@ export function ApplicantReel(){
     <div className="ar-a11y" aria-live={play?'off':'polite'}>Card {step+1} of {deck.length}. {deck[step].title}</div>
     <a className="ar-skip" href="#applicant-article-body">Read the story and explore the data ↓</a>
   </section>;
-}
+});
 
 export function ReachExplorer(){
   const [index,setIndex]=useState(1);
