@@ -1,0 +1,6 @@
+.impact-applicant-copy .ap-editorial-chart { margin: 1.5rem 0; background: transparent; }
+.impact-applicant-copy .ap-editorial-chart .ap-card { margin: 0; }
+.impact-applicant-copy .ap-editorial-chart figcaption { font-size: inherit; }
+.impact-applicant-copy .ap-editorial-chart .ap-caption { margin: 0; }
+.impact-applicant-stats strong { white-space: nowrap; }
+@media (max-width: 365px) { .impact-applicant-stats strong { font-size: 1.65rem; } }

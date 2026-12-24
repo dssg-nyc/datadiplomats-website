@@ -8,9 +8,14 @@ import { IMPACT_INDEX, SITE_URL, impactStoryPath } from '../data/impactRoutes';
 import { readConsent } from '../consent/consent';
 import { recordImpactStoryClick } from '../tracking/impactStoryClick';
 import './ImpactStories.css';
+import applicantStory from '../data/applicantStory';
+import { ThemeChart, VolumeChart } from './ApplicantDataCharts';
+import { ApplicantReel, ReachExplorer } from './ApplicantReel';
+import './ApplicantPreviewArticle.css';
 
 const impactArticleSchema = (story) => {
   const url = `${SITE_URL}${impactStoryPath(story.slug)}`;
+  const previewImage = story.socialImage || story.image;
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -24,7 +29,7 @@ const impactArticleSchema = (story) => {
         author: { '@type': 'Organization', name: 'Data Diplomats for Nonprofits', url: SITE_URL },
         publisher: { '@type': 'Organization', name: 'Data Diplomats for Nonprofits', url: SITE_URL },
         ...(story.published ? { datePublished: story.published } : {}),
-        ...(story.image ? { image: `${SITE_URL}${story.image}` } : {}),
+        ...(previewImage ? { image: `${SITE_URL}${previewImage}` } : {}),
       },
       {
         '@type': 'BreadcrumbList',
@@ -39,6 +44,10 @@ const impactArticleSchema = (story) => {
 };
 
 const sections = {
+  reach: () => <ReachExplorer />,
+  timing: () => <div className="ap-story ap-editorial-chart"><VolumeChart /></div>,
+  motivation: () => <div className="ap-story ap-editorial-chart"><ThemeChart /></div>,
+  report: () => <p><a className="impact-link" href="/impact-report/2026/data-diplomats-2026-impact-report.pdf">Read the full analysis and methods in the impact report appendix →</a></p>,
   heading: ({ text }) => <h2>{text}</h2>,
   paragraph: ({ text }) => <p>{text}</p>,
   quote: ({ text }) => <blockquote>{text}</blockquote>,
@@ -79,7 +88,7 @@ ArticleActions.propTypes = { slug: PropTypes.string.isRequired };
 
 export default function ImpactArticle() {
   const { slug } = useParams();
-  const story = narratives.stories.find((entry) => entry.slug === slug);
+  const story = slug === applicantStory.slug ? applicantStory : narratives.stories.find((entry) => entry.slug === slug);
 
   if (!story) {
     return (
@@ -91,6 +100,7 @@ export default function ImpactArticle() {
     );
   }
 
+  const previewImage = story.socialImage || story.image;
   const related = narratives.stories.filter((entry) => entry.slug !== slug);
   return (
     <main className="impact-page impact-article">
@@ -100,7 +110,7 @@ export default function ImpactArticle() {
         type="article"
         name="Data Diplomats for Nonprofits"
         canonicalPath={impactStoryPath(slug)}
-        image={story.image ? `${SITE_URL}${story.image}` : undefined}
+        image={previewImage ? `${SITE_URL}${previewImage}` : undefined}
       />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(impactArticleSchema(story)).replace(/</g, '\\u003c')}</script>
@@ -109,17 +119,24 @@ export default function ImpactArticle() {
         <Link to={IMPACT_INDEX}>← All impact stories</Link>
       </nav>
       <article aria-labelledby="impact-article-title">
-        <header className={`impact-article-hero impact-hero-${story.tint}`}>
+        <header className={`impact-article-hero impact-hero-${story.tint}${story === applicantStory ? ' impact-applicant-hero' : ''}`}>
           <p className="eyebrow">{story.kicker}</p>
           <h1 id="impact-article-title">{story.title}</h1>
-          <p className="impact-article-dek">{story.dek}</p>
-          <p className="impact-partners">With {story.partners.join(', ')}</p>
+          {story !== applicantStory && <p className="impact-article-dek">{story.dek}</p>}
+          {story.partners?.length > 0 && <p className="impact-partners">With {story.partners.join(', ')}</p>}
         </header>
+        {story === applicantStory && <>
+          <div className="impact-applicant-shell"><ApplicantReel /></div>
+          <div className="impact-applicant-intro" id="applicant-article-body" tabIndex="-1">
+            <p className="impact-partners">Data Diplomats for Nonprofits · 2026 Impact Report</p>
+            <p className="impact-article-dek">{story.dek}</p>
+          </div>
+        </>}
         {story.image && <img className="impact-article-image" src={story.image} alt={story.imageAlt} />}
-        <ul className="impact-stats impact-article-stats" aria-label="Project at a glance">
+        {story !== applicantStory && <ul className="impact-stats impact-article-stats" aria-label="Project at a glance">
           {story.stats.map(({ value, label }) => <li key={label}><strong>{value}</strong><span>{label}</span></li>)}
-        </ul>
-        <div className="impact-article-copy">
+        </ul>}
+        <div className={`impact-article-copy${story === applicantStory ? ' impact-applicant-copy' : ''}`}>
           {story.body.map((block, index) => {
             const render = sections[block.type];
             return render ? <div key={index} className="impact-copy-block">{render(block)}</div> : null;

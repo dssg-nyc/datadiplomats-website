@@ -6,8 +6,9 @@ import PageIntro from './PageIntro';
 import narratives from '../data/impactnarratives.json';
 import tools from '../data/impactstories.json';
 import siteProperties from '../data/siteproperties.json';
+import applicantPool from '../data/applicantPool2026.json';
 
-import { IMPACT_INDEX, SITE_URL, impactStoryPath } from '../data/impactRoutes';
+import { APPLICANT_STORY, IMPACT_INDEX, SITE_URL, impactStoryPath } from '../data/impactRoutes';
 const TINTS = ['blue', 'orange', 'green'];
 
 const jsonLd = {
@@ -24,12 +25,10 @@ const jsonLd = {
       publisher: { '@type': 'Organization', name: 'Data Diplomats for Nonprofits, Inc.', url: `${SITE_URL}/` },
       mainEntity: {
         '@type': 'ItemList',
-        itemListElement: narratives.stories.map((story, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
+        itemListElement: [{ name: applicantPool.title, url: `${SITE_URL}${APPLICANT_STORY}` }, ...narratives.stories.map((story) => ({
           name: story.title,
           url: `${SITE_URL}${impactStoryPath(story.slug)}`,
-        })),
+        }))].map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })),
       },
     },
     {
@@ -65,6 +64,14 @@ const ImpactStories = () => (
 
 
     <section className="impact-stories" aria-label="Impact stories">
+      <article className="impact-story paper-card accent-orange">
+        <div className="impact-story-body">
+          <span className="impact-kicker tint-orange">2026 impact report · Applicant research</span>
+          <h2 className="impact-story-title"><Link to={APPLICANT_STORY}>{applicantPool.title}</Link></h2>
+          <p className="impact-dek">From 37 to 134 applicants: who applied to Data Diplomats, what they hope to build, and how we can make it easier to volunteer.</p>
+          <Link className="impact-link" to={APPLICANT_STORY}>Read the applicant story <span aria-hidden="true">→</span></Link>
+        </div>
+      </article>
       {narratives.stories.map((story) => (
         <article key={story.id} id={story.id} className={`impact-story paper-card accent-${story.tint}${story.image ? ' impact-feature' : ''}`}>
           {story.image && (

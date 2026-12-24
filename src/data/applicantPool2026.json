@@ -1,0 +1,29 @@
+{
+  "title": "Who Are Our Data Diplomats Applicants: 262% YoY Growth",
+  "description": "Data Diplomats received 134 unique applications in fall 2026, up from 37 for the 2026 cohort. Learn who applied, what they want to build and how volunteering can meet them there.",
+  "periods": [
+    {"label":"2026 cohort applicants","window":"Dec 3, 2025 to Jan 2, 2026","responses":37,"people":37,"metro":37,"outside":0,"metroUnclear":0,"weekOne":9,"matchedDay31":37,"days":31},
+    {"label":"2027 cohort applicants","window":"Oct 31 to Dec 8, 2026","responses":138,"people":134,"metro":45,"outside":85,"metroUnclear":4,"weekOne":14,"matchedDay31":53,"days":39}
+  ],
+  "trajectory": [[0,0,0],[7,9,14],[14,11,21],[21,25,28],[28,31,31],[31,37,53],[35,null,120],[39,null,134]],
+  "late": {"deadlinePair":65,"extension":35},
+  "chapter": {"yes":56,"possible":25,"outside":85},
+  "employment": {"no":65,"yes":62,"unclear":7},
+  "countries": {"answered":27,"usOnly":16,"nonUsOnly":9,"multi":2,"missing":107},
+  "events": {"priorYes":11,"priorValid":37,"newYes":8,"newValid":130,"newNo":122},
+  "commitment": {"priorYes":36,"newYes":129},
+  "text": {"comments":[11,75],"remoteMentions":15,"benefitAndLearning":[13,59]},
+  "themes": [
+    {"label":"Learning or career development","counts":[20,91]},
+    {"label":"Public or nonprofit benefit","counts":[20,83]},
+    {"label":"Hands-on building or applied practice","counts":[10,59]},
+    {"label":"Learning from or building with peers","counts":[7,43]},
+    {"label":"Responsible or accessible AI/data","counts":[null,36]}
+  ],
+  "design": [
+    {"label":"Make the first step easy","copy":"Send a short welcome and a small real task before requiring a live meeting. Explain how nonprofit partners choose projects and what a completed contribution looks like.","measure":"Time to first contribution; 14-day activation."},
+    {"label":"Offer two ways to contribute","copy":"Pilot a scoped, asynchronous contributor role alongside a higher-commitment project lead role. Publish hours, meeting times and accessibility options before signup.","measure":"First-task completion and 30-day retention by track."},
+    {"label":"Make learning part of the work","copy":"Pair contributors with a project mentor; give them a concrete deliverable, feedback and an approved way to document their work. Keep the nonprofit partner in charge of whether a tool is ready to use.","measure":"Mentor check-ins; partner acceptance and use after handoff."},
+    {"label":"Test local interest before launching chapters","copy":"Invite a small, opt-in set of prospective hosts to run one short project with a local nonprofit. Confirm partner demand, time zones and facilitator capacity before making commitments.","measure":"Host follow-through, partner participation and project completion."}
+  ]
+}
