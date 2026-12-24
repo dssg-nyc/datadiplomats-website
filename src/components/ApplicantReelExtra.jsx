@@ -16,7 +16,7 @@ const goals = [
 ];
 export const extraSlides = [
   { key:'world', color:'paper', topic:'The map', title:'The U.S. was the largest hub.', note:'South Asia ranked second in an early 2027 cohort snapshot.', footer:'Earlier snapshot: 106 unique applicants, 89 placed, 17 unknown. Locations were partly inferred from application clues. Not the final 134.', source:'Planning snapshot' },
-  { key:'employment', color:'mint', topic:'Employment', title:'Employment was nearly evenly split.', note:'65 said they weren’t currently employed; 62 said they were.', footer:'2027 cohort only. The 2026 form did not ask this question. “No” does not necessarily mean someone was looking for work.' },
+  { key:'employment', color:'mint', topic:'Employment', title:'Employment was nearly evenly split.', note:'65 said they weren’t currently employed; 62 said they were.', footer:'2027 cohort only.' },
   { key:'affiliations', color:'navy', topic:'Affiliations', title:'Applicants came from campus and industry.', note:'Universities and workplaces named by 2027 cohort applicants.', footer:'Self-reported affiliations.' },
   { key:'goals', color:'sunset', topic:'Ambitions', title:'Applicants wanted skills they could put to work.', note:'Four ambitions in 134 answers from 2027 cohort applicants.', footer:'Phrase-based grouping of the motivation question. One answer could count toward more than one ambition.' },
 ];

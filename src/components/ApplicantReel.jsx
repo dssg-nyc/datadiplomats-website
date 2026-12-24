@@ -19,7 +19,7 @@ const fmt = (n) => String(n).padStart(2,'0');
 const pct = (n, d) => Math.round(100*n/d);
 
 function ReelFigure({ kind, active }) {
-  if (kind==='voices') return <div className="ar-plot ar-voices">
+  if (kind==='voices') return <div className="ar-voices">
     {voices.map((quote,i)=><div className="ar-voice" key={quote}>
       <span aria-hidden="true">“</span><blockquote>{quote}</blockquote>
       <span className="ar-a11y">Applicant excerpt {i+1}</span>
