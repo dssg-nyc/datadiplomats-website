@@ -34,7 +34,9 @@ test('production artifacts link the applicant story and the same report download
   assert.ok(story.includes('Applicant data story carousel'));
   assert.equal((story.match(/aria-roledescription="slide"/g) || []).length, 9);
   assert.ok(story.includes('Estimated locations'));
-  assert.ok(story.includes('The 2026 form did not ask this question'));
+  assert.ok(story.includes('2027 cohort only.'));
+  assert.ok(!story.includes('The 2026 form did not ask this question'));
+  assert.ok(!story.includes('does not necessarily mean someone was looking for work'));
   assert.ok(story.includes('Self-reported affiliations.'));
   assert.ok(!story.includes('Browse all affiliations'));
   assert.ok(!story.includes('One circle per organization.'));
@@ -46,6 +48,8 @@ test('production artifacts link the applicant story and the same report download
   assert.ok(story.includes('Join the movement'));
   assert.ok(story.includes('A 2027 cohort applicant on building community trust.'));
   assert.equal((story.match(/class="ar-voice"/g) || []).length, 1);
+  assert.ok(story.includes('class="ar-voices"'));
+  assert.ok(!story.includes('ar-plot ar-voices'));
   assert.ok(story.indexOf('Applicant data story carousel') < story.indexOf('A bigger pool, near and far'));
   assert.ok(story.includes('Request pro bono help'));
   assert.ok(!story.includes('applicant-story-editorial-preview'));

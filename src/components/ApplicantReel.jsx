@@ -19,7 +19,7 @@ const fmt = (n) => String(n).padStart(2,'0');
 const pct = (n, d) => Math.round(100*n/d);
 
 function ReelFigure({ kind, active }) {
-  if (kind==='voices') return <div className="ar-plot ar-voices">
+  if (kind==='voices') return <div className="ar-voices">
     {voices.map((quote,i)=><div className="ar-voice" key={quote}>
       <span aria-hidden="true">“</span><blockquote>{quote}</blockquote>
       <span className="ar-a11y">Applicant excerpt {i+1}</span>
@@ -65,8 +65,9 @@ function ReelFigure({ kind, active }) {
 }
 
 export function ApplicantReel(){
-  const track=useRef(null), selected=useRef(0), target=useRef(null);
+  const carousel=useRef(null), track=useRef(null), selected=useRef(0), target=useRef(null);
   const [step,setStep]=useState(0),[play,setPlay]=useState(false);
+  const [inView,setInView]=useState(false),[hovering,setHovering]=useState(false);
   const move=(i)=>{
     const bound=Math.min(deck.length-1,Math.max(0,i));
     target.current=bound;
@@ -75,7 +76,7 @@ export function ApplicantReel(){
     track.current?.scrollTo({left:bound*track.current.clientWidth,behavior:'instant'});
   };
   useEffect(()=>{
-    if(!play)return;
+    if(!play||!inView||hovering)return;
     const id=window.setInterval(()=>{
       const n=selected.current;
       if(n>=deck.length-1){setPlay(false);return;}
@@ -83,14 +84,25 @@ export function ApplicantReel(){
       target.current=n+1;
       selected.current=n+1;
       setStep(n+1);
+      if(n+1===deck.length-1)setPlay(false);
       el?.scrollTo({left:(n+1)*el.clientWidth,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     },6200);
     return ()=>window.clearInterval(id);
-  },[play]);
+  },[play,inView,hovering]);
   useEffect(()=>{
-    const onChange=()=>{if(document.hidden)setPlay(false);};
-    document.addEventListener('visibilitychange',onChange);
-    return ()=>document.removeEventListener('visibilitychange',onChange);
+    const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(!reducedMotion.matches&&!document.hidden)setPlay(true);
+    const observer=new IntersectionObserver(([entry])=>setInView(entry.intersectionRatio>=.15),{threshold:.15});
+    if(carousel.current)observer.observe(carousel.current);
+    const onVisibility=()=>{if(document.hidden)setPlay(false);};
+    const onMotion=()=>{if(reducedMotion.matches)setPlay(false);};
+    document.addEventListener('visibilitychange',onVisibility);
+    reducedMotion.addEventListener('change',onMotion);
+    return ()=>{
+      observer.disconnect();
+      document.removeEventListener('visibilitychange',onVisibility);
+      reducedMotion.removeEventListener('change',onMotion);
+    };
   },[]);
   const sync=()=>{
     const el=track.current;
@@ -104,7 +116,10 @@ export function ApplicantReel(){
     event.preventDefault();setPlay(false);
     move(event.key==='Home'?0:event.key==='End'?deck.length-1:step+(event.key==='ArrowRight'?1:-1));
   };
-  return <section className="ar-deck" aria-label="Applicant data story carousel" aria-roledescription="carousel">
+  return <section ref={carousel} className="ar-deck" aria-label="Applicant data story carousel" aria-roledescription="carousel"
+    onPointerEnter={event=>{if(event.pointerType==='mouse')setHovering(true);}}
+    onPointerLeave={()=>setHovering(false)}
+    onFocusCapture={event=>{if(!event.target.closest('.ar-play'))setPlay(false);}}>
     <div className="ar-stage" data-theme={deck[step].color}>
       <div className="ar-progress" style={{gridTemplateColumns:`repeat(${deck.length},1fr)`}} aria-label="Choose a card">{deck.map((s,i)=><button key={s.key} type="button" onClick={()=>{setPlay(false);move(i);}} aria-current={step===i?'step':undefined} aria-label={`Card ${i+1}: ${s.topic}`}><span /></button>)}</div>
       <div className="ar-controls">
