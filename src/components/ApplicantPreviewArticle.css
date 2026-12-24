@@ -50,9 +50,28 @@
     position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip-path: inset(50%); padding: 0; border: 0; margin: 0;
   }
-  .impact-article-applicant .impact-applicant-shell { margin-top: 0; }
-  .impact-applicant-shell .ar-deck { max-width: 30rem; }
+  .impact-article-applicant .impact-applicant-shell {
+    --applicant-gutter: var(--space-lg);
+    --applicant-card-inset: max(1rem, calc((100% - 35rem) / 2));
+    margin: 0 calc(-1 * var(--applicant-gutter));
+  }
+  .impact-applicant-shell .ar-stage {
+    display: flex; flex-direction: column; min-height: calc(100svh - 71px);
+    border: 0; border-radius: 0;
+  }
+  .impact-applicant-shell :is(.ar-progress, .ar-controls, .ar-bottom) { padding-inline: var(--applicant-card-inset); }
+  .impact-applicant-shell .ar-progress { flex-shrink: 0; margin-top: .7rem; }
+  .impact-applicant-shell .ar-track { flex: 1; }
+  .impact-applicant-shell .ar-slide { padding: .55rem var(--applicant-card-inset) 0; }
+  .impact-applicant-shell .ar-layout { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: .85rem; }
+  .impact-applicant-shell .ar-note { max-width: 28ch; margin-bottom: .3rem; }
+  .impact-applicant-shell .ar-footnote { margin-top: .1rem; }
+  .impact-applicant-shell .ar-bottom { padding-block: .65rem 1rem; }
   .impact-applicant-mobile-back { display: block; }
+}
+
+@media (max-width: 620px) {
+  .impact-article-applicant .impact-applicant-shell { --applicant-gutter: 1rem; }
 }
 
 @media (min-width: 769px) {
@@ -84,10 +103,8 @@
 .impact-applicant-shell .ar-slide[aria-hidden] { contain: size; min-height: 0; overflow: hidden; }
 @media (max-width: 768px) {
   .impact-applicant-shell .ar-slide { min-height: 0; }
-  .impact-applicant-shell .ar-slide h2 { font-size: clamp(1.75rem, 7vw, 2.65rem); }
+  .impact-applicant-shell .ar-slide h2 { font-size: clamp(1.75rem, 10vw, 2.45rem); }
   .impact-applicant-shell .ar-progress { height: 24px; }
-  .impact-applicant-shell .ar-slide { padding-top: .3rem; }
-  .impact-applicant-shell .ar-bottom { padding-block: .3rem .55rem; }
 }
 @media (min-width: 769px) {
   .impact-article.impact-article-applicant { padding-top: calc(80px + 1.15rem); }
@@ -99,7 +116,9 @@
 /* Keep the opening chart and its controls in view on short phones. */
 @media (max-width: 365px) and (max-height: 650px) {
   .impact-applicant-shell .ar-stage { position: relative; }
-  .impact-applicant-shell .ar-progress { height: 19px; }
+  .impact-applicant-shell .ar-progress { height: 19px; margin-top: 0; }
+  .impact-applicant-shell .ar-layout { gap: 0; }
+  .impact-applicant-shell .ar-slide { padding-top: .3rem; }
   .impact-applicant-shell .ar-controls { position: absolute; top: 19px; right: 5px; z-index: 1; padding-inline: 0; }
   .impact-applicant-shell .ar-step { display: none; }
   .impact-applicant-shell .ar-brand { padding: 0 2.4rem .3rem 0; min-height: 2.55rem; }
