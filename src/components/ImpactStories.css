@@ -135,7 +135,7 @@ section.impact-article-cta { display: block; margin: clamp(2rem, 6vw, 3.5rem) 0 
 /* The Data Diplomat index. The article routes keep their own layout. */
 @font-face {
   font-family: 'Data Diplomat Masthead';
-  src: url('/fonts/UnifrakturMaguntia-Book.ttf') format('truetype');
+  src: url('/fonts/Chomsky.woff2') format('woff2');
   font-display: swap;
   font-weight: 400;
   font-style: normal;
@@ -143,7 +143,7 @@ section.impact-article-cta { display: block; margin: clamp(2rem, 6vw, 3.5rem) 0 
 .impact-weekend { background: #f8ede0; color: #102951; padding-top: 81px; }
 .weekend-paper { max-width: 80rem; margin: 0 auto; padding: 0 1rem 1.55rem; }
 .weekend-masthead { background: #102951; margin-inline: -1rem; padding: 1rem 1rem 1.1rem; text-align: center; }
-.weekend-masthead h1 { color: #fff9ea; font: 400 clamp(2.15rem, 10vw, 4.75rem)/1.02 'Data Diplomat Masthead', Georgia, serif; letter-spacing: -.015em; margin: 0; }
+.weekend-masthead h1 { color: #fff9ea; font: 400 clamp(2.15rem, 11.5vw, 5.25rem)/1.02 'Data Diplomat Masthead', Georgia, serif; letter-spacing: -.015em; margin: 0; }
 .weekend-masthead .weekend-tagline { color: #f5d7ba; font: italic 1.06rem Georgia, serif; margin: .45rem 0 0; }
 .weekend-folio, .weekend-kicker, .weekend-link { font-size: .64rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
 .weekend-folio { background: #e88447; color: #102951; display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: space-between; margin: 0 -1rem; padding: .45rem 1rem; }
