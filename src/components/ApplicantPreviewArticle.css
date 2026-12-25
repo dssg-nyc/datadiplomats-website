@@ -35,21 +35,31 @@
   .applicant-editorial .applicant-chapter:is(.applicant-chapter-timing,.applicant-chapter-world,.applicant-chapter-affiliations) { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-areas: 'viz copy'; }
 }
 
-/* Keep the editorial column readable while giving the carousel its own width. */
+/* The applicant story opens on the edge-to-edge carousel at every width. */
+.impact-article.impact-article-applicant { position: relative; padding-top: 81px; }
 .impact-article-applicant > article { max-width: none; }
-.impact-article-applicant :is(.impact-applicant-hero, .impact-article-cta) { max-width: 57rem; margin-inline: auto; }
-.impact-applicant-mobile-back, .impact-applicant-mobile-title { display: none; }
+.impact-article-applicant .impact-article-cta { max-width: 57rem; margin-inline: auto; }
+.impact-article-applicant > .impact-article-back,
+.impact-article-applicant .impact-applicant-hero .eyebrow { display: none; }
+/* Keep the article’s accessible name and H1 without a visual header above the cards. */
+.impact-article-applicant .impact-applicant-hero {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); padding: 0; border: 0; margin: 0;
+}
 .impact-applicant-shell .ar-deck { max-width: none; }
+.impact-applicant-mobile-title {
+  margin-bottom: 1rem; padding: clamp(1.15rem, 2vw, 1.55rem);
+  border-top: 4px solid var(--accent-orange); background: var(--surface);
+}
+.impact-applicant-mobile-title p { margin: 0; }
+.impact-applicant-mobile-title p:last-child { color: var(--gray-700); font-size: .92rem; line-height: 1.45; }
+.impact-applicant-mobile-title h2 {
+  margin: .35rem 0 .5rem; color: var(--ink); text-wrap: balance;
+  font: 700 clamp(1.65rem, 5vw, 2.35rem)/1.08 var(--font-display);
+}
 
 @media (max-width: 768px) {
-  .impact-article.impact-article-applicant { position: relative; padding-top: 71px; }
-  .impact-article-applicant > .impact-article-back,
-  .impact-article-applicant .impact-applicant-hero .eyebrow { display: none; }
-  /* Keep the page's accessible name and H1 without using space above the cards. */
-  .impact-article-applicant .impact-applicant-hero {
-    position: absolute; width: 1px; height: 1px; overflow: hidden;
-    clip-path: inset(50%); padding: 0; border: 0; margin: 0;
-  }
+  .impact-article.impact-article-applicant { padding-top: 71px; }
   .impact-article-applicant .impact-applicant-shell {
     --applicant-gutter: var(--space-lg);
     --applicant-card-inset: max(1rem, calc((100% - 35rem) / 2));
@@ -68,17 +78,8 @@
   .impact-applicant-shell .ar-footnote { margin-top: .1rem; }
   .impact-applicant-shell .ar-bottom { padding-block: .65rem 1rem; }
   .impact-applicant-intro { margin-top: 1.15rem; }
-  .impact-applicant-mobile-title {
-    display: block; margin-bottom: 1rem; padding: 1.15rem 1rem;
-    border-top: 4px solid var(--accent-orange); background: var(--surface);
-  }
-  .impact-applicant-mobile-title p { margin: 0; }
-  .impact-applicant-mobile-title p:last-child { color: var(--gray-700); font-size: .92rem; line-height: 1.45; }
-  .impact-applicant-mobile-title h2 {
-    margin: .35rem 0 .5rem; color: var(--ink); text-wrap: balance;
-    font: 700 clamp(1.65rem, 7vw, 2.35rem)/1.08 var(--font-display);
-  }
-  .impact-applicant-mobile-back { display: block; }
+  .impact-applicant-mobile-title { padding: 1.15rem 1rem; }
+  .impact-applicant-mobile-title h2 { font-size: clamp(1.65rem, 7vw, 2.35rem); }
 }
 
 @media (max-width: 620px) {
@@ -86,8 +87,13 @@
 }
 
 @media (min-width: 769px) {
-  .impact-applicant-shell { margin-inline: calc(-1 * var(--space-lg)); }
-  .impact-applicant-shell .ar-stage { border: 0; border-radius: 0; }
+  .impact-applicant-shell { margin: 0 calc(-1 * var(--space-lg)); }
+  .impact-applicant-shell .ar-stage {
+    display: flex; flex-direction: column; min-height: calc(100svh - 81px);
+    border: 0; border-radius: 0;
+  }
+  .impact-applicant-shell :is(.ar-progress, .ar-controls, .ar-bottom) { flex-shrink: 0; width: 100%; }
+  .impact-applicant-shell .ar-track { flex: 1; }
   .impact-applicant-shell :is(.ar-progress, .ar-controls, .ar-bottom) {
     max-width: 76rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem);
   }
@@ -118,8 +124,6 @@
   .impact-applicant-shell .ar-progress { height: 24px; }
 }
 @media (min-width: 769px) {
-  .impact-article.impact-article-applicant { padding-top: calc(80px + 1.15rem); }
-  .impact-article-applicant .impact-applicant-hero h1 { font-size: clamp(2.25rem, 4.2vw, 3.45rem); margin-bottom: 0; }
   .impact-applicant-shell .ar-world svg { max-width: 24rem; }
   .impact-applicant-shell .ar-pack-pair { max-width: 27rem; margin-inline: auto; }
 }
