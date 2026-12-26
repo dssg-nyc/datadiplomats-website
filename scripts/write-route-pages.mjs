@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { createServer } from 'vite';
 import { APPLICANT_STORY, IMPACT_INDEX, SITE_URL, impactStoryPath } from '../src/data/impactRoutes.js';
 
-const ROUTES = ['workshops', 'research', 'apps', 'partner', 'give', 'privacy', 'cookies', 'ai-policy'];
+const ROUTES = ['workshops', 'research', 'apps', 'partner', 'give', 'give/thank-you', 'privacy', 'cookies', 'ai-policy'];
 for (const route of ROUTES) {
   const dir = join('dist', route);
   mkdirSync(dir, { recursive: true });
