@@ -123,7 +123,12 @@ const Header = () => {
         <div className="header-container">
           <div className="logo-section">
             <Link to="/" className="logo-link">
-              <img src="/images/logo3.png" alt="" className="logo-img" />
+              <span className="logo-sun" aria-hidden="true">
+                <span className="logo-sun-disc" />
+                {/* Drawn twice so the fine etched lines hold up at header size. */}
+                <span className="logo-sun-etch" />
+                <span className="logo-sun-etch" />
+              </span>
               <span className="logo-text">
                 <span className="logo-title">Data Diplomats</span>
                 <span className="logo-subtitle">For Nonprofits</span>

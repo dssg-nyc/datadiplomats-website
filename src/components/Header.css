@@ -1,3 +1,12 @@
+/* The wordmark face used by the nyc-dssg.org header. */
+@font-face {
+  font-family: 'Orbitron';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/orbitron.woff2') format('woff2');
+}
+
 .modern-header {
   /* Drives both the bar height and the mobile panel's max-height. */
   --header-height: 80px;
@@ -43,10 +52,36 @@
   transform: translateY(-1px);
 }
 
-.logo-img {
-  height: 80px;
-  width: auto;
+/* The Vitruvian Sun: a striped sun with the figure etched into it. */
+.logo-sun {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 64px;
   margin-right: var(--space-sm);
+}
+
+.logo-sun-disc,
+.logo-sun-etch {
+  position: absolute;
+}
+
+.logo-sun-disc {
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffd99b, #ffb56c 42%, #f7894c 74%, #ee6d43 98%);
+  -webkit-mask-image: repeating-linear-gradient(#000 0 6px, transparent 6px 7px);
+  mask-image: repeating-linear-gradient(#000 0 6px, transparent 6px 7px);
+}
+
+.logo-sun-etch {
+  inset: 1%;
+  background: #351421;
+  -webkit-mask: url('/images/vitruvian-etch.svg') center / 100% 100% no-repeat;
+  mask: url('/images/vitruvian-etch.svg') center / 100% 100% no-repeat;
+  clip-path: circle(47.5%);
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 0.35px #351421) drop-shadow(0 0 0.35px #351421);
 }
 
 .logo-text {
@@ -56,11 +91,13 @@
 }
 
 .logo-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.7rem;
+  font-family: 'Orbitron', var(--font-primary);
+  font-weight: 800;
+  font-size: 1.28rem;
+  line-height: 1.32;
   color: var(--primary-blue);
-  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .logo-subtitle {
@@ -68,7 +105,7 @@
   font-weight: 600;
   font-size: 0.66rem;
   color: var(--accent-orange);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   margin-top: -2px;
   text-transform: uppercase;
   white-space: nowrap;
@@ -375,16 +412,25 @@
     padding: 0 var(--space-md);
   }
 
-  .logo-img {
-    height: 60px;
+  .logo-sun {
+    width: 46px;
+    height: 46px;
+    margin-right: 0.6rem;
   }
 
   .logo-title {
-    font-size: 1.25rem;
+    font-size: 1rem;
   }
 
   .logo-subtitle {
     font-size: 0.55rem;
+  }
+}
+
+/* The wide wordmark needs a little less on the smallest phones. */
+@media (max-width: 360px) {
+  .logo-title {
+    font-size: 0.86rem;
   }
 }
 

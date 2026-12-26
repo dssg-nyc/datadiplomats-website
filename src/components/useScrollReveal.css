@@ -1,0 +1,14 @@
+/* Scroll reveal (useScrollReveal.js) */
+.reveal { opacity: 0; transform: translateY(32px); }
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 900ms ease-out, transform 900ms ease-out;
+}
+/* A menu link measures a section while it still sits 32px low, so allow for
+   that to keep it landing clear of the fixed header (see App.css). */
+section[id].reveal { scroll-margin-top: 112px; }
+@media (max-width: 768px) {
+  section[id].reveal { scroll-margin-top: 102px; }
+}
+@media print { .reveal { opacity: 1; transform: none; } }
