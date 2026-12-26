@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import './App.css';
+import useScrollReveal from './components/useScrollReveal';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import DataDiplomats from './components/DataDiplomats';
@@ -28,6 +29,7 @@ const ToHome = () => {
 function App() {
   const { pathname } = useLocation();
   const isHome = pathname === '/';
+  useScrollReveal(pathname);
   return (
       <div className={isHome ? 'App App--donate-banner' : 'App'}>
         <ScrollToTop />
