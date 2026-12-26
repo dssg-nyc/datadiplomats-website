@@ -2,7 +2,8 @@ export const CONSENT_KEY = 'dssg_consent_v1';
 export const CONSENT_CHANGE_EVENT = 'dssg-consent-change';
 export const OPEN_CONSENT_EVENT = 'dssg-open-consent-settings';
 
-const GOOGLE_TAG_ID = import.meta.env.VITE_GOOGLE_TAG_ID;
+// The Ads tag ID is public. The fallback covers hosts whose build does not set it.
+const GOOGLE_TAG_ID = import.meta.env.VITE_GOOGLE_TAG_ID || 'AW-18527015092';
 // GA4 property for user-behavior analytics. Build-time value; when unset
 // the site runs no analytics. Separate from the Ads tag so a visitor who
 // allows analytics but not advertising is measured without ad storage.
