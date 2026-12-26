@@ -9,6 +9,7 @@ import Partner from './components/Partner';
 import ImpactStories from './components/ImpactStories';
 import ImpactArticle from './components/ImpactArticle';
 import Give from './components/Give';
+import GiveThankYou from './components/GiveThankYou';
 import Workshops from './components/Workshops';
 import ScrollToTop from './components/ScrollToTop';
 import DonateBanner from './components/DonateBanner';
@@ -41,6 +42,7 @@ function App() {
           <Route path="/impact-stories" element={<ImpactStories />} />
           <Route path="/impact-stories/:slug" element={<ImpactArticle />} />
           <Route path="/give" element={<Give />} />
+          <Route path="/give/thank-you" element={<GiveThankYou />} />
           <Route path="/apps" element={<Apps />} />
           <Route path="/portfolio" element={<Navigate to="/apps" replace />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
