@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './Apps.css';
 import Seo from './Seo';
 import PageIntro from './PageIntro';
@@ -10,13 +11,17 @@ const TINTS = ['blue', 'orange', 'green'];
 const Apps = () => (
   <div className="portfolio-page">
     <Seo
-      title="Apps - Data Diplomats"
-      description="Open source civic tech built by NYC x DSSG volunteers — FOIA Fluent, Unredacted Monitor, GrantPilot AI, the NYC Land Use & ZAP Tracker, and The City Ledger."
+      title="Open-Source AI and Data Tools for Social Good | Data Diplomats"
+      description="Free civic tech built by volunteers, including FOIA Fluent, Unredacted Monitor and GrantPilot AI."
       type="website"
       name="Apps"
     />
 
-    <PageIntro eyebrow="Apps" title={<>Open-source civic tech, <em>free to use.</em></>}>
+    <PageIntro
+      eyebrow="Apps"
+      title={<>Open-source AI and data tools, <em>free to use.</em></>}
+      actions={<Link className="button accent" to="/volunteer">Help build them: volunteer with us</Link>}
+    >
       Tools our volunteers have built for nonprofits, reporters, and residents — each one aimed at
       making a public system easier to see, use, or fund.
     </PageIntro>

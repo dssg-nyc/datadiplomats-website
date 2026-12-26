@@ -137,7 +137,7 @@ const Workshops = () => {
   return (
     <div className="workshops-page">
       <Seo
-        title="AI Workshops for Nonprofits - Data Diplomats"
+        title="AI Training for Nonprofits | Data Diplomats"
         description="AI training and workshops for nonprofits: use AI for grant writing, volunteer management, fundraising campaigns and social services, and give your executive director their time back."
         type="website"
         name="AI Workshops"

@@ -10,21 +10,45 @@ import './Header.css';
 // Kept in sync with the breakpoint in Header.css.
 const DESKTOP_QUERY = '(min-width: 1281px)';
 
-const OUR_WORK_LINKS = [
-  { label: 'AI Workshops', to: '/workshops' },
-  { label: 'Impact stories', to: '/impact-stories' },
-  { label: 'Research', to: '/research' },
-  { label: 'Apps', to: '/apps' },
+// The three tabs. An item is a route (to), a homepage section (section),
+// a section on another page (to + section) or a static page (href).
+const TABS = [
+  {
+    key: 'science',
+    label: 'Data Science',
+    paths: ['/research'],
+    items: [
+      { label: 'Research', to: '/research' },
+      { label: 'Vitruvian Lab', to: '/research', section: 'vitruvian-lab' },
+      { label: '2026 impact report', href: '/impact-report/2026/' },
+    ],
+  },
+  {
+    key: 'innovation',
+    label: 'Social Innovation',
+    paths: ['/', '/workshops', '/impact-stories'],
+    items: [
+      ...diplomatsData.sections.map(({ id, label }) => ({ label, section: id })),
+      { label: 'AI Workshops', to: '/workshops' },
+      { label: 'Impact stories & data journalism', to: '/impact-stories' },
+    ],
+  },
+  {
+    key: 'engineering',
+    label: 'AI Engineering',
+    paths: ['/apps'],
+    items: [
+      { label: 'Open-source apps', to: '/apps' },
+      { label: 'Engineering volunteer work', to: '/volunteer', section: 'engineering' },
+    ],
+  },
 ];
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
-  const isWorkOpen = openDropdown === 'work';
-  const isProgramOpen = openDropdown === 'program';
-  const workRef = useRef(null);
-  const programRef = useRef(null);
+  const tabRefs = useRef({});
   const location = useLocation();
 
   const closeMenu = useCallback(() => {
@@ -32,7 +56,7 @@ const Header = () => {
     setOpenDropdown(null);
   }, []);
 
-  const isWorkActive = OUR_WORK_LINKS.some(({ to }) => location.pathname === to || location.pathname.startsWith(`${to}/`));
+  const isTabActive = (paths) => paths.some((path) => location.pathname === path || (path !== '/' && location.pathname.startsWith(`${path}/`)));
 
   useEffect(() => {
     const handleScroll = () => {
@@ -77,15 +101,14 @@ const Header = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isMenuOpen, closeMenu]);
 
-  // The Our work dropdown also opens on hover (CSS); this handles click, tap and keyboard.
+  // The tab dropdowns also open on hover (CSS); this handles click, tap and keyboard.
   useEffect(() => {
     if (!openDropdown) {
       return undefined;
     }
 
-    const activeRef = openDropdown === 'program' ? programRef : workRef;
     const handlePointer = (event) => {
-      if (!activeRef.current?.contains(event.target)) {
+      if (!tabRefs.current[openDropdown]?.contains(event.target)) {
         setOpenDropdown(null);
       }
     };
@@ -154,49 +177,40 @@ const Header = () => {
             className={`nav-menu ${isMenuOpen ? 'is-open' : ''}`}
             aria-label="Main navigation"
           >
-            {/* Left group: the cohort program's sections, under Social entrepreneurship. */}
-            <div className={`nav-dropdown ${isProgramOpen ? 'is-open' : ''}`} ref={programRef}>
-              <button
-                type="button"
-                className={`nav-link nav-dropdown-toggle ${location.pathname === '/' ? 'active' : ''}`}
-                aria-expanded={isProgramOpen}
-                aria-controls="social-entrepreneurship-menu"
-                onClick={() => setOpenDropdown((open) => (open === 'program' ? null : 'program'))}
-              >
-                Social entrepreneurship
-              </button>
-              <div id="social-entrepreneurship-menu" className="nav-dropdown-menu">
-                {diplomatsData.sections.map(({ id, label }) => (
-                  <SectionLink key={id} section={id} className="nav-link nav-dropdown-link" onClick={closeMenu}>
-                    {label}
-                  </SectionLink>
-                ))}
-              </div>
-            </div>
+            {TABS.map((tab) => {
+              const isOpen = openDropdown === tab.key;
+              return (
+                <div
+                  key={tab.key}
+                  className={`nav-dropdown ${isOpen ? 'is-open' : ''}`}
+                  ref={(node) => { tabRefs.current[tab.key] = node; }}
+                >
+                  <button
+                    type="button"
+                    className={`nav-link nav-dropdown-toggle ${isTabActive(tab.paths) ? 'active' : ''}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`${tab.key}-menu`}
+                    onClick={() => setOpenDropdown((open) => (open === tab.key ? null : tab.key))}
+                  >
+                    {tab.label}
+                  </button>
+                  <div id={`${tab.key}-menu`} className="nav-dropdown-menu">
+                    {tab.items.map(({ label, to, section, href }) => {
+                      const props = { className: 'nav-link nav-dropdown-link', onClick: closeMenu };
+                      if (href) return <a {...props} key={label} href={href}>{label}</a>;
+                      if (section) return <SectionLink {...props} key={label} page={to} section={section}>{label}</SectionLink>;
+                      return <NavLink {...props} key={label} to={to}>{label}</NavLink>;
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+            <NavLink to="/volunteer" className="nav-link" onClick={closeMenu}>
+              Volunteer
+            </NavLink>
             <NavLink to="/partner" className="nav-link" onClick={closeMenu}>
               Partnerships
             </NavLink>
-
-            {/* Right group: the other pages, set apart so they read as their own track. */}
-            <span className="nav-divider" aria-hidden="true" />
-            <div className={`nav-dropdown ${isWorkOpen ? 'is-open' : ''}`} ref={workRef}>
-              <button
-                type="button"
-                className={`nav-link nav-dropdown-toggle ${isWorkActive ? 'active' : ''}`}
-                aria-expanded={isWorkOpen}
-                aria-controls="our-work-menu"
-                onClick={() => setOpenDropdown((open) => (open === 'work' ? null : 'work'))}
-              >
-                Our work
-              </button>
-              <div id="our-work-menu" className="nav-dropdown-menu">
-                {OUR_WORK_LINKS.map(({ label, to }) => (
-                  <NavLink key={to} to={to} className="nav-link nav-dropdown-link" onClick={closeMenu}>
-                    {label}
-                  </NavLink>
-                ))}
-              </div>
-            </div>
             <a
               href="https://www.nyc-dssg.org/"
               target="_blank"

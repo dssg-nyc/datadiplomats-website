@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Seo from './Seo';
 import PageIntro from './PageIntro';
 import siteProperties from '../data/siteproperties.json';
@@ -32,16 +33,21 @@ const REBUILD = [
 const Research = () => (
   <div className="research-page">
     <Seo
-      title="Research - Data Diplomats"
-      description="Interactive research from Data Diplomats, including Evolution of Human Skills: how four industrial revolutions displaced, transformed and created human skills, and what AI changes."
+      title="Data Science Research for Social Good | Data Diplomats"
+      description="Interactive data science research on technology, work and the communities they reshape."
       type="website"
       name="Research"
     />
 
-    <PageIntro eyebrow="Research" title={<>Research you can <em>explore.</em></>}>
+    <PageIntro eyebrow="Research" title={<>Data science research you can <em>explore.</em></>}>
       Interactive studies on technology, work and the communities they reshape. Each one puts the
-      data in your hands.
+      data in your hands. Work with data? <Link to="/volunteer">Volunteer with us.</Link>
     </PageIntro>
+
+    <section className="research-lab" id="vitruvian-lab" aria-labelledby="vitruvian-lab-title">
+      <h2 className="display-heading" id="vitruvian-lab-title">Vitruvian Lab</h2>
+      <p>Computational social science lab</p>
+    </section>
 
     <section className="research-feature" aria-labelledby="ehs-title">
       <article className="study-card">
