@@ -616,3 +616,10 @@ section[id] {
     scroll-margin-top: 70px;
   }
 }
+
+.page-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
