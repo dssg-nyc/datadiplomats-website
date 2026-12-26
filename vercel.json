@@ -5,6 +5,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/volunteer",
+      "destination": "/index.html"
+    },
+    {
       "source": "/workshops",
       "destination": "/index.html"
     },
