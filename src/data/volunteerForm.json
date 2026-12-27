@@ -5,18 +5,18 @@
   "recaptchaKeyName": "nyc_dssg_org",
   "recaptchaSiteKey": "6LczA1EuAAAAAINNGkXjRRXxL9OwR-I6gS0nRnRF",
   "customFieldIds": {
-    "expertise": "",
-    "experience": "",
-    "interests": "",
-    "associate": "",
-    "newsletter": "",
-    "contactConsent": "",
-    "conduct": "",
-    "github": "",
-    "linkedin": "",
-    "track": "",
-    "availability": "",
-    "status": "",
-    "spectrum": ""
+    "expertise": "00NiE000000dy4L",
+    "experience": "00NiE000000dy5x",
+    "interests": "00NiE000000dyCP",
+    "associate": "00NiE000000dyE1",
+    "newsletter": "00NiE000000dyHF",
+    "contactConsent": "00NiE0000016vW5",
+    "conduct": "00NiE0000016vXh",
+    "github": "00NiE0000016vUT",
+    "linkedin": "00NiE0000016vSr",
+    "track": "00NiE0000016vMP",
+    "availability": "00NiE0000016vO1",
+    "status": "00NiE0000016vPd",
+    "spectrum": "00NiE0000016vRF"
   }
 }
