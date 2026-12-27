@@ -6,7 +6,7 @@ import './Volunteer.css';
 const TRACKS = [
   { title: 'Data science', tint: 'blue', body: 'Turn public and nonprofit data into answers, such as dashboards that flag repeat speeders for Families for Safe Streets (a prototype).' },
   { title: 'Data engineer', tint: 'orange', body: 'Build the pipelines behind public-interest tools. Unredacted Monitor brings together FEC, SEC, DOJ and GAO records on a 5-minute refresh.' },
-  { title: 'Forward deployment engineer', tint: 'green', id: 'engineering', body: 'Build AI tools with the people who will use them. GrantPilot AI, built pro bono, helps small nonprofits find and match grants.' },
+  { title: 'Forward deployed engineer', tint: 'green', id: 'engineering', body: 'Build AI tools with the people who will use them. GrantPilot AI, built pro bono, helps small nonprofits find and match grants.' },
   { title: 'Also welcome', tint: 'blue', body: 'Web development, database design, cloud architecture and data storytelling.' },
 ];
 
@@ -20,7 +20,7 @@ const Volunteer = () => (
   <main className="volunteer-page">
     <Seo
       title="Ethical and Responsible AI: Volunteer With Us | Data Diplomats"
-      description="Put ethical, responsible AI to work with nonprofits. Volunteer with us in data science, data engineering, forward deployment engineering and more."
+      description="Put ethical, responsible AI to work with nonprofits. Volunteer with us as a data scientist, data engineer or forward deployed engineer."
       type="website"
       name="Volunteer"
     />

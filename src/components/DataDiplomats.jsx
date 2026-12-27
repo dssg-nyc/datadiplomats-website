@@ -351,7 +351,7 @@ const DataDiplomats = () => {
     <div className="dd-page">
       <Seo
         title="Ethical and Responsible AI for Social Good | Data Diplomats"
-        description="Build ethical, responsible AI with nonprofits. Volunteer with us as a data scientist, analyst or AI engineer, or train with a Data Diplomats cohort."
+        description="Build ethical, responsible AI with nonprofits. Volunteer with us as a data scientist, data engineer or forward deployed engineer, or train with a Data Diplomats cohort."
         type="website"
         name="Data Diplomats for Nonprofits"
       />
@@ -365,7 +365,8 @@ const DataDiplomats = () => {
               Ethical and responsible AI <em>for social good.</em>
             </h1>
             <p className="dd-hero-sub">
-              Data scientists, analysts and engineers building socially responsible technology with
+              Data scientists, data engineers and forward deployed engineers building socially responsible
+              technology with
               nonprofits. Volunteer on projects as your time allows, or train with a cohort.
             </p>
             <div className="dd-cta-row">
