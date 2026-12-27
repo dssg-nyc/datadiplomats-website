@@ -385,7 +385,7 @@ const DataDiplomats = () => {
             <figure className="dd-group-photo">
               <Duotone
                 className="dd-group-photo-image"
-                src="/images/nourishAI.png"
+                src="/images/nourishAI.webp"
                 alt="DSSG NYC volunteers and diplomats together at the NourishAI hackathon"
                 tint="blue"
               />
