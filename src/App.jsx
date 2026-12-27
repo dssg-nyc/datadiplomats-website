@@ -13,6 +13,7 @@ import Give from './components/Give';
 import GiveThankYou from './components/GiveThankYou';
 import Workshops from './components/Workshops';
 import Volunteer from './components/Volunteer';
+import VolunteerOnboarding from './components/VolunteerOnboarding';
 import ScrollToTop from './components/ScrollToTop';
 import DonateBanner from './components/DonateBanner';
 import CookieConsent from './components/CookieConsent';
@@ -41,6 +42,7 @@ function App() {
           <Route path="/diplomats" element={<ToHome />} />
           <Route path="/workshops" element={<Workshops />} />
           <Route path="/volunteer" element={<Volunteer />} />
+          <Route path="/volunteer/onboarding" element={<VolunteerOnboarding />} />
           <Route path="/research" element={<Research />} />
           <Route path="/partner" element={<Partner />} />
           <Route path="/impact-stories" element={<ImpactStories />} />
