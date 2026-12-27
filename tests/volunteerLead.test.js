@@ -20,7 +20,7 @@ test('volunteer leads are tagged and mapped', () => {
   assert.deepEqual(all('id-github'), ['ada']);
   assert.deepEqual(all('id-linkedin'), ['https://linkedin.com/in/ada']);
   assert.deepEqual(all('id-spectrum'), ['3']);
-  assert.deepEqual(all('id-newsletter'), ['No']);
+  assert.deepEqual(all('id-newsletter'), ['No newsletter']);
 });
 
 test('the form stays closed until every Salesforce field has an ID', () => {
