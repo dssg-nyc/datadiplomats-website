@@ -8,7 +8,7 @@ import { openCookieSettings } from '../consent/consent';
 
 // The NYC x DSSG footer's design, carrying Data Diplomats links only.
 const MORE_LINKS = [
-  { label: 'Volunteer with us', href: siteProperties.volunteerFormUrl },
+  { label: 'Volunteer with us', to: '/volunteer#join' },
   { label: 'AI Workshops', to: '/workshops' },
   { label: 'Impact stories', to: '/impact-stories' },
   { label: 'Research', to: '/research' },

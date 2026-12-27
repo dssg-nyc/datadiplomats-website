@@ -1,0 +1,18 @@
+.onboard { max-width: 900px; margin: 0 auto; padding: var(--space-xl) var(--space-lg) var(--space-2xl); }
+.onboard header { margin-bottom: var(--space-lg); }
+.onboard h1 { font-family: var(--font-display); color: var(--primary-blue); margin: 0 0 var(--space-xs); font-size: clamp(1.9rem, 5vw, 2.6rem); }
+.onboard h2, .onboard h3 { font-family: var(--font-display); color: var(--primary-blue); margin: 0 0 var(--space-xs); }
+.onboard h2 { font-size: 1.3rem; }
+.onboard h3 { font-size: 1.1rem; }
+.onboard p { margin: 0 0 var(--space-xs); color: var(--gray-600); }
+.onboard .paper-card { padding: var(--space-md); }
+.onboard .paper-card:hover { transform: none; }
+.onboard-steps { list-style: none; counter-reset: step; padding: 0; margin: 0 0 var(--space-xl); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+.onboard-steps > li { counter-increment: step; margin: 0; }
+.onboard-steps h2::before { content: counter(step) ". "; color: var(--accent-orange); }
+.onboard-steps ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; color: var(--gray-600); }
+.onboard-steps .button { font-size: 0.92rem; padding: 0.6rem 1rem; }
+.onboard-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); margin: var(--space-sm) 0; }
+.onboard-projects a { margin-right: 0.75rem; white-space: nowrap; }
+.onboard .onboard-skills { font-size: 0.8rem; font-weight: 700; color: var(--accent-green); }
+@media (max-width: 720px) { .onboard-steps, .onboard-projects { grid-template-columns: minmax(0, 1fr); } .onboard { padding-inline: var(--space-sm); } }
