@@ -1,0 +1,52 @@
+.volunteer-tracks,
+.volunteer-faq {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg) var(--space-2xl);
+}
+
+.volunteer-tracks {
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-lg);
+}
+
+.volunteer-roles-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--primary-blue);
+}
+
+.volunteer-tracks h3 {
+  font-family: var(--font-display);
+}
+
+.volunteer-track {
+  padding: var(--space-lg);
+  scroll-margin-top: 110px;
+}
+
+.volunteer-tracks h3,
+.volunteer-faq h2 {
+  margin: 0 0 var(--space-sm);
+  font-size: 1.25rem;
+  color: var(--primary-blue);
+}
+
+.volunteer-tracks p,
+.volunteer-faq p {
+  margin: 0;
+  color: var(--gray-600);
+}
+
+.volunteer-faq {
+  display: grid;
+  gap: var(--space-lg);
+  justify-content: stretch;
+}
+
+.volunteer-faq p {
+  max-width: 42rem;
+}

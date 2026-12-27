@@ -179,3 +179,18 @@ section.page-cta-row {
     grid-column: 2;
   }
 }
+
+.research-lab {
+  flex-direction: column;
+  max-width: 1120px;
+  margin: 0 auto var(--space-2xl);
+  padding: 0 var(--space-lg);
+  text-align: center;
+  scroll-margin-top: 110px;
+}
+
+.research-lab p {
+  margin: var(--space-sm) 0 0;
+  font-size: 1.25rem;
+  color: var(--gray-600);
+}

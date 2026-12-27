@@ -65,8 +65,8 @@ StoryCover.propTypes = {
 const ImpactStories = () => (
   <main className="impact-page impact-weekend">
     <Seo
-      title="Impact Stories: Nonprofit Impact, Pro Bono Tech and Outcomes - Data Diplomats"
-      description="Nonprofit impact stories from Data Diplomats: pro bono AI and data projects with Families for Safe Streets, G.I.V.E. Inc. and more. See the problem, the build, the outcome so far and how we measure it."
+      title="Impact Stories and Data Journalism | Data Diplomats"
+      description="Data journalism about nonprofit projects built with data science and AI."
       type="website"
       canonicalPath={IMPACT_INDEX}
       name="Impact Stories"
@@ -162,6 +162,7 @@ const ImpactStories = () => (
       </div>
       <div className="impact-cta-actions">
         <Link className="button accent" to="/partner">Partner with us</Link>
+        <Link className="button secondary" to="/volunteer">Volunteer with us</Link>
         <a className="button secondary" href={siteProperties.calendlyUrl} target="_blank" rel="noopener noreferrer">
           Book a free call
         </a>

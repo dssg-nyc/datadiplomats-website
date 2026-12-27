@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import './DataDiplomats.css';
 import diplomatsData from '../data/diplomats.json';
 import siteProperties from '../data/siteproperties.json';
@@ -8,19 +9,8 @@ import Seo from './Seo';
 import SectionLink from './SectionLink';
 import LogoCloud from './LogoCloud';
 
-const APPLY_URL = diplomatsData.applyUrl;
 const VOLUNTEER_FORM_URL = siteProperties.volunteerFormUrl;
 const EVENTS_URL = siteProperties.eventsUrl;
-const COHORT_LABEL = 'Cohort 3 · Spring 2027';
-
-// The headline cycles through these; the full list is also read out once to
-// screen readers so nothing depends on the animation.
-const CYCLING_PHRASES = [
-  ['Leadership', 'training.'],
-  ['Technology', 'workshops.'],
-  ['Community', 'building.'],
-  ['Solving real', 'problems.'],
-];
 
 const AT_A_GLANCE = [
   { label: 'Format', value: 'Hybrid', detail: 'In-person and remote sessions' },
@@ -184,8 +174,7 @@ const VOLUNTEER_SKILLS = [
 ];
 
 const KEY_DATES = [
-  { label: 'Applications open', value: 'Now' },
-  { label: 'Applications close', value: 'December 8, 2026' },
+  { label: 'Applications', value: 'Closed' },
   { label: 'In-person kickoff', value: 'First week of January' },
   { label: 'Capstone showcase', value: 'May 2027' },
 ];
@@ -361,8 +350,8 @@ const DataDiplomats = () => {
   return (
     <div className="dd-page">
       <Seo
-        title="Data Diplomats Program"
-        description="A leadership and human-centered AI program for people who want to build something for their community — plus a flexible volunteer network. Open to all career backgrounds."
+        title="Ethical and Responsible AI for Social Good | Data Diplomats"
+        description="Build ethical, responsible AI with nonprofits. Volunteer with us as a data scientist, data engineer or forward deployed engineer, or train with a Data Diplomats cohort."
         type="website"
         name="Data Diplomats for Nonprofits"
       />
@@ -371,42 +360,23 @@ const DataDiplomats = () => {
       <section className="dd-section dd-hero">
         <div className="dd-wrap dd-hero-inner">
           <div className="dd-hero-copy">
-            <p className="eyebrow">{COHORT_LABEL} · Applications open now</p>
+            <p className="eyebrow">Cohort 3 applications are closed.</p>
             <h1 className="dd-hero-title">
-              <span className="dd-hero-title-fixed">
-                Data Diplomats
-                <br />
-                Program
-              </span>
-              <span className="sr-only">
-                Leadership training. Technology workshops. Community building. Solving real problems.
-              </span>
-              <span className="dd-cycle" aria-hidden="true">
-                {CYCLING_PHRASES.map(([first, second]) => (
-                  <span key={first}>
-                    {first}
-                    <br />
-                    {second}
-                  </span>
-                ))}
-              </span>
+              Ethical and responsible AI <em>for social good.</em>
             </h1>
             <p className="dd-hero-sub">
-              Join the movement to launch next generation of community-driven tech leaders and
-              building socially responsible AI.
+              Data scientists, data engineers and forward deployed engineers building socially responsible
+              technology with
+              nonprofits. Volunteer on projects as your time allows, or train with a cohort.
             </p>
             <div className="dd-cta-row">
-              <a className="button accent" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
-                Apply now
-              </a>
+              <Link className="button accent" to="/volunteer">
+                Volunteer with us
+              </Link>
               <SectionLink className="button quiet" section="program">
                 What you’ll learn
               </SectionLink>
             </div>
-            <p className="dd-hero-alt">
-              Want something more flexible?{' '}
-              <SectionLink section="ways">Join our volunteer network →</SectionLink>
-            </p>
           </div>
 
           <div className="dd-hero-media">
@@ -430,7 +400,7 @@ const DataDiplomats = () => {
           <div className="academy-preview-copy">
             <p className="eyebrow">The fellowship at a glance</p>
             <h2 className="display-heading" id="academy-preview-title">Data Diplomats Ecosystem</h2>
-            <p>The fellowship brings together three ways to tackle a community problem.</p>
+            <p>Science, innovation and engineering: three ways to tackle a community problem.</p>
             <dl>
               <div><dt>Social entrepreneurship</dt><dd>Start with a problem a community wants to solve.</dd></div>
               <div><dt>Human-centered AI</dt><dd>Build technology with the people who will use it.</dd></div>
@@ -554,9 +524,10 @@ const DataDiplomats = () => {
                 <li>Hands-on AI and data sessions with practitioners</li>
                 <li>A capstone that ships to a real organization</li>
               </ul>
+              <p className="dd-way-body">Cohort 3 applications are closed.</p>
               <div className="dd-way-ctas">
-                <a className="button accent" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
-                  Apply for Cohort 3
+                <a className="button accent" href={VOLUNTEER_FORM_URL} target="_blank" rel="noopener noreferrer">
+                  Volunteer with us
                 </a>
                 <SectionLink className="dd-way-link" section="program">
                   See the curriculum ↓
@@ -581,7 +552,7 @@ const DataDiplomats = () => {
               </ul>
               <div className="dd-way-ctas">
                 <a className="button ink" href={VOLUNTEER_FORM_URL} target="_blank" rel="noopener noreferrer">
-                  Join as a volunteer
+                  Volunteer with us
                 </a>
                 <a className="dd-way-link" href={EVENTS_URL} target="_blank" rel="noopener noreferrer">
                   Meet us at an event →
@@ -716,10 +687,10 @@ const DataDiplomats = () => {
           </div>
 
           <div className="dd-cta-row dd-program-cta">
-            <a className="button accent" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
-              Apply now
+            <a className="button accent" href={VOLUNTEER_FORM_URL} target="_blank" rel="noopener noreferrer">
+              Volunteer with us
             </a>
-            <span className="dd-cta-note">Applications for Cohort 3 are open now.</span>
+            <span className="dd-cta-note">Applications for Cohort 3 are closed.</span>
           </div>
         </div>
       </section>
@@ -797,26 +768,22 @@ const DataDiplomats = () => {
       <section className="dd-section dd-apply" id="apply">
         <div className="dd-wrap dd-apply-inner">
           <div className="dd-apply-copy">
-            <p className="eyebrow">Apply</p>
+            <p className="eyebrow">Applications closed</p>
             <h2 className="dd-apply-title">
-              Join Cohort 3
+              Cohort 3
               <br />
               <span>Spring 2027</span>
             </h2>
             <p className="dd-apply-sub">
-              Tell us what you would fix if someone handed you the tools. That is most of the application.
+              Cohort 3 applications are closed. You can still put your skills to work with our volunteer network.
             </p>
             <div className="dd-cta-row">
-              <a className="button ink" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
-                Start your application
+              <a className="button ink" href={VOLUNTEER_FORM_URL} target="_blank" rel="noopener noreferrer">
+                Volunteer with us
               </a>
             </div>
             <p className="dd-apply-note">
-              Not ready for a cohort?{' '}
-              <a href={VOLUNTEER_FORM_URL} target="_blank" rel="noopener noreferrer">
-                Join the volunteer network
-              </a>{' '}
-              or <a href={EVENTS_URL} target="_blank" rel="noopener noreferrer">come to an event</a> first.
+              Or <a href={EVENTS_URL} target="_blank" rel="noopener noreferrer">come to an event</a> first.
             </p>
           </div>
           <div className="dd-dates">

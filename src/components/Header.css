@@ -118,15 +118,6 @@
   margin-left: auto;
 }
 
-/* Separates the nonprofit links from the volunteer track. */
-.nav-divider {
-  display: block;
-  width: 1px;
-  height: 24px;
-  margin: 0 0.6rem;
-  background: var(--surface-border);
-}
-
 .nav-link {
   font-family: var(--font-primary);
   font-weight: 500;
@@ -170,7 +161,7 @@
   box-shadow: var(--shadow-md);
 }
 
-/* ---- Our work dropdown: opens on hover, click/tap and keyboard focus ---- */
+/* ---- Tab dropdowns: opens on hover, click/tap and keyboard focus ---- */
 .nav-dropdown {
   position: relative;
 }
@@ -355,18 +346,13 @@
     border-bottom: 1px solid var(--paper-deep);
   }
 
-  /* The desktop divider makes no sense in a stacked sheet. */
-  .nav-divider {
-    display: none;
-  }
-
   .nav-menu .nav-link.active {
     color: var(--primary-blue);
     padding-left: var(--space-md);
     box-shadow: inset 3px 0 0 var(--primary-orange);
   }
 
-  /* In the stacked sheet the three pages sit under an "Our work" label. */
+  /* In the stacked sheet each tab is a label with its pages under it. */
   .nav-dropdown-toggle {
     width: 100%;
     text-align: left;
