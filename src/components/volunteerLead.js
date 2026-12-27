@@ -35,7 +35,7 @@ export function volunteerEntries(answers, config, { recaptchaResponse, timestamp
   // Checkbox fields: "1" ticks the box; an unticked box is left out.
   custom('conduct', answers.conduct ? '1' : '');
   custom('contactConsent', answers.contactConsent ? '1' : '');
-  custom('newsletter', answers.newsletter ? 'Yes' : 'No');
+  custom('newsletter', answers.newsletter ? 'Opted in' : 'No newsletter');
   entries.push(['g-recaptcha-response', recaptchaResponse]);
   return entries;
 }
