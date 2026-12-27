@@ -12,12 +12,23 @@
   gap: var(--space-lg);
 }
 
+.volunteer-roles-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--primary-blue);
+}
+
+.volunteer-tracks h3 {
+  font-family: var(--font-display);
+}
+
 .volunteer-track {
   padding: var(--space-lg);
   scroll-margin-top: 110px;
 }
 
-.volunteer-tracks h2,
+.volunteer-tracks h3,
 .volunteer-faq h2 {
   margin: 0 0 var(--space-sm);
   font-size: 1.25rem;

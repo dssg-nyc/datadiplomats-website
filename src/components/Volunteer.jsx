@@ -4,11 +4,10 @@ import siteProperties from '../data/siteproperties.json';
 import './Volunteer.css';
 
 const TRACKS = [
-  { title: 'Data science volunteer', tint: 'blue', body: 'Turn public and nonprofit data into answers, such as dashboards that flag repeat speeders for Families for Safe Streets (a prototype).' },
-  { title: 'Data analyst volunteer', tint: 'orange', body: 'Find what the numbers say. Volunteers studied ten nonprofit websites and found large images were a common cause of slow pages.' },
-  { title: 'AI engineer volunteer', tint: 'green', id: 'engineering', body: 'Build AI tools with the people who will use them. GrantPilot AI, built pro bono, helps small nonprofits find and match grants.' },
-  { title: 'Data engineer volunteer', tint: 'blue', body: 'Build the pipelines behind public-interest tools. Unredacted Monitor brings together FEC, SEC, DOJ and GAO records on a 5-minute refresh.' },
-  { title: 'Also welcome', tint: 'orange', body: 'Web development, database design, cloud architecture and data storytelling.' },
+  { title: 'Data science', tint: 'blue', body: 'Turn public and nonprofit data into answers, such as dashboards that flag repeat speeders for Families for Safe Streets (a prototype).' },
+  { title: 'Data engineer', tint: 'orange', body: 'Build the pipelines behind public-interest tools. Unredacted Monitor brings together FEC, SEC, DOJ and GAO records on a 5-minute refresh.' },
+  { title: 'Forward deployment engineer', tint: 'green', id: 'engineering', body: 'Build AI tools with the people who will use them. GrantPilot AI, built pro bono, helps small nonprofits find and match grants.' },
+  { title: 'Also welcome', tint: 'blue', body: 'Web development, database design, cloud architecture and data storytelling.' },
 ];
 
 const QUESTIONS = [
@@ -21,7 +20,7 @@ const Volunteer = () => (
   <main className="volunteer-page">
     <Seo
       title="Ethical and Responsible AI: Volunteer With Us | Data Diplomats"
-      description="Put ethical, responsible AI to work with nonprofits. Volunteer with us in data science, data analysis, AI engineering and more."
+      description="Put ethical, responsible AI to work with nonprofits. Volunteer with us in data science, data engineering, forward deployment engineering and more."
       type="website"
       name="Volunteer"
     />
@@ -44,10 +43,11 @@ const Volunteer = () => (
       pro bono work, hackathons and office hours.
     </PageIntro>
 
-    <section className="volunteer-tracks" aria-label="Volunteer roles">
+    <section className="volunteer-tracks" aria-labelledby="volunteer-roles-title">
+      <h2 className="volunteer-roles-title" id="volunteer-roles-title">We are looking for volunteers in these roles:</h2>
       {TRACKS.map((track) => (
         <article key={track.title} id={track.id} className={`volunteer-track paper-card accent-${track.tint}`}>
-          <h2>{track.title}</h2>
+          <h3>{track.title}</h3>
           <p>{track.body}</p>
         </article>
       ))}
