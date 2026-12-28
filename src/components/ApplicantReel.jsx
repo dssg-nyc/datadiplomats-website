@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 import pool from '../data/applicantPool2026.json';
-import siteProperties from '../data/siteproperties.json';
 import voices from '../data/applicantVoices.json';
 import './ApplicantReel.css';
 import { extraSlides, ExtraPlot } from './ApplicantReelExtra';
@@ -159,7 +159,7 @@ export const ApplicantReel = forwardRef(function ApplicantReel(_, ref) {
             </div>
           </div>
           <p className="ar-source">datadiplomats.org <span>{s.source || 'Applicant questionnaires'}</span></p>
-          {s.key==='voices' && <a className="ar-join" tabIndex={step===i?0:-1} href={siteProperties.volunteerFormUrl} target="_blank" rel="noopener noreferrer">Join the movement</a>}
+          {s.key==='voices' && <Link className="ar-join" tabIndex={step===i?0:-1} to="/volunteer#join">Join the movement</Link>}
         </div>)}
       </div>
       <div className="ar-bottom"><button type="button" onClick={()=>{setPlay(false);move(step-1);}} disabled={!step} aria-label="Previous card">←</button><span>Swipe or tap to explore</span><button type="button" onClick={()=>{setPlay(false);move(step+1);}} disabled={step===deck.length-1} aria-label="Next card">→</button></div>

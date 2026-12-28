@@ -1,5 +1,7 @@
 import Seo from './Seo';
 import PageIntro from './PageIntro';
+import SectionLink from './SectionLink';
+import VolunteerForm from './VolunteerForm';
 import siteProperties from '../data/siteproperties.json';
 import './Volunteer.css';
 
@@ -30,9 +32,9 @@ const Volunteer = () => (
       title={<>Build ethical and responsible AI <em>with nonprofits.</em></>}
       actions={(
         <>
-          <a className="button accent" href={siteProperties.volunteerFormUrl} target="_blank" rel="noopener noreferrer">
+          <SectionLink className="button accent" page="/volunteer" section="join">
             Volunteer with us
-          </a>
+          </SectionLink>
           <a className="button secondary" href={siteProperties.eventsUrl} target="_blank" rel="noopener noreferrer">
             Meet us at an event
           </a>
@@ -52,6 +54,8 @@ const Volunteer = () => (
         </article>
       ))}
     </section>
+
+    <VolunteerForm />
 
     <section className="volunteer-faq" aria-label="Volunteer questions">
       {QUESTIONS.map(({ q, a }) => (

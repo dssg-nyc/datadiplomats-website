@@ -123,7 +123,7 @@ const PrivacyPolicy = () => {
           Formspree (contact form), Kit/ConvertKit (email), Luma (events),
           Givebutter (donations), Google (calendar booking, fonts, and
           analytics/advertising if enabled), Substack (if you follow our
-          newsletter link), GitHub (hosting and code).
+          newsletter link), GitHub (hosting and code), Salesforce (volunteer sign-ups), Google reCAPTCHA (spam protection on the volunteer form).
         </li>
         <li>
           Professional advisers, and authorities where required by law or to

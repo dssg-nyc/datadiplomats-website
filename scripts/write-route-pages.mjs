@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { createServer } from 'vite';
 import { APPLICANT_STORY, IMPACT_INDEX, SITE_URL, impactStoryPath } from '../src/data/impactRoutes.js';
 
-const ROUTES = ['volunteer', 'workshops', 'research', 'apps', 'partner', 'give', 'give/thank-you', 'privacy', 'cookies', 'ai-policy'];
+const ROUTES = ['volunteer', 'volunteer/onboarding', 'workshops', 'research', 'apps', 'partner', 'give', 'give/thank-you', 'privacy', 'cookies', 'ai-policy'];
 const data = JSON.parse(readFileSync('src/data/impactnarratives.json', 'utf8'));
 const impactPaths = [IMPACT_INDEX, APPLICANT_STORY, ...data.stories.map(({ slug }) => impactStoryPath(slug))];
 const shell = readFileSync('dist/index.html', 'utf8');

@@ -9,7 +9,6 @@ import Seo from './Seo';
 import SectionLink from './SectionLink';
 import LogoCloud from './LogoCloud';
 
-const VOLUNTEER_FORM_URL = siteProperties.volunteerFormUrl;
 const EVENTS_URL = siteProperties.eventsUrl;
 
 const AT_A_GLANCE = [
@@ -526,9 +525,9 @@ const DataDiplomats = () => {
               </ul>
               <p className="dd-way-body">Cohort 3 applications are closed.</p>
               <div className="dd-way-ctas">
-                <a className="button accent" href={VOLUNTEER_FORM_URL} target="_blank" rel="noopener noreferrer">
+                <SectionLink className="button accent" page="/volunteer" section="join">
                   Volunteer with us
-                </a>
+                </SectionLink>
                 <SectionLink className="dd-way-link" section="program">
                   See the curriculum ↓
                 </SectionLink>
@@ -551,9 +550,9 @@ const DataDiplomats = () => {
                 ))}
               </ul>
               <div className="dd-way-ctas">
-                <a className="button ink" href={VOLUNTEER_FORM_URL} target="_blank" rel="noopener noreferrer">
+                <SectionLink className="button ink" page="/volunteer" section="join">
                   Volunteer with us
-                </a>
+                </SectionLink>
                 <a className="dd-way-link" href={EVENTS_URL} target="_blank" rel="noopener noreferrer">
                   Meet us at an event →
                 </a>
@@ -687,9 +686,9 @@ const DataDiplomats = () => {
           </div>
 
           <div className="dd-cta-row dd-program-cta">
-            <a className="button accent" href={VOLUNTEER_FORM_URL} target="_blank" rel="noopener noreferrer">
+            <SectionLink className="button accent" page="/volunteer" section="join">
               Volunteer with us
-            </a>
+            </SectionLink>
             <span className="dd-cta-note">Applications for Cohort 3 are closed.</span>
           </div>
         </div>
@@ -778,9 +777,9 @@ const DataDiplomats = () => {
               Cohort 3 applications are closed. You can still put your skills to work with our volunteer network.
             </p>
             <div className="dd-cta-row">
-              <a className="button ink" href={VOLUNTEER_FORM_URL} target="_blank" rel="noopener noreferrer">
+              <SectionLink className="button ink" page="/volunteer" section="join">
                 Volunteer with us
-              </a>
+              </SectionLink>
             </div>
             <p className="dd-apply-note">
               Or <a href={EVENTS_URL} target="_blank" rel="noopener noreferrer">come to an event</a> first.
