@@ -56,8 +56,10 @@ export default function ApplicantEditorial({ story }) {
       <section className="applicant-chapter applicant-chapter-next" aria-labelledby="applicant-chapter-next">
         <div className="applicant-chapter-copy">
           <p className="applicant-chapter-label">What comes next</p>
-          <h2 id="applicant-chapter-next">Make the first step easier</h2>
-          <p>{story.closing}</p>
+          <h2 id="applicant-chapter-next">{story.closingTitle}</h2>
+          <p>{story.closingParts.map(({ text, href }, index) => (
+            href ? <a key={index} href={href}>{text}</a> : <span key={index}>{text}</span>
+          ))}</p>
         </div>
         <div className="applicant-quote-jump">
           <p className="applicant-chapter-label">In their words</p>
@@ -81,6 +83,9 @@ ApplicantEditorial.propTypes = {
       key: PropTypes.string.isRequired, label: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired, paragraphs: PropTypes.arrayOf(PropTypes.string).isRequired,
     })).isRequired,
-    closing: PropTypes.string.isRequired,
+    closingTitle: PropTypes.string.isRequired,
+    closingParts: PropTypes.arrayOf(PropTypes.shape({
+      text: PropTypes.string.isRequired, href: PropTypes.string,
+    })).isRequired,
   }).isRequired,
 };
