@@ -63,5 +63,29 @@ export default {
       ],
     },
   ],
-  closing: 'The next chapter is ours to build. Start with a small, real task, a mentor who can give useful feedback and a way to contribute without joining a call at an unforgiving hour. Then test a local chapter with a nonprofit that wants one. If those pilots earn the trust of partners and volunteers, more communities could build tools they actually want, and more people could learn by building them. That would be a better kind of growth than a larger pile of applications.',
+  closingTitle: 'Who gets to build, and who gets help?',
+  closingParts: [
+    {
+      text: 'U.S. tech employers announced more job cuts through November 2026 than they did over the same stretch in 2025.',
+      href: 'https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/',
+    },
+    {
+      text: " If you're young and trying to get your first foothold in tech, ",
+      href: 'https://www.nuinfoinstitute.org/publications-1/ai-and-job-loss',
+    },
+    {
+      text: "it's easy to get disillusioned",
+      href: 'https://www.surveymonkey.com/curiosity/cnbc-ai-work-survey-may-2026/',
+    },
+    { text: " before you've had a chance to build anything that matters to you." },
+    {
+      text: ' Meanwhile, nonprofit teams are facing more demand, harder-to-get funding and deeper burnout.',
+      href: 'https://cep.org/wp-content/uploads/2026/05/CEP%5FState%5Fof%5FNonprofits%5F2026%5FFNL.pdf',
+    },
+    { text: ' Our ' },
+    { text: 'Data Diplomat program', href: 'https://www.datadiplomats.org/' },
+    {
+      text: ' brings those two problems together: young technologists get training, feedback and a real project to learn on, and nonprofit partners get technical help on a problem they choose. A bigger applicant pool tells us people want in. The growth worth counting is more people getting a start in tech and more nonprofits getting tools that make the work easier.',
+    },
+  ],
 };
