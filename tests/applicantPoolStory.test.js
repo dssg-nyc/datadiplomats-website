@@ -55,8 +55,8 @@ test('production artifacts link the applicant story and the same report download
   const sitemap = read('../dist/sitemap.xml');
   assert.ok(story.includes(`rel="canonical" href="${SITE_URL}${APPLICANT_STORY}"`));
   assert.ok(story.includes('See chart data'));
-  assert.ok(story.includes('The Tech Volunteer Boom: Global Demand for Nonprofit Tech Surges'));
-  assert.ok(index.includes('The Tech Volunteer Boom'));
+  assert.ok(story.includes('Our applicant pool more than tripled in a year'));
+  assert.ok(index.includes('Our applicant pool more than tripled in a year'));
   assert.equal((story.match(/class="applicant-chapter-viz"/g) || []).length, 8);
   assert.ok(story.includes('Read the applicant’s words'));
   assert.ok(story.includes('whether they were currently employed'));
