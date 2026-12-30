@@ -64,7 +64,7 @@ export default {
         [
           { text: 'About 30% of nonprofits surveyed by the ' },
           { text: 'Center for Effective Philanthropy', href: SRC.fortune },
-          { text: ' cut staff after January 2025, and 36% lost federal funding. The data cannot show whether these trends are connected.' },
+          { text: ' cut staff after January 2025, and 36% saw federal funding reduced. The data cannot show whether these trends are connected.' },
         ],
       ],
     },
