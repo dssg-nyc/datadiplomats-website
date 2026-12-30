@@ -23,21 +23,14 @@ test('applicant story aggregates reconcile and its small motivation count stays 
   assert.doesNotMatch(JSON.stringify(data), /docs\.google\.com|[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]{2,}/i);
 });
 
-test('applicant story conclusion preserves the approved wording and links each factual claim', () => {
+test('applicant story closing ends on the funder appeal and links the Give page', () => {
   const source = read('../src/data/applicantStory.js');
-  assert.ok(source.includes("closingTitle: 'Who gets to build, and who gets help?'"));
-  assert.ok(source.includes('U.S. tech employers announced more job cuts through November 2026'));
-  assert.ok(source.includes("text: \"it's easy to get disillusioned\""));
-  assert.ok(source.includes("before you've had a chance to build anything that matters to you."));
-  assert.ok(source.includes('nonprofit teams are facing more demand, harder-to-get funding and deeper burnout.'));
-  assert.ok(source.includes('Data Diplomat program'));
-  assert.ok(source.includes('brings those two problems together:'));
-  assert.ok(source.includes('The growth worth counting is more people getting a start in tech'));
-  assert.ok(source.includes('https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/'));
-  assert.ok(source.includes('https://www.nuinfoinstitute.org/publications-1/ai-and-job-loss'));
-  assert.ok(source.includes('https://www.surveymonkey.com/curiosity/cnbc-ai-work-survey-may-2026/'));
-  assert.ok(source.includes('https://cep.org/wp-content/uploads/2026/05/CEP%5FState%5Fof%5FNonprofits%5F2026%5FFNL.pdf'));
-  assert.ok(source.includes('https://www.datadiplomats.org/'));
+  assert.ok(source.includes("closingTitle: 'Fund what comes next'"));
+  assert.ok(source.includes('We are looking for endowments and funders to build that with us.'));
+  assert.ok(source.includes('largest applicant pool into lasting capacity'));
+  assert.ok(source.includes("href: SRC.give"));
+  assert.ok(source.includes("give: 'https://www.datadiplomats.org/give'"));
+  assert.doesNotMatch(source, /record year|guarantee|starting a local chapter|chapter chairs/i);
 });
 
 test('affiliation motivation counts match the independently checked two-group split', () => {
@@ -60,17 +53,13 @@ test('production artifacts link the applicant story and the same report download
   assert.equal((story.match(/class="applicant-chapter-viz"/g) || []).length, 8);
   assert.ok(story.includes('Read the applicant’s words'));
   assert.ok(story.includes('whether they were currently employed'));
-  assert.ok(story.includes('56 said they were interested'));
   assert.ok(story.includes('27% used language about responsible or accessible AI'));
   assert.doesNotMatch(story, /surged from negligible|cross-border momentum promises/i);
   assert.ok(story.includes('Applicant data story carousel'));
   assert.ok(story.includes('One nonprofit’s application forms are hardly a global census.'));
-  assert.ok(story.includes('Who gets to build, and who gets help?'));
-  assert.ok(story.includes('href="https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/"'));
-  assert.ok(story.includes('href="https://www.nuinfoinstitute.org/publications-1/ai-and-job-loss"'));
-  assert.ok(story.includes('href="https://www.surveymonkey.com/curiosity/cnbc-ai-work-survey-may-2026/"'));
-  assert.ok(story.includes('href="https://cep.org/wp-content/uploads/2026/05/CEP%5FState%5Fof%5FNonprofits%5F2026%5FFNL.pdf"'));
-  assert.ok(story.includes('href="https://www.datadiplomats.org/"'));
+  assert.ok(story.includes('Fund what comes next'));
+  assert.ok(story.includes('href="https://www.datadiplomats.org/give"'));
+  assert.ok(story.includes('We are looking for endowments and funders'));
   assert.ok(!story.includes('Make the first step easier'));
   assert.ok(story.includes('impact-applicant-mobile-back'));
   assert.ok(story.includes('impact-article-applicant'));
@@ -97,7 +86,7 @@ test('production artifacts link the applicant story and the same report download
   assert.equal((story.match(/class="ar-voice"/g) || []).length, 1);
   assert.ok(story.includes('class="ar-voices"'));
   assert.ok(!story.includes('ar-plot ar-voices'));
-  assert.ok(story.indexOf('Applicant data story carousel') < story.indexOf('From 37 to 134 applicants'));
+  assert.ok(story.indexOf('Applicant data story carousel') < story.indexOf('Wealth and demand, and a pool that grew from 37 to 134'));
   assert.ok(story.includes('Request pro bono help'));
   assert.ok(!story.includes('applicant-story-editorial-preview'));
   assert.ok(story.includes('Data Diplomats application questionnaires'));
