@@ -26,8 +26,8 @@ test('applicant story aggregates reconcile and its small motivation count stays 
 test('applicant story closing ends on the funder appeal and links the Give page', () => {
   const source = read('../src/data/applicantStory.js');
   assert.ok(source.includes("closingTitle: 'Fund what comes next'"));
-  assert.ok(source.includes('We are looking for endowments and funders to build that with us.'));
-  assert.ok(source.includes('largest applicant pool into lasting capacity'));
+  assert.ok(source.includes('Endowments and funders can help build that capacity now.'));
+  assert.ok(source.includes('Learn how to give at the Data Diplomats Give page'));
   assert.ok(source.includes("href: SRC.give"));
   assert.ok(source.includes("give: 'https://www.datadiplomats.org/give'"));
   assert.doesNotMatch(source, /record year|guarantee|starting a local chapter|chapter chairs/i);
@@ -59,7 +59,7 @@ test('production artifacts link the applicant story and the same report download
   assert.ok(story.includes('One nonprofit’s application forms are hardly a global census.'));
   assert.ok(story.includes('Fund what comes next'));
   assert.ok(story.includes('href="https://www.datadiplomats.org/give"'));
-  assert.ok(story.includes('We are looking for endowments and funders'));
+  assert.ok(story.includes('Endowments and funders can help build that capacity now.'));
   assert.ok(!story.includes('Make the first step easier'));
   assert.ok(story.includes('impact-applicant-mobile-back'));
   assert.ok(story.includes('impact-article-applicant'));

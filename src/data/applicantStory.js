@@ -16,7 +16,7 @@ export default {
   title: 'Our applicant pool more than tripled in a year',
   tint: 'orange',
   kicker: 'Applicant research',
-  dek: 'Applications to Data Diplomats, a New York nonprofit, more than tripled. That suggests real appetite for practical civic tech.',
+  dek: 'Applications to Data Diplomats, a New York nonprofit, more than tripled between the 2026 and 2027 cohorts. The increase points to real demand for practical civic technology work.',
   description: 'Data Diplomats’ applicant pool rose from 37 to 134. See where people said they were based, what they wanted to build, and how nonprofits could make volunteering easier to start.',
   chapters: [
     {
@@ -25,25 +25,25 @@ export default {
         [
           { text: 'Foundation assets reached $1.8 trillion in 2025, up from $653 billion in 2010, according to FoundationMark data reported by ' },
           { text: 'Financial Planning', href: SRC.financialPlanning },
-          { text: ' in June 2026. Foundations gave $117 billion in 2025, up 3% after inflation, per ' },
+          { text: ' in June 2026. Foundations gave $117 billion in 2025, a rise of 3% after inflation, according to ' },
           { text: 'Giving USA 2026', href: SRC.givingUsa },
-          { text: '. The newest full-year figures cover 2025. Nearly three in four nonprofit CEOs say cuts have raised demand for their services, per ' },
-          { text: 'Fortune', href: SRC.fortune },
-          { text: '. The opportunity sits in turning volunteer interest into skilled, scoped work nonprofits can absorb. Our data cannot measure that gap; it shows who wants to work.' },
+          { text: '. These are the newest full-year figures. Nearly three in four nonprofit CEOs say cuts to major programs have increased demand for their services, according to a ' },
+          { text: 'Center for Effective Philanthropy survey reported by Fortune', href: SRC.fortune },
+          { text: '. Asset growth and giving growth are measured differently, so the two figures cannot be compared directly. The opportunity lies in turning volunteer interest into skilled, scoped work that nonprofits can absorb.' },
         ],
-        'For 2026, 37 people applied. For 2027, 134 did, a 262% rise. One nonprofit’s application forms are hardly a global census. Still, they make a case for a practical way into nonprofit tech.',
+        'The 2026 cohort included 37 applicants. The 2027 cohort included 134, a rise of 262%. One nonprofit’s application forms are hardly a global census. They do show that interest in a practical volunteer program can grow quickly.',
       ],
     },
     {
       key: 'timing', label: 'The late surge', title: 'Eight extra days tell only part of the story',
       paragraphs: [
-        'The 2027 cycle ran 39 days against 31, but the extra days did not create the lead. On day 28, both pools had 31 applicants. By day 31, the newer pool led 53 to 37.',
+        'The 2027 cycle ran 39 days against 31 for 2026, but the extra days did not create the lead. On day 28, both pools had 31 applicants. By day 31, the newer pool led 53 to 37.',
       ],
     },
     {
       key: 'reach', label: 'The reach', title: 'New York grew, and the map got bigger',
       paragraphs: [
-        'All 37 applicants in 2026 lived in Greater New York. In 2027, 85 of 134 (63%) lived outside it.',
+        'All 37 applicants in 2026 lived in Greater New York. In 2027, 85 of 134 applicants, or 63%, lived outside the metro area.',
         [
           { text: 'A 2023 ' },
           { text: 'Do Good Institute report', href: SRC.umd },
@@ -54,56 +54,56 @@ export default {
     {
       key: 'world', label: 'The map', title: 'A first look beyond the city',
       paragraphs: [
-        'The team placed 89 of an earlier 106 applicants. The United States led with 49, then South Asia with 18. Treat this as a sketch. We lack comparable data for other regions. The pool is global, but the nonprofits that need help are local.',
+        'The team placed 89 of an earlier 106 applicants. The United States accounted for 49 of them and South Asia for 18. This is an early sketch. We found no comparable applicant data for other regions. The pool is global, while the nonprofits that need help are local.',
       ],
     },
     {
       key: 'employment', label: 'Employment', title: 'There was no single route in',
       paragraphs: [
-        'Asked whether they were currently employed, 65 of the 134 applicants (49%) said no, 62 (46%) said yes, and seven (5%) answered “Maybe.” A program built around one working week may miss much of its audience.',
+        'Asked whether they were currently employed, 65 of the 134 applicants (49%) said no, 62 (46%) said yes, and seven (5%) answered “Maybe.” A program built around one working week will miss much of its audience.',
         [
           { text: 'About 30% of nonprofits surveyed by the ' },
           { text: 'Center for Effective Philanthropy', href: SRC.fortune },
-          { text: ' cut staff after January 2025, and 36% lost federal funding. We cannot say whether those connect.' },
+          { text: ' cut staff after January 2025, and 36% lost federal funding. The data cannot show whether these trends are connected.' },
         ],
       ],
     },
     {
       key: 'affiliations', label: 'Affiliations', title: 'From lecture halls to office floors',
       paragraphs: [
-        'Applicants named 63 educational institutions and 41 workplaces. These are self-reported ties. No single campus or industry defines the pool.',
+        'Applicants named 63 educational institutions and 41 workplaces. These names are self-reported. They do not confirm enrollment or employment, and no single campus or industry defines the pool.',
       ],
     },
     {
       key: 'motivation', label: 'The work', title: 'A chance to learn, and something worth building',
       paragraphs: [
-        'Hands-on building rose from 27% to 44%. In the newer pool, 27% used language about responsible or accessible AI, data or technology.',
-        [
-          { text: 'The rise fits a ' },
-          { text: 'Do Good Institute finding', href: SRC.umd },
-          { text: ' that 35.4% of nonprofit CEOs called skilled volunteers a “big problem” in 2022, up from 18% in 2019.' },
-        ],
+        'Hands-on building rose from 27% to 44% of applicants’ answers. In the newer pool, 27% used language about responsible or accessible AI, data or technology.',
+        'The rise in hands-on answers may reflect the same skills gap that nonprofits describe in other surveys. The two sources measure different groups.',
       ],
     },
     {
       key: 'affiliation-motivation', label: 'Goals by affiliation', title: 'The clearest gaps',
       paragraphs: [
-        'College-only applicants mentioned hands-on building at 55% and public benefit at 72%. Company-only applicants: 28% and 44%. These are self-reported ties. We can’t say why the two groups differ. The data shows the gap, not its cause.',
+        'Among the 75 applicants who listed only a college or university, 55% mentioned hands-on building or practice, and 72% mentioned a public or nonprofit benefit. Among the 36 who listed only a company, the shares were 28% and 44%. These affiliations are self-reported, and we can’t say why the two groups differ.',
         [
-          { text: 'For funders: Interest may outrun the programs built to absorb it, so placement capacity deserves money as much as recruitment. Foundations are also signaling more giving: 44% of the 542 foundations in a ' },
+          { text: 'For funders, interest may outpace the programs built to absorb it. Placement capacity deserves as much funding as recruitment does. Foundations also signal more giving: 44% of the 542 foundations in a ' },
           { text: 'Candid survey', href: SRC.candid },
-          { text: ' expect giving to rise in 2026, though that survey had an 8% response rate.' },
+          { text: ' expect giving to rise in 2026, although that survey drew an 8% response rate.' },
         ],
-        'For technologists: The pool is a ready supply of people who want real problems, and hands-on building is what they asked for. Skills-based projects match a gap nonprofits report: 35.4% of nonprofit CEOs called skilled volunteers a big problem in 2022. Short, scoped roles suit people between jobs, and tools should assume schedules change.',
+        [
+          { text: 'For technologists, skills-based projects answer a gap that nonprofits report. In the ' },
+          { text: 'Do Good Institute survey', href: SRC.umd },
+          { text: ', 35.4% of nonprofit CEOs called finding skilled volunteers a big problem in 2022, up from 18% in 2019. Short, scoped roles also suit people between jobs.' },
+        ],
       ],
     },
   ],
   closingTitle: 'Fund what comes next',
   closingParts: [
-    { text: 'In one year, our applicant pool grew from 37 people to 134. It also reached well past New York, and by day 31 of the newer cycle it already led the older pool 53 to 37. More applicants came ready to build: hands-on work rose from 27% to 44%. ' },
-    { text: 'If applications grew by just half next year, about 200 people would be ready to put their skills to work for nonprofits. That is an illustration, not a forecast. ' },
-    { text: 'The talent is here, and the need is growing. What turns one into the other is funding for training, mentorship and real projects. We are looking for endowments and funders to build that with us. ' },
-    { text: 'Back Data Diplomats now', href: SRC.give },
-    { text: ', while the momentum is building, and help turn our largest applicant pool into lasting capacity for the nonprofits that communities rely on.' },
+    { text: 'In one year, our applicant pool grew from 37 people to 134. It reached well beyond New York, and by day 31 of the newer cycle it already led the older pool 53 to 37. More applicants came ready to build, and mentions of hands-on work rose from 27% to 44%. ' },
+    { text: 'If applications grew by half again next year, the pool would reach about 200 people. That projection assumes the program keeps its current appeal, and two cohorts are too few to establish a trend. ' },
+    { text: 'The people are ready. The need is growing, and the missing piece is funding for training, mentorship and real projects. Endowments and funders can help build that capacity now. ' },
+    { text: 'Learn how to give at the Data Diplomats Give page', href: SRC.give },
+    { text: '.' },
   ],
 };
