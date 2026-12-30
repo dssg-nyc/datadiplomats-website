@@ -45,7 +45,9 @@ export default function ApplicantEditorial({ story }) {
           <div className="applicant-chapter-copy">
             <p className="applicant-chapter-label">{label}</p>
             <h2 id={`applicant-chapter-${key}`}>{title}</h2>
-            {paragraphs.map((copy) => <p key={copy}>{copy}</p>)}
+            {paragraphs.map((copy, index) => <p key={index}>{typeof copy === 'string' ? copy : copy.map(({ text, href }, j) => (
+              href ? <a key={j} href={href}>{text}</a> : <span key={j}>{text}</span>
+            ))}</p>)}
           </div>
           <div className="applicant-chapter-viz">
             {figures[key]}
@@ -81,7 +83,11 @@ ApplicantEditorial.propTypes = {
     dek: PropTypes.string.isRequired,
     chapters: PropTypes.arrayOf(PropTypes.shape({
       key: PropTypes.string.isRequired, label: PropTypes.string.isRequired,
-      title: PropTypes.string.isRequired, paragraphs: PropTypes.arrayOf(PropTypes.string).isRequired,
+      title: PropTypes.string.isRequired,
+      paragraphs: PropTypes.arrayOf(PropTypes.oneOfType([
+        PropTypes.string,
+        PropTypes.arrayOf(PropTypes.shape({ text: PropTypes.string.isRequired, href: PropTypes.string })),
+      ])).isRequired,
     })).isRequired,
     closingTitle: PropTypes.string.isRequired,
     closingParts: PropTypes.arrayOf(PropTypes.shape({
