@@ -61,10 +61,12 @@ function trackClick(slug, destination) {
   });
 }
 
-const ArticleActions = ({ slug }) => (
+const ArticleActions = ({ slug, titleCase }) => (
   <section className="impact-article-cta" aria-labelledby="impact-article-cta-title">
     <p className="eyebrow">For nonprofits</p>
-    <h2 id="impact-article-cta-title">Have a project your nonprofit could use help with?</h2>
+    <h2 id="impact-article-cta-title">{titleCase
+      ? 'Have a Project Your Nonprofit Could Use Help With?'
+      : 'Have a project your nonprofit could use help with?'}</h2>
     <p>Tell us what you need, or book a 30-minute call to talk it through.</p>
     <div className="impact-cta-actions">
       <a className="button accent" href={siteProperties.nonprofitInquiryFormUrl}
@@ -78,7 +80,7 @@ const ArticleActions = ({ slug }) => (
     </div>
   </section>
 );
-ArticleActions.propTypes = { slug: PropTypes.string.isRequired };
+ArticleActions.propTypes = { slug: PropTypes.string.isRequired, titleCase: PropTypes.bool };
 
 export default function ImpactArticle() {
   const { slug } = useParams();
@@ -131,10 +133,10 @@ export default function ImpactArticle() {
             return render ? <div key={index} className="impact-copy-block">{render(block)}</div> : null;
           })}
         </div>}
-        <ArticleActions slug={slug} />
+        <ArticleActions slug={slug} titleCase={isApplicantStory} />
       </article>
       <aside className="impact-related" aria-label="More impact stories">
-        <h2>More impact stories</h2>
+        <h2>{isApplicantStory ? 'More Impact Stories' : 'More impact stories'}</h2>
         <ul>{related.map((entry) => (
           <li key={entry.slug}><Link to={impactStoryPath(entry.slug)}>{entry.title}</Link></li>
         ))}</ul>

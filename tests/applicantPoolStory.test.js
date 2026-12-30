@@ -25,9 +25,9 @@ test('applicant story aggregates reconcile and its small motivation count stays 
 
 test('applicant story closing ends on the funder appeal and links the Give page', () => {
   const source = read('../src/data/applicantStory.js');
-  assert.ok(source.includes("closingTitle: 'Fund what comes next'"));
-  assert.ok(source.includes('We are looking for endowments and funders to build that with us.'));
-  assert.ok(source.includes('largest applicant pool into lasting capacity'));
+  assert.ok(source.includes("closingTitle: 'Fund What Comes Next'"));
+  assert.ok(source.includes('Endowments and funders can help build that capacity now.'));
+  assert.ok(source.includes('Learn how to give at the Data Diplomats Give page'));
   assert.ok(source.includes("href: SRC.give"));
   assert.ok(source.includes("give: 'https://www.datadiplomats.org/give'"));
   assert.doesNotMatch(source, /record year|guarantee|starting a local chapter|chapter chairs/i);
@@ -48,8 +48,8 @@ test('production artifacts link the applicant story and the same report download
   const sitemap = read('../dist/sitemap.xml');
   assert.ok(story.includes(`rel="canonical" href="${SITE_URL}${APPLICANT_STORY}"`));
   assert.ok(story.includes('See chart data'));
-  assert.ok(story.includes('Our applicant pool more than tripled in a year'));
-  assert.ok(index.includes('Our applicant pool more than tripled in a year'));
+  assert.ok(story.includes('Our Applicant Pool More Than Tripled In a Year'));
+  assert.ok(index.includes('Our Applicant Pool More Than Tripled In a Year'));
   assert.equal((story.match(/class="applicant-chapter-viz"/g) || []).length, 8);
   assert.ok(story.includes('Read the applicant’s words'));
   assert.ok(story.includes('whether they were currently employed'));
@@ -57,9 +57,9 @@ test('production artifacts link the applicant story and the same report download
   assert.doesNotMatch(story, /surged from negligible|cross-border momentum promises/i);
   assert.ok(story.includes('Applicant data story carousel'));
   assert.ok(story.includes('One nonprofit’s application forms are hardly a global census.'));
-  assert.ok(story.includes('Fund what comes next'));
+  assert.ok(story.includes('Fund What Comes Next'));
   assert.ok(story.includes('href="https://www.datadiplomats.org/give"'));
-  assert.ok(story.includes('We are looking for endowments and funders'));
+  assert.ok(story.includes('Endowments and funders can help build that capacity now.'));
   assert.ok(!story.includes('Make the first step easier'));
   assert.ok(story.includes('impact-applicant-mobile-back'));
   assert.ok(story.includes('impact-article-applicant'));
@@ -86,7 +86,7 @@ test('production artifacts link the applicant story and the same report download
   assert.equal((story.match(/class="ar-voice"/g) || []).length, 1);
   assert.ok(story.includes('class="ar-voices"'));
   assert.ok(!story.includes('ar-plot ar-voices'));
-  assert.ok(story.indexOf('Applicant data story carousel') < story.indexOf('Wealth and demand, and a pool that grew from 37 to 134'));
+  assert.ok(story.indexOf('Applicant data story carousel') < story.indexOf('Wealth And Demand, And a Pool That Grew From 37 To 134'));
   assert.ok(story.includes('Request pro bono help'));
   assert.ok(!story.includes('applicant-story-editorial-preview'));
   assert.ok(story.includes('Data Diplomats application questionnaires'));

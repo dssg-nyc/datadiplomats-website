@@ -8,7 +8,7 @@ export function VolumeChart() {
   const x = (day) => 38 + day / 39 * 440;
   const y = (value) => 220 - value / 140 * 194;
   return <figure className="ap-card ap-volume">
-    <figcaption><h3>Applications accelerated late</h3><p>Cumulative unique applicants since the first submission in each cycle</p></figcaption>
+    <figcaption><h3>Applications Accelerated Late</h3><p>Cumulative unique applicants since the first submission in each cycle</p></figcaption>
     <svg viewBox="0 0 510 260" role="img" aria-labelledby="ap-chart-title ap-chart-desc">
       <title id="ap-chart-title">Cumulative unique applicants by day of recruiting cycle</title>
       <desc id="ap-chart-desc">Both cycles reached 31 applicants by day 28. The earlier cycle ended after 31 days with 37 applicants. The newer had 53 on day 31 and ended on day 39 with 134. Full values are in the chart data table.</desc>
@@ -28,7 +28,7 @@ export function VolumeChart() {
 
 export function ThemeChart() {
   return <figure className="ap-card ap-themes">
-    <figcaption><h3>What brought people here?</h3><p>Share of applicants whose motivation answer contained each theme cue. Categories overlap.</p></figcaption>
+    <figcaption><h3>What Brought People Here?</h3><p>Share of applicants whose motivation answer contained each theme cue. Categories overlap.</p></figcaption>
     <div className="ap-legend ap-shift-legend"><span><i /> {prior.label} (37)</span><span><i /> {current.label} (134)</span></div>
     <div className="ap-shift-axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
     {data.themes.map(({ label, counts }) => {
