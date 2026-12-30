@@ -60,7 +60,7 @@ export default function ApplicantEditorial({ story }) {
         </div>
         <div className="applicant-quote-jump">
           <p className="applicant-chapter-label">In their words</p>
-          <h3>Build with communities.</h3>
+          <h3>Build With Communities.</h3>
           <button className="impact-link" type="button" onClick={() => reel.current?.showQuote()}>
             Read the applicant’s words <span aria-hidden="true">↑</span>
           </button>

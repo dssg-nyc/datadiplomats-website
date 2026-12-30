@@ -13,14 +13,14 @@ const SRC = {
 export default {
   slug: APPLICANT_STORY_SLUG,
   socialImage: '/images/social/applicant-pool-2026.png',
-  title: 'Our applicant pool more than tripled in a year',
+  title: 'Our Applicant Pool More Than Tripled In a Year',
   tint: 'orange',
   kicker: 'Applicant research',
   dek: 'Applications to Data Diplomats, a New York nonprofit, more than tripled between the 2026 and 2027 cohorts. The increase points to real demand for practical civic technology work.',
   description: 'Data Diplomats’ applicant pool rose from 37 to 134. See where people said they were based, what they wanted to build, and how nonprofits could make volunteering easier to start.',
   chapters: [
     {
-      key: 'growth', label: 'The jump', title: 'Wealth and demand, and a pool that grew from 37 to 134',
+      key: 'growth', label: 'The jump', title: 'Wealth And Demand, And a Pool That Grew From 37 To 134',
       paragraphs: [
         [
           { text: 'Foundation assets reached $1.8 trillion in 2025, up from $653 billion in 2010, according to FoundationMark data reported by ' },
@@ -35,13 +35,13 @@ export default {
       ],
     },
     {
-      key: 'timing', label: 'The late surge', title: 'Eight extra days tell only part of the story',
+      key: 'timing', label: 'The late surge', title: 'Eight Extra Days Tell Only Part Of the Story',
       paragraphs: [
         'The 2027 cycle ran 39 days against 31 for 2026, but the extra days did not create the lead. On day 28, both pools had 31 applicants. By day 31, the newer pool led 53 to 37.',
       ],
     },
     {
-      key: 'reach', label: 'The reach', title: 'New York grew, and the map got bigger',
+      key: 'reach', label: 'The reach', title: 'New York Grew, And the Map Got Bigger',
       paragraphs: [
         'All 37 applicants in 2026 lived in Greater New York. In 2027, 85 of 134 applicants, or 63%, lived outside the metro area.',
         [
@@ -52,13 +52,13 @@ export default {
       ],
     },
     {
-      key: 'world', label: 'The map', title: 'A first look beyond the city',
+      key: 'world', label: 'The map', title: 'A First Look Beyond the City',
       paragraphs: [
         'The team placed 89 of an earlier 106 applicants. The United States accounted for 49 of them and South Asia for 18. This is an early sketch. We found no comparable applicant data for other regions. The pool is global, while the nonprofits that need help are local.',
       ],
     },
     {
-      key: 'employment', label: 'Employment', title: 'There was no single route in',
+      key: 'employment', label: 'Employment', title: 'There Was No Single Route In',
       paragraphs: [
         'Asked whether they were currently employed, 65 of the 134 applicants (49%) said no, 62 (46%) said yes, and seven (5%) answered “Maybe.” A program built around one working week will miss much of its audience.',
         [
@@ -69,20 +69,20 @@ export default {
       ],
     },
     {
-      key: 'affiliations', label: 'Affiliations', title: 'From lecture halls to office floors',
+      key: 'affiliations', label: 'Affiliations', title: 'From Lecture Halls To Office Floors',
       paragraphs: [
         'Applicants named 63 educational institutions and 41 workplaces. These names are self-reported. They do not confirm enrollment or employment, and no single campus or industry defines the pool.',
       ],
     },
     {
-      key: 'motivation', label: 'The work', title: 'A chance to learn, and something worth building',
+      key: 'motivation', label: 'The work', title: 'A Chance To Learn, And Something Worth Building',
       paragraphs: [
         'Hands-on building rose from 27% to 44% of applicants’ answers. In the newer pool, 27% used language about responsible or accessible AI, data or technology.',
         'The rise in hands-on answers may reflect the same skills gap that nonprofits describe in other surveys. The two sources measure different groups.',
       ],
     },
     {
-      key: 'affiliation-motivation', label: 'Goals by affiliation', title: 'The clearest gaps',
+      key: 'affiliation-motivation', label: 'Goals by affiliation', title: 'The Clearest Gaps',
       paragraphs: [
         'Among the 75 applicants who listed only a college or university, 55% mentioned hands-on building or practice, and 72% mentioned a public or nonprofit benefit. Among the 36 who listed only a company, the shares were 28% and 44%. These affiliations are self-reported, and we can’t say why the two groups differ.',
         [
@@ -98,7 +98,7 @@ export default {
       ],
     },
   ],
-  closingTitle: 'Fund what comes next',
+  closingTitle: 'Fund What Comes Next',
   closingParts: [
     { text: 'In one year, our applicant pool grew from 37 people to 134. It reached well beyond New York, and by day 31 of the newer cycle it already led the older pool 53 to 37. More applicants came ready to build, and mentions of hands-on work rose from 27% to 44%. ' },
     { text: 'If applications grew by half again next year, the pool would reach about 200 people. That projection assumes the program keeps its current appeal, and two cohorts are too few to establish a trend. ' },

@@ -9,13 +9,13 @@ import ApplicantAffiliationSankey from './ApplicantAffiliationSankey';
 
 const [prior, recent] = pool.periods;
 const cards = [
-  { key:'growth', color:'sun', topic:'The jump', title:'The applicant pool more than tripled.', note:'97 more unique applicants. That is 262% growth across the two cohorts.', footer:'One person counted once per cohort.' },
-  { key:'reach', color:'navy', topic:'The reach', title:'Most of the newer pool was outside Greater NYC.', note:'Greater NYC grew too, from 37 to 45 applicants.', footer:'Location was self-reported. Four applicants were unsure.' },
-  { key:'timing', color:'mint', topic:'The late surge', title:'The newer pool pulled ahead late.', note:'Both had 31 applicants at day 28. Then the newer pool jumped to 53 by day 31.', footer:'The newer submission span was eight days longer. Timing does not explain why people applied.' },
-  { key:'practice', color:'sunset', topic:'The work', title:'Hands-on work came up more often.', note:'Hands-on practice showed up in 44% of newer motivation answers, up from 27%.', footer:'Phrase-based coding; prompts differed and themes can overlap.' },
+  { key:'growth', color:'sun', topic:'The jump', title:'The Applicant Pool More Than Tripled.', note:'97 more unique applicants. That is 262% growth across the two cohorts.', footer:'One person counted once per cohort.' },
+  { key:'reach', color:'navy', topic:'The reach', title:'Most Of the Newer Pool Was Outside Greater NYC.', note:'Greater NYC grew too, from 37 to 45 applicants.', footer:'Location was self-reported. Four applicants were unsure.' },
+  { key:'timing', color:'mint', topic:'The late surge', title:'The Newer Pool Pulled Ahead Late.', note:'Both had 31 applicants at day 28. Then the newer pool jumped to 53 by day 31.', footer:'The newer submission span was eight days longer. Timing does not explain why people applied.' },
+  { key:'practice', color:'sunset', topic:'The work', title:'Hands-On Work Came Up More Often.', note:'Hands-on practice showed up in 44% of newer motivation answers, up from 27%.', footer:'Phrase-based coding; prompts differed and themes can overlap.' },
   ...extraSlides,
-  { key:'affiliation-motivation', color:'mint', topic:'Goals by affiliation', title:'Hands-on work and public benefit showed the clearest gaps.', note:'What applicants mentioned, by the type of affiliation they listed.', footer:'Affiliation does not establish enrollment or full-time work.' },
-  { key:'voices', color:'paper', topic:'In their words', title:'Build with communities.', note:'A 2027 cohort applicant on building community trust.', source:'2027 applicant questionnaires' },
+  { key:'affiliation-motivation', color:'mint', topic:'Goals by affiliation', title:'Hands-On Work And Public Benefit Showed the Clearest Gaps.', note:'What applicants mentioned, by the type of affiliation they listed.', footer:'Affiliation does not establish enrollment or full-time work.' },
+  { key:'voices', color:'paper', topic:'In their words', title:'Build With Communities.', note:'A 2027 cohort applicant on building community trust.', source:'2027 applicant questionnaires' },
 ];
 const deck = ['growth','reach','world','timing','practice','affiliations','employment','goals','affiliation-motivation','voices'].map(key=>cards.find(c=>c.key===key));
 const fmt = (n) => String(n).padStart(2,'0');
@@ -173,7 +173,7 @@ export function ReachExplorer(){
   const [index,setIndex]=useState(1);
   const entry=pool.periods[index];
   return <figure className="ar-explorer">
-    <h3>How did the geographic mix change?</h3><p>Pick a cohort to compare where people were based.</p>
+    <h3>How Did the Geographic Mix Change?</h3><p>Pick a cohort to compare where people were based.</p>
     <div className="ar-explorer-select" aria-label="Choose a cohort">{pool.periods.map((item,i)=><button key={item.label} type="button" aria-pressed={i===index} onClick={()=>setIndex(i)}>{item.label}</button>)}</div>
     <div className="ar-explorer-result" aria-live="polite">
       <p>{entry.people} unique applicants · {entry.window}</p>
