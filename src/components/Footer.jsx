@@ -11,12 +11,15 @@ const MORE_LINKS = [
   { label: 'Volunteer with us', to: '/volunteer#join' },
   { label: 'AI Workshops', to: '/workshops' },
   { label: 'Impact stories', to: '/impact-stories' },
+  { label: 'Fellowship', to: '/fellowship' },
+  { label: 'Partnerships', to: '/partner' },
   { label: 'Research', to: '/research' },
   { label: 'Apps', to: '/apps' },
   { label: 'Give through your employer', to: '/give' },
 ];
 
 const CONNECT_LINKS = [
+  { label: 'NYC-DSSG', href: 'https://www.nyc-dssg.org/' },
   { label: 'GitHub', href: 'https://github.com/dssg-nyc' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/groups/13349223/' },
   { label: 'Substack', href: 'https://ai4nonprofits.substack.com/' },
@@ -60,10 +63,10 @@ const Footer = () => {
           </div>
 
           <div className="footer-columns">
-            <nav className="footer-column" aria-label="The program">
-              <h2 className="footer-column-title">The program</h2>
+            <nav className="footer-column" aria-label="The fellowship">
+              <h2 className="footer-column-title">The fellowship</h2>
               {diplomatsData.sections.map(({ id, label }) => (
-                <SectionLink key={id} section={id}>
+                <SectionLink key={id} page="/fellowship" section={id}>
                   {label}
                 </SectionLink>
               ))}

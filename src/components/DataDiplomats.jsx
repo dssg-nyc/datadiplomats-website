@@ -4,10 +4,8 @@ import { Link } from 'react-router-dom';
 import './DataDiplomats.css';
 import diplomatsData from '../data/diplomats.json';
 import siteProperties from '../data/siteproperties.json';
-import partnerLogos from '../data/partnerlogos.json';
 import Seo from './Seo';
 import SectionLink from './SectionLink';
-import LogoCloud from './LogoCloud';
 
 const EVENTS_URL = siteProperties.eventsUrl;
 
@@ -349,8 +347,8 @@ const DataDiplomats = () => {
   return (
     <div className="dd-page">
       <Seo
-        title="Ethical and Responsible AI for Social Good | Data Diplomats"
-        description="Build ethical, responsible AI with nonprofits. Volunteer with us as a data scientist, data engineer or forward deployed engineer, or train with a Data Diplomats cohort."
+        title="Fellowship: Curriculum and Cohort | Data Diplomats"
+        description="The Data Diplomats fellowship: community organizing, human-centered AI and a social innovation capstone with a nonprofit."
         type="website"
         name="Data Diplomats for Nonprofits"
       />
@@ -364,15 +362,14 @@ const DataDiplomats = () => {
               Ethical and responsible AI <em>for social good.</em>
             </h1>
             <p className="dd-hero-sub">
-              Data scientists, data engineers and forward deployed engineers building socially responsible
-              technology with
-              nonprofits. Volunteer on projects as your time allows, or train with a cohort.
+              Data scientists, data engineers and forward deployed engineers building responsible
+              technology with nonprofits. Volunteer as your time allows, or train with a cohort.
             </p>
             <div className="dd-cta-row">
               <Link className="button accent" to="/volunteer">
                 Volunteer with us
               </Link>
-              <SectionLink className="button quiet" section="program">
+              <SectionLink className="button quiet" page="/fellowship" section="program">
                 What you’ll learn
               </SectionLink>
             </div>
@@ -478,14 +475,6 @@ const DataDiplomats = () => {
         </div>
       </section>
 
-      {/* MEMBERS + EVENT COLLABORATORS — right after the hero photo, per Jian. */}
-      <section className="dd-section dd-partner-logos" aria-label="Our members and event collaborators">
-        <div className="dd-wrap dd-partner-logos-inner">
-          <LogoCloud title="Our members" logos={partnerLogos.members} />
-          <LogoCloud title="Event collaborators" logos={partnerLogos.eventCollaborators} />
-        </div>
-      </section>
-
       {/* AT A GLANCE */}
       <section className="dd-section dd-glance-section" aria-label="Program at a glance">
         <div className="dd-wrap">
@@ -528,7 +517,7 @@ const DataDiplomats = () => {
                 <SectionLink className="button accent" page="/volunteer" section="join">
                   Volunteer with us
                 </SectionLink>
-                <SectionLink className="dd-way-link" section="program">
+                <SectionLink className="dd-way-link" page="/fellowship" section="program">
                   See the curriculum ↓
                 </SectionLink>
               </div>

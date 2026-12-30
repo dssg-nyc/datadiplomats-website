@@ -3,7 +3,9 @@ import './App.css';
 import useScrollReveal from './components/useScrollReveal';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import DataDiplomats from './components/DataDiplomats';
+import Home from './components/Home';
+import Fellowship from './components/DataDiplomats';
+import MarginRain from './components/MarginRain';
 import Apps from './components/Apps';
 import Research from './components/Research';
 import Partner from './components/Partner';
@@ -21,8 +23,8 @@ import PrivacyPolicy from './components/legal/PrivacyPolicy';
 import CookiePolicy from './components/legal/CookiePolicy';
 import AiPolicy from './components/legal/AiPolicy';
 
-// The program page used to live at /diplomats; keep old links (and their
-// #section) working now that it is the homepage.
+// The program page used to live at /diplomats; Home forwards its #section links
+// on to /fellowship.
 const ToHome = () => {
   const { hash } = useLocation();
   return <Navigate to={{ pathname: '/', hash }} replace />;
@@ -36,9 +38,11 @@ function App() {
       <div className={isHome ? 'App App--donate-banner' : 'App'}>
         <ScrollToTop />
         {isHome && <DonateBanner />}
+        <MarginRain />
         <Header />
         <Routes>
-          <Route path="/" element={<DataDiplomats />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/fellowship" element={<Fellowship />} />
           <Route path="/diplomats" element={<ToHome />} />
           <Route path="/workshops" element={<Workshops />} />
           <Route path="/volunteer" element={<Volunteer />} />

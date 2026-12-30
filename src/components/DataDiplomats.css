@@ -56,15 +56,18 @@
 
 .dd-hero-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-header);
   font-weight: 700;
-  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
   line-height: 1.04;
   letter-spacing: -0.01em;
   color: var(--primary-blue);
   display: flex;
   flex-direction: column;
   gap: 0.15em;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0;
 }
 
 /* The cycling block is absolutely stacked, so it needs a reserved height
@@ -952,12 +955,15 @@
 
 .dd-apply-title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-header);
   font-weight: 700;
   font-size: clamp(2.5rem, 5vw, 4.5rem);
   line-height: 1.06;
   letter-spacing: -0.01em;
   color: var(--primary-blue);
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0;
 }
 
 .dd-apply-title span {
