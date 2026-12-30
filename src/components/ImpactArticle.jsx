@@ -69,9 +69,9 @@ const ArticleActions = ({ slug, titleCase }) => (
       : 'Have a project your nonprofit could use help with?'}</h2>
     <p>Tell us what you need, or book a 30-minute call to talk it through.</p>
     <div className="impact-cta-actions">
-      <a className="button accent" href={siteProperties.nonprofitInquiryFormUrl}
+      <a className="button accent" href={siteProperties.techGrantUrl}
         target="_blank" rel="noopener noreferrer" onClick={() => trackClick(slug, 'form')}>
-        Request pro bono help
+        Request for Tech Grant
       </a>
       <a className="button secondary" href={siteProperties.calendlyUrl}
         target="_blank" rel="noopener noreferrer" onClick={() => trackClick(slug, 'appointment')}>
