@@ -35,7 +35,7 @@ function App() {
   return (
       <div className="App">
         <ScrollToTop />
-        <MarginRain />
+        {!pathname.startsWith('/impact-stories') && <MarginRain />}
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />

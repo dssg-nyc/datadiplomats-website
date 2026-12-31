@@ -1,10 +1,10 @@
 /**
 * Shared design system, matching nyc-dssg.org on a light base: Orbitron main
 * headings, Inter sub headings and body, VT323 labels, margin code rain and
-* the Vitruvian Sun. Impact Stories sit on newsprint.
+* the Vitruvian Sun. The news pages (Impact Stories) keep their own design.
 */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap");
 
 @font-face { font-family: 'Orbitron'; font-weight: 800; font-display: swap; src: url('/fonts/orbitron.woff2') format('woff2'); }
 @font-face { font-family: 'VT323'; font-weight: 400; font-display: swap; src: url('/fonts/vt323.woff2') format('woff2'); }
@@ -16,7 +16,7 @@
   --secondary-orange: #FF6B35;
   --secondary-blue: #0056B3;
 
-  /* Light neon palette. --paper is the pale blue page; --newsprint is Impact Stories.
+  /* Light neon palette. --paper is the pale blue page; --newsprint the homepage news panel.
      --accent-orange is the text/button-safe orange; --primary-orange stays decorative
      because white on it fails contrast. */
   --paper: #F6F9FE;
@@ -641,3 +641,58 @@ section[id] {
 
 /* Margin code rain (MarginRain.jsx). Below the header and any dialog. */
 .margin-rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+/* News (Impact Stories and its articles) keeps its original newspaper design:
+   warm paper, Playfair Display and the earlier buttons, under the shared menu
+   and footer. :where() adds no specificity, so component styles still win. */
+:where(.impact-page, .impact-missing) {
+  flex: 1;
+  background: var(--paper);
+  --paper: #F3ECDD;
+  --paper-deep: #EAE0CB;
+  --surface: #FFFDF8;
+  --surface-border: #E5DCC8;
+  --accent-orange: #C9530E;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-header: var(--font-display);
+}
+:where(.impact-page, .impact-missing) h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+:where(.impact-page, .impact-missing) h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+:where(.impact-page, .impact-missing) .eyebrow {
+  line-height: 1.5;
+  gap: 0.75rem;
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+:where(.impact-page, .impact-missing) .eyebrow::before {
+  width: 28px;
+  height: 3px;
+  margin-top: calc(0.75em - 1.5px);
+}
+:where(.impact-page, .impact-missing) .display-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+:where(.impact-page, .impact-missing) .button { background: var(--gradient-secondary); color: white; }
+:where(.impact-page, .impact-missing) .button:hover { color: white; }
+:where(.impact-page, .impact-missing) .button.secondary { background: white; color: var(--primary-blue); }
+:where(.impact-page, .impact-missing) .button.secondary:hover { background: var(--primary-blue); color: white; }
+:where(.impact-page, .impact-missing) .button.accent { background: var(--accent-orange); color: white; }
+:where(.impact-page, .impact-missing) .button.accent:hover { background: #A8440B; }

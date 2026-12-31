@@ -126,7 +126,7 @@ const Home = () => {
 
       <section className="home-block" aria-labelledby="home-stories-title">
         <div className="home-wrap">
-          <p className="eyebrow">Stories</p>
+          <p className="eyebrow">News</p>
           <h2 className="display-heading" id="home-stories-title">From the field</h2>
           <div className="home-paper">
             <p className="home-masthead">The Data Diplomat</p>
@@ -139,7 +139,7 @@ const Home = () => {
                 </article>
               ))}
             </div>
-            <p className="home-all"><Link to={IMPACT_INDEX}>Read all stories <span aria-hidden="true">→</span></Link></p>
+            <p className="home-all"><Link to={IMPACT_INDEX}>Read all news <span aria-hidden="true">→</span></Link></p>
           </div>
         </div>
       </section>

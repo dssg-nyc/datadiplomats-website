@@ -205,7 +205,7 @@ const Header = () => {
               );
             })}
             <NavLink to="/impact-stories" className="nav-link" onClick={closeMenu}>
-              Stories
+              News
             </NavLink>
             <SectionLink page="/volunteer" section="join" className="nav-link button-nav" onClick={closeMenu}>
               Volunteer

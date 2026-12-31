@@ -22,7 +22,7 @@ export default function NeonSun() {
     const apply = () => {
       frame = 0;
       if (still.matches) {
-        ['--etch', '--ripple', '--grid'].forEach((name) => hero.style.removeProperty(name));
+        ['--etch', '--ripple', '--grid', '--sink'].forEach((name) => hero.style.removeProperty(name));
         return;
       }
       const y = window.scrollY;
@@ -30,6 +30,8 @@ export default function NeonSun() {
       const [start, end] = phone.matches ? [15, 280] : [8, 150];
       hero.style.setProperty('--etch', ease(clamp((y - start) / (end - start))).toFixed(3));
       hero.style.setProperty('--ripple', clamp((y - 10) / (end + 60)).toFixed(3));
+      // The sunset: the sun slides down behind the horizon as the page moves.
+      hero.style.setProperty('--sink', clamp(y / 420).toFixed(3));
       hero.style.setProperty('--grid', clamp(y / 360).toFixed(3));
     };
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(apply); };

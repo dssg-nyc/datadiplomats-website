@@ -11,7 +11,7 @@ section.home-hero {
   border-bottom: 1px solid #9dbfea;
   isolation: isolate;
 }
-.home-hero .home-wrap { position: relative; z-index: 2; padding-block: 5rem 12rem; }
+.home-hero .home-wrap { position: relative; z-index: 2; padding-block: 5rem 16rem; }
 .home-lead { max-width: 41rem; display: flex; flex-direction: column; gap: 1.1rem; }
 .home-lead h1 { margin: 0; color: var(--primary-blue); }
 .home-lead h1 em { display: block; font-style: normal; color: var(--accent-orange); }
@@ -23,7 +23,9 @@ section.home-hero {
   position: absolute;
   z-index: 0;
   right: max(5vw, calc((100% - 71rem) / 2));
-  top: 6rem;
+  top: 8.5rem;
+  /* How far the sun sinks behind the horizon over the scroll. */
+  translate: 0 calc(var(--sink, 0) * 9rem);
   width: clamp(19.375rem, 34vw, 28.25rem);
   aspect-ratio: 1;
   isolation: isolate;
@@ -68,11 +70,12 @@ section.home-hero {
   position: absolute;
   z-index: 1;
   inset: auto 0 0;
-  height: 9rem;
+  height: 15rem;
   overflow: hidden;
-  border-top: 1px solid #6c9fdf;
-  background: #eaf2fd;
-  perspective: 13rem;
+  border-top: 2px solid #f7894c;
+  background: linear-gradient(180deg, #ffe3c8, #eaf2fd 34%);
+  box-shadow: 0 -0.6rem 2.5rem #ffb56c80;
+  perspective: 17rem;
 }
 .neon-horizon::before {
   content: '';
@@ -146,13 +149,13 @@ section.home-hero {
 @media (max-width: 960px) {
   section.home-hero { min-height: 0; }
   /* The sun sits under the words, at full strength, as on nyc-dssg.org. */
-  .home-hero .home-wrap { padding-block: 3rem calc(min(72vw, 18.125rem) + 5.5rem); }
-  .home-sun { top: auto; bottom: 3rem; right: 50%; translate: 50% 0; width: min(72vw, 18.125rem); }
+  .home-hero .home-wrap { padding-block: 3rem calc(min(72vw, 18.125rem) + 6.5rem); }
+  .home-sun { top: auto; bottom: 5.5rem; right: 50%; translate: 50% calc(var(--sink, 0) * 4rem); width: min(72vw, 18.125rem); }
   .home-sun-disc {
     -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 9px, transparent 9px 13px);
     mask-image: repeating-linear-gradient(180deg, #000 0 9px, transparent 9px 13px);
   }
-  .neon-horizon { height: 8.8rem; }
+  .neon-horizon { height: 10rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .home-sun::before { animation: home-sun-breathe 4.8s ease-in-out 1 both; }
