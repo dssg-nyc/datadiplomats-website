@@ -8,6 +8,8 @@ import applicantStory from '../data/applicantStory';
 import { APPLICANT_STORY, IMPACT_INDEX, impactStoryPath } from '../data/impactRoutes';
 import Seo from './Seo';
 import SectionLink from './SectionLink';
+import NeonSun from './NeonSun';
+import DonateBanner from './DonateBanner';
 import LogoCloud from './LogoCloud';
 
 const TRACKS = [
@@ -77,7 +79,7 @@ const Home = () => {
       />
 
       <section className="home-hero" aria-labelledby="home-title">
-        <div className="home-sun" aria-hidden="true"><span className="home-sun-etch" /></div>
+        <NeonSun />
         <div className="neon-horizon" aria-hidden="true" />
         <div className="home-wrap">
           <div className="home-lead">
@@ -154,6 +156,8 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      <DonateBanner />
     </main>
   );
 };

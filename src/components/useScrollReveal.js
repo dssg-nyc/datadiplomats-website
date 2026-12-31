@@ -8,6 +8,9 @@ import './useScrollReveal.css';
 const DURATION_MS = 900; // nyc-dssg.org uses 450ms. Keep in step with the CSS.
 
 const TARGETS = [
+  '.home-page > section:not(.home-hero)',
+  '.home-page > .donate-banner',
+  '.volunteer-page > section',
   '.dd-page > section',
   '.workshops-page > section',
   '.research-page > section',

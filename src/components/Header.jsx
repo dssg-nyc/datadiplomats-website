@@ -7,7 +7,7 @@ import './Header.css';
 
 // Above this width the full nav bar fits and the hamburger is hidden.
 // Kept in sync with the breakpoint in Header.css.
-const DESKTOP_QUERY = '(min-width: 1281px)';
+const DESKTOP_QUERY = '(min-width: 1081px)';
 
 // The three tracks. An item is a route (to), a section on a page
 // (to + section) or a static page (href).
