@@ -87,7 +87,7 @@ test('production artifacts link the applicant story and the same report download
   assert.ok(story.includes('class="ar-voices"'));
   assert.ok(!story.includes('ar-plot ar-voices'));
   assert.ok(story.indexOf('Applicant data story carousel') < story.indexOf('Wealth And Demand, And a Pool That Grew From 37 To 134'));
-  assert.ok(story.includes('Request pro bono help'));
+  assert.ok(story.includes('Request for Tech Grant'));
   assert.ok(!story.includes('applicant-story-editorial-preview'));
   assert.ok(story.includes('Data Diplomats application questionnaires'));
   assert.ok(story.includes('/impact-report/2026/data-diplomats-2026-impact-report.pdf'));

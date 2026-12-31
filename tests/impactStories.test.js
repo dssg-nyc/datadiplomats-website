@@ -52,6 +52,6 @@ test('production build emits indexable article HTML and sitemap entries', { skip
     assert.ok(html.includes('<div id="root" data-impact-static><div'));
     assert.ok(html.includes('<h1'));
     assert.ok(sitemap.includes(`<loc>${SITE_URL}${path}</loc>`));
-    if (path !== IMPACT_INDEX) assert.ok(html.includes('Request pro bono help') && html.includes('BreadcrumbList'));
+    if (path !== IMPACT_INDEX) assert.ok(html.includes('Request for Tech Grant') && html.includes('BreadcrumbList'));
   }
 });
