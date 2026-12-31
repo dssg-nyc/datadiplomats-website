@@ -102,7 +102,7 @@ const ImpactStories = () => (
             <Link className="weekend-link" to={APPLICANT_STORY}>Read the lead story <span aria-hidden="true">↗</span></Link>
           </div>
         </article>
-        <h2 className="weekend-sectionhead">From the field</h2>
+        <h2 className="weekend-sectionhead">Our Data Journalism &amp; Impact Stories</h2>
         <p className="weekend-desk">Impact desk</p>
         <article className="weekend-tile weekend-report">
           <header className="weekend-tile-head">

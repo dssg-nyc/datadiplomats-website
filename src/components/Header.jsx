@@ -204,6 +204,9 @@ const Header = () => {
                 </div>
               );
             })}
+            <a href="https://www.nyc-dssg.org/" className="nav-link" onClick={closeMenu}>
+              For Nonprofits
+            </a>
             <NavLink to="/impact-stories" className="nav-link" onClick={closeMenu}>
               News
             </NavLink>

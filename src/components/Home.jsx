@@ -15,23 +15,23 @@ import LogoCloud from './LogoCloud';
 
 const TRACKS = [
   {
-    title: 'Data Science',
-    body: 'Turn public and nonprofit data into answers.',
+    title: 'Computational Social Science',
+    body: 'Use evidence to understand what changed and who benefited.',
     links: [
       { label: 'Research', to: '/research' },
       { label: 'Vitruvian Lab', to: '/research', section: 'vitruvian-lab' },
       { label: '2026 impact report', href: '/impact-report/2026/' },
     ],
-    join: 'Data scientists: volunteer',
+    join: 'Researchers: volunteer',
   },
   {
-    title: 'AI Engineering',
-    body: 'Build open-source AI tools with the people who use them.',
+    title: 'Data Science & AI Apps',
+    body: 'Turn public and nonprofit data into answers, and build open-source AI tools with the people who use them.',
     links: [
       { label: 'Open-source apps', to: '/apps' },
       { label: 'Engineering roles', to: '/volunteer', section: 'engineering' },
     ],
-    join: 'AI and data engineers: volunteer',
+    join: 'Data scientists and AI engineers: volunteer',
   },
   {
     title: 'Social Innovation',
@@ -127,7 +127,7 @@ const Home = () => {
       <section className="home-block" aria-labelledby="home-stories-title">
         <div className="home-wrap">
           <p className="eyebrow">News</p>
-          <h2 className="display-heading" id="home-stories-title">From the field</h2>
+          <h2 className="display-heading" id="home-stories-title">Our Data Journalism &amp; Impact Stories</h2>
           {/* A short edition of the /impact-stories front page, built from the same story data. */}
           <div className="home-paper">
             <p className="home-masthead">The Data Diplomat</p>
