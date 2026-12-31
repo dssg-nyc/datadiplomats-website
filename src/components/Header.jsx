@@ -7,14 +7,14 @@ import './Header.css';
 
 // Above this width the full nav bar fits and the hamburger is hidden.
 // Kept in sync with the breakpoint in Header.css.
-const DESKTOP_QUERY = '(min-width: 1081px)';
+const DESKTOP_QUERY = '(min-width: 1241px)';
 
 // The three tracks. An item is a route (to), a section on a page
 // (to + section) or a static page (href).
 const TABS = [
   {
     key: 'science',
-    label: 'Data Science',
+    label: 'Computational Social Science',
     paths: ['/research'],
     items: [
       { label: 'Research', to: '/research' },
@@ -24,7 +24,7 @@ const TABS = [
   },
   {
     key: 'engineering',
-    label: 'AI Engineering',
+    label: 'Data Science & AI Apps',
     paths: ['/apps'],
     items: [
       { label: 'Open-source apps', to: '/apps' },
@@ -204,6 +204,9 @@ const Header = () => {
                 </div>
               );
             })}
+            <a href="https://www.nyc-dssg.org/" className="nav-link" onClick={closeMenu}>
+              For Nonprofits
+            </a>
             <NavLink to="/impact-stories" className="nav-link" onClick={closeMenu}>
               News
             </NavLink>

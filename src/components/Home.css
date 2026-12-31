@@ -28,8 +28,10 @@ section.home-hero {
   padding-block: 6.9rem 5.2rem;
 }
 .home-lead { max-width: 43rem; }
-.home-lead h1 { margin: 0.8rem 0 0; color: var(--primary-blue); font-size: clamp(2.15rem, 4.9vw, 4.43rem); line-height: 1.08; letter-spacing: 0.01em; }
-.home-lead h1 em { display: block; font-style: normal; color: var(--accent-orange); }
+.home-lead h1 { margin: 0.8rem 0 0; color: var(--primary-blue); font-size: clamp(2rem, 3.3vw, 2.85rem); line-height: 1.18; letter-spacing: 0.01em; }
+.home-lead h1 span, .home-lead h1 em { display: block; }
+.home-lead h1 span + span { margin-block: 0.12em; }
+.home-lead h1 em { font-style: normal; color: var(--accent-orange); }
 .home-lead .eyebrow { margin: 0; font-size: 1.32rem; line-height: 1.1; }
 .home-lead p:not(.eyebrow) { margin: 1.2rem 0 0; max-width: 33rem; font-size: clamp(1rem, 1.55vw, 1.24rem); color: var(--ink); }
 .home-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; margin-top: 1.45rem; }
@@ -198,7 +200,7 @@ section.home-hero {
   section.home-hero { --band: 8.8rem; --sun-w: min(72vw, 18.125rem); min-height: 0; }
   /* The sun sits under the words, at full strength, as on nyc-dssg.org. */
   .home-hero .home-wrap { min-height: 0; padding-block: 6.95rem calc(var(--sun-w) + 2.5rem); }
-  .home-lead h1 { font-size: clamp(2rem, 9.25vw, 2.25rem); }
+  .home-lead h1 { font-size: clamp(1.6rem, 7.4vw, 2.25rem); }
   .home-sun { top: auto; bottom: 2.05rem; right: 50%; translate: 50% calc(var(--sink, 0) * 4rem); clip-path: none; }
   .home-sun-disc {
     -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 9px, transparent 9px 13px);

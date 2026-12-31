@@ -291,7 +291,13 @@
 }
 
 /* Mobile responsiveness */
-@media (max-width: 1080px) {
+/* The full bar is tight just above the hamburger breakpoint. */
+@media (min-width: 1241px) and (max-width: 1360px) {
+  .nav-menu { gap: 0.15rem; }
+  .nav-menu .nav-link:not(.button-nav) { padding-inline: 0.4rem; font-size: 0.9rem; }
+}
+
+@media (max-width: 1240px) {
   .nav-toggle {
     display: flex;
   }
