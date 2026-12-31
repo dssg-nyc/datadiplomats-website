@@ -12,6 +12,7 @@ import NeonSun from './NeonSun';
 import Ecosystem from './Ecosystem';
 import DonateBanner from './DonateBanner';
 import LogoCloud from './LogoCloud';
+import EmployerCircle from './EmployerCircle';
 
 const TRACKS = [
   {
@@ -102,6 +103,12 @@ const Home = () => {
         <div className="home-wrap partner-logo-grid">
           <LogoCloud title="Our members" logos={partnerLogos.members} />
           <LogoCloud title="Event collaborators" logos={partnerLogos.eventCollaborators} />
+        </div>
+      </section>
+
+      <section className="home-block" aria-label="Where our volunteers work">
+        <div className="home-wrap">
+          <EmployerCircle />
         </div>
       </section>
 
