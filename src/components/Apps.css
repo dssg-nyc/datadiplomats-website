@@ -141,10 +141,13 @@ section.portfolio-list {
 
 .portfolio-cta-title {
   margin: 0 0 0.3rem;
-  font-family: var(--font-display);
+  font-family: var(--font-header);
   font-size: 1.6rem;
   font-weight: 700;
   color: var(--primary-blue);
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0;
 }
 
 .portfolio-cta-body {

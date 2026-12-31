@@ -25,11 +25,12 @@ export function volunteerEntries(answers, config, { recaptchaResponse, timestamp
   add('company', text('employer') || 'Individual');
   add('title', text('role'));
   add('city', text('location'));
-  add('description', text('note'));
+  // The type goes in the description: Salesforce's older spectrum field only
+  // accepts 1 to 5, so it is no longer sent and its earlier answers stay as they are.
+  add('description', [text('type') && `Volunteer type: ${text('type')}`, text('note')].filter(Boolean).join('\n\n'));
 
   const custom = (key, value) => [].concat(value ?? []).forEach((item) => add(config.customFieldIds[key], item));
   ['expertise', 'experience', 'interests', 'associate', 'track', 'availability', 'status'].forEach((key) => custom(key, answers[key]));
-  custom('spectrum', String(answers.spectrum ?? '').charAt(0));
   custom('github', text('github').replace(/^@/, ''));
   custom('linkedin', normalizeLinkedIn(answers.linkedin));
   // Checkbox fields: "1" ticks the box; an unticked box is left out.

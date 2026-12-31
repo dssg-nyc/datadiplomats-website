@@ -213,3 +213,14 @@ section.impact-article-cta { display: block; margin: clamp(2rem, 6vw, 3.5rem) 0 
   .weekend-kavi-empower h3 { font-size: clamp(1.1rem, 2vw, 1.55rem); }
   .weekend-directory { margin-inline: .85rem; }
 }
+
+/* Every article follows the applicant article: the title sits straight on the
+   page over a thin rule, and everything shares one column. */
+.impact-article-hero:not(.impact-applicant-hero) { padding: 0.5rem 0 1.6rem; border: 0; background: transparent; }
+.impact-article-hero:not(.impact-applicant-hero) .eyebrow { font-size: .76rem; font-weight: 760; letter-spacing: .095em; color: #a4440d; }
+.impact-article-hero:not(.impact-applicant-hero) .eyebrow::before { display: none; }
+.impact-article-hero:not(.impact-applicant-hero) h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.06; letter-spacing: -.01em; }
+.impact-article:not(.impact-article-applicant) > :is(article, .impact-article-back, .impact-related) { max-width: 46rem; }
+.impact-article:not(.impact-article-applicant) .impact-article-copy { max-width: none; }
+.impact-article:not(.impact-article-applicant) .impact-article-hero:not(:has(+ img, + .impact-article-stats)) { border-bottom: 1px solid var(--surface-border); margin-bottom: 1.6rem; }
+.impact-article:not(.impact-article-applicant) .impact-article-stats { justify-content: flex-start; padding-inline: 0; }

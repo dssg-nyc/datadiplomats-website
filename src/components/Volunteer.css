@@ -1,52 +1,18 @@
-.volunteer-tracks,
-.volunteer-faq {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--space-lg) var(--space-2xl);
-}
-
-.volunteer-tracks {
-  display: grid;
-  align-items: stretch;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: var(--space-lg);
-}
-
-.volunteer-roles-title {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: 1.5rem;
-  color: var(--primary-blue);
-}
-
-.volunteer-tracks h3 {
-  font-family: var(--font-display);
-}
-
-.volunteer-track {
-  padding: var(--space-lg);
-  scroll-margin-top: 110px;
-}
-
-.volunteer-tracks h3,
-.volunteer-faq h2 {
-  margin: 0 0 var(--space-sm);
-  font-size: 1.25rem;
-  color: var(--primary-blue);
-}
-
-.volunteer-tracks p,
-.volunteer-faq p {
-  margin: 0;
-  color: var(--gray-600);
-}
-
-.volunteer-faq {
-  display: grid;
-  gap: var(--space-lg);
-  justify-content: stretch;
-}
-
-.volunteer-faq p {
-  max-width: 42rem;
+/* App.css centres and pads every <section>; these set their own rhythm. */
+section.volunteer-roles, section.volunteer-faq { display: block; padding: clamp(2.5rem, 6vw, 4.5rem) 0; overflow: visible; }
+section.volunteer-roles { background: var(--surface); border-block: 1px solid var(--surface-border); }
+.volunteer-wrap { width: 100%; max-width: 75rem; margin-inline: auto; padding-inline: var(--space-lg); }
+.volunteer-roles dl div { scroll-margin-top: 110px; }
+.volunteer-roles .academy-preview-copy p.volunteer-also { margin: 1.1rem 0 0; font-size: 1rem; }
+/* Longer role names than Home's, so set a little smaller to stay in their circles. */
+.volunteer-roles .academy-svg .ac-h { font-size: 40px; }
+.volunteer-page .page-intro-inner { align-items: center; text-align: center; }
+.volunteer-page .page-intro-actions { justify-content: center; }
+.volunteer-faq-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin-top: 1.5rem; }
+.volunteer-faq-grid > div { border-top: 3px solid var(--neon-orange); padding-top: 1rem; }
+.volunteer-faq h3 { margin: 0 0 var(--space-sm); font-size: 1.15rem; color: var(--primary-blue); }
+.volunteer-faq p { margin: 0; color: var(--gray-600); }
+@media (max-width: 768px) {
+  .volunteer-wrap { padding-inline: var(--space-md); }
+  .volunteer-faq-grid { grid-template-columns: minmax(0, 1fr); }
 }
