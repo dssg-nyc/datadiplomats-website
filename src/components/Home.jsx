@@ -84,8 +84,8 @@ const Home = () => {
             <p className="eyebrow">Volunteer tech for nonprofits</p>
             <h1 id="home-title"><span>Computational social science.</span> <span>Data science &amp; AI apps.</span> <em>Social innovation.</em></h1>
             <p>
-              Give your technical skills to nonprofits. Join projects as your time allows, or train with
-              a Data Diplomats cohort.
+              We believe in a new kind of human-centered renaissance, where technologists volunteer
+              their skills to help nonprofits put people first.
             </p>
             <div className="home-actions">
               <SectionLink className="button accent" page="/volunteer" section="join">Volunteer with us</SectionLink>
