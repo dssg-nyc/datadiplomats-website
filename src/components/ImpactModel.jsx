@@ -1,5 +1,6 @@
 import Seo from './Seo';
 import PageIntro from './PageIntro';
+import AutoplayVideo from './AutoplayVideo';
 import './ImpactModel.css';
 
 const ImpactModel = () => (
@@ -14,17 +15,7 @@ const ImpactModel = () => (
     <PageIntro eyebrow="Social Innovation" title="Our impact model" />
 
     <section className="impact-model-video" aria-label="Our impact model video">
-      <video
-        controls
-        playsInline
-        preload="metadata"
-        poster="/images/impact-model-poster.jpg"
-        width="1920"
-        height="1080"
-      >
-        <source src="/images/impact-model.mp4" type="video/mp4" />
-        <a href="/images/impact-model.mp4">Download the video</a>
-      </video>
+      <AutoplayVideo src="/images/impact-model.mp4" poster="/images/impact-model-poster.jpg" />
     </section>
   </div>
 );
