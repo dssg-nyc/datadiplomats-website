@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 
 // Plays muted once at least half of the video is on screen and pauses when it
 // leaves. A viewer's own pause is respected. Reduced motion: never autoplays.
-const AutoplayVideo = ({ src, poster }) => {
+const AutoplayVideo = ({ src, poster, hevcSrc }) => {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -41,6 +41,8 @@ const AutoplayVideo = ({ src, poster }) => {
 
   return (
     <video ref={ref} controls muted playsInline preload="metadata" poster={poster} width="1920" height="1080">
+      {/* The original stream, untouched, for browsers that decode HEVC. */}
+      {hevcSrc && <source src={hevcSrc} type='video/mp4; codecs="hvc1.1.6.L120.90"' />}
       <source src={src} type="video/mp4" />
       <a href={src}>Download the video</a>
     </video>
@@ -50,6 +52,7 @@ const AutoplayVideo = ({ src, poster }) => {
 AutoplayVideo.propTypes = {
   src: PropTypes.string.isRequired,
   poster: PropTypes.string.isRequired,
+  hevcSrc: PropTypes.string,
 };
 
 export default AutoplayVideo;

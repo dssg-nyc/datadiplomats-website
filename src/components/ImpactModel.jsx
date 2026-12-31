@@ -15,7 +15,11 @@ const ImpactModel = () => (
     <PageIntro eyebrow="Social Innovation" title="Our impact model" />
 
     <section className="impact-model-video" aria-label="Our impact model video">
-      <AutoplayVideo src="/images/impact-model.mp4" poster="/images/impact-model-poster.jpg" />
+      <AutoplayVideo
+        src="/images/impact-model.mp4"
+        hevcSrc="/images/impact-model-hevc.mp4"
+        poster="/images/impact-model-poster.jpg"
+      />
     </section>
   </div>
 );
