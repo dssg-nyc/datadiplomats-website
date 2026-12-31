@@ -105,16 +105,42 @@ section.home-hero {
 .home-track ul { margin: 0; padding-left: 1.1rem; line-height: 2; }
 .home-track-join { margin-top: auto; padding-block: 0.6rem; font-weight: 800; }
 
-.home-front {
-  display: block;
+/* The News front page in brief, in that page's own colours and type. */
+.home-paper {
   position: relative;
   z-index: 2;
-  max-width: 56rem;
-  margin: 1.75rem auto 0;
-  border: 1px solid var(--newsprint-border);
-  box-shadow: 0 1rem 2.5rem #14284b24;
+  margin-top: 1.75rem;
+  background: #f8ede0;
+  border: 1px solid #d8c3ae;
+  box-shadow: 0 1rem 2.5rem #14284b1f;
+  color: #102951;
 }
-.home-front img { display: block; width: 100%; height: auto; }
+.home-paper p, .home-paper h3 { margin: 0; }
+.home-paper .home-masthead { padding: 1.25rem 1rem 0.25rem; background: #102951; color: #fff9ea; text-align: center; font: 400 clamp(2.15rem, 9vw, 4.5rem)/1.02 'Chomsky', Georgia, serif; }
+.home-paper .home-tagline { padding: 0 1rem 1rem; background: #102951; color: #f5d7ba; text-align: center; font: italic 1.06rem Georgia, serif; }
+.home-folio, .home-kicker, .home-read { font-size: 0.68rem; font-weight: 750; letter-spacing: 0.13em; text-transform: uppercase; line-height: 1.4; }
+.home-paper .home-folio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1rem; padding: 0.55rem 1.25rem; background: #e88447; color: #102951; }
+.home-folio a { color: inherit; }
+.home-front { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; padding: 1.25rem; }
+.home-story { position: relative; display: flex; flex-direction: column; min-width: 0; background: #fff9ee; border: 1px solid #d8c3ae; }
+.home-story img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.home-story > div { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.9rem 1rem 1.1rem; }
+.home-paper .home-kicker { color: #90350c; }
+.home-story h3 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.35rem; line-height: 1.12; letter-spacing: -0.026em; text-transform: none; }
+.home-story h3 a { color: #102951; font-weight: 700; text-decoration: none; }
+/* The whole card opens the story. */
+.home-story h3 a::after { content: ''; position: absolute; inset: 0; }
+.home-story:hover h3 a { text-decoration: underline; text-underline-offset: 0.12em; }
+.home-story:focus-within { outline: 2px solid #912f07; outline-offset: 2px; }
+.home-paper .home-dek { color: #354867; font: 1rem/1.45 Georgia, serif; }
+.home-story-lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; }
+.home-story-lead img { height: 100%; aspect-ratio: 1200 / 630; }
+.home-story-lead > div { gap: 0.9rem; padding: 1.5rem 2rem; }
+.home-story-lead h3 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); }
+.home-story-lead .home-dek { font-size: 1.15rem; }
+.home-paper .home-read { color: #912f07; }
+@font-face { font-family: 'Chomsky'; font-display: swap; src: url('/fonts/Chomsky.woff2') format('woff2'); }
+
 .home-all { position: relative; z-index: 2; margin: 1.25rem 0 0; text-align: center; font-weight: 700; }
 
 .home-join {
@@ -133,7 +159,12 @@ section.home-hero {
 .home-join p:last-child { margin: 0.5rem 0 0; }
 
 @media (max-width: 960px) {
-  .home-tracks { grid-template-columns: minmax(0, 1fr); }
+  .home-tracks, .home-front, .home-story-lead { grid-template-columns: minmax(0, 1fr); }
+  .home-story-lead img { height: auto; }
+  /* One column: the three smaller stories become thumbnail rows. */
+  .home-story:not(.home-story-lead) { flex-direction: row; align-items: flex-start; }
+  .home-story:not(.home-story-lead) img { width: 9rem; flex: none; aspect-ratio: 1; margin: 0.75rem 0 0.75rem 0.75rem; }
+  .home-story:not(.home-story-lead) > div { padding: 0.75rem; }
 }
 @media (max-width: 960px) {
   section.home-hero { min-height: 0; }
@@ -157,7 +188,11 @@ section.home-hero {
 }
 @media (max-width: 768px) {
   .home-page { padding-top: 70px; }
-  .home-front { max-width: 26rem; }
+  .home-front { gap: 0.75rem; padding: 0.75rem; }
+  .home-story:not(.home-story-lead) img { width: 6.5rem; }
+  .home-story:not(.home-story-lead) h3 { font-size: 1.1rem; }
+  .home-story:not(.home-story-lead) .home-dek { display: none; }
+  .home-story-lead > div { padding: 1rem; }
 }
 
 .home-last + .donate-banner { position: relative; z-index: 2; }
