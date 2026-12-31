@@ -3,7 +3,9 @@ import './App.css';
 import useScrollReveal from './components/useScrollReveal';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import DataDiplomats from './components/DataDiplomats';
+import Home from './components/Home';
+import Fellowship from './components/DataDiplomats';
+import MarginRain from './components/MarginRain';
 import Apps from './components/Apps';
 import Research from './components/Research';
 import Partner from './components/Partner';
@@ -15,14 +17,13 @@ import Workshops from './components/Workshops';
 import Volunteer from './components/Volunteer';
 import VolunteerOnboarding from './components/VolunteerOnboarding';
 import ScrollToTop from './components/ScrollToTop';
-import DonateBanner from './components/DonateBanner';
 import CookieConsent from './components/CookieConsent';
 import PrivacyPolicy from './components/legal/PrivacyPolicy';
 import CookiePolicy from './components/legal/CookiePolicy';
 import AiPolicy from './components/legal/AiPolicy';
 
-// The program page used to live at /diplomats; keep old links (and their
-// #section) working now that it is the homepage.
+// The program page used to live at /diplomats; Home forwards its #section links
+// on to /fellowship.
 const ToHome = () => {
   const { hash } = useLocation();
   return <Navigate to={{ pathname: '/', hash }} replace />;
@@ -30,15 +31,15 @@ const ToHome = () => {
 
 function App() {
   const { pathname } = useLocation();
-  const isHome = pathname === '/';
   useScrollReveal(pathname);
   return (
-      <div className={isHome ? 'App App--donate-banner' : 'App'}>
+      <div className="App">
         <ScrollToTop />
-        {isHome && <DonateBanner />}
+        {!pathname.startsWith('/impact-stories') && <MarginRain />}
         <Header />
         <Routes>
-          <Route path="/" element={<DataDiplomats />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/fellowship" element={<Fellowship />} />
           <Route path="/diplomats" element={<ToHome />} />
           <Route path="/workshops" element={<Workshops />} />
           <Route path="/volunteer" element={<Volunteer />} />

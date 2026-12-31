@@ -1,6 +1,6 @@
-.onboard { max-width: 900px; margin: 0 auto; padding: var(--space-xl) var(--space-lg) var(--space-2xl); }
+.onboard { max-width: 900px; margin: 0 auto; padding: var(--space-3xl) var(--space-lg) var(--space-2xl); }
 .onboard header { margin-bottom: var(--space-lg); }
-.onboard h1 { font-family: var(--font-display); color: var(--primary-blue); margin: 0 0 var(--space-xs); font-size: clamp(1.9rem, 5vw, 2.6rem); }
+.onboard h1 { font-family: var(--font-header); text-transform: uppercase; color: var(--primary-blue); margin: 0 0 var(--space-xs); font-size: clamp(1.9rem, 5vw, 2.6rem); }
 .onboard h2, .onboard h3 { font-family: var(--font-display); color: var(--primary-blue); margin: 0 0 var(--space-xs); }
 .onboard h2 { font-size: 1.3rem; }
 .onboard h3 { font-size: 1.1rem; }

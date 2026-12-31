@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { stepError, steps } from '../src/components/volunteerFields.js';
 import { isFormReady, volunteerEntries } from '../src/components/volunteerLead.js';
 
-const keys = ['expertise', 'experience', 'interests', 'associate', 'newsletter', 'contactConsent', 'conduct', 'github', 'linkedin', 'track', 'availability', 'status', 'spectrum'];
+const keys = ['expertise', 'experience', 'interests', 'associate', 'newsletter', 'contactConsent', 'conduct', 'github', 'linkedin', 'track', 'availability', 'status'];
 const config = { orgId: 'org', returnUrl: 'r', recaptchaKeyName: 'k', recaptchaSiteKey: 's', customFieldIds: Object.fromEntries(keys.map((k) => [k, `id-${k}`])) };
 const answers = {
   name: 'Ada Lovelace', email: 'Ada@Example.com', role: 'Engineer', location: 'London', expertise: ['DevOps', 'Database'],
-  github: '@ada', linkedin: 'linkedin.com/in/ada', spectrum: '3 (both equally)', conduct: true, contactConsent: true,
+  github: '@ada', linkedin: 'linkedin.com/in/ada', type: 'Researcher', note: 'Hello', conduct: true, contactConsent: true,
 };
 
 test('volunteer leads are tagged and mapped', () => {
@@ -19,7 +19,7 @@ test('volunteer leads are tagged and mapped', () => {
   assert.deepEqual(all('id-expertise'), ['DevOps', 'Database']);
   assert.deepEqual(all('id-github'), ['ada']);
   assert.deepEqual(all('id-linkedin'), ['https://linkedin.com/in/ada']);
-  assert.deepEqual(all('id-spectrum'), ['3']);
+  assert.deepEqual(all('description'), ['Volunteer type: Researcher\n\nHello']);
   assert.deepEqual(all('id-newsletter'), ['No newsletter']);
 });
 

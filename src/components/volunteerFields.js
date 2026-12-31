@@ -10,7 +10,7 @@ export const interestOptions = ['Education', 'Health & Food', 'Government', 'Urb
 export const trackOptions = ['Data science', 'Data engineer', 'Forward deployed engineer', 'Other'];
 export const availabilityOptions = ['Under 2 hours', '2-5 hours', '5-10 hours', '10+ hours'];
 export const statusOptions = ['Employed', 'Student', 'Employed and studying', 'Neither right now'];
-export const spectrumOptions = ['1 (mostly business)', '2', '3 (both equally)', '4', '5 (mostly engineering)'];
+export const typeOptions = ['Business & Innovation', 'AI Engineering', 'Researcher'];
 
 export const CONDUCT_LINKS = {
   conduct: 'https://github.com/dssg/hitchhikers-guide/blob/master/sources/dssg-manual/conduct-culture-and-communications/README.md',
@@ -29,7 +29,7 @@ export const steps = [
   { id: 'track', title: 'Which role do you want to volunteer in?', type: 'radio', options: trackOptions, added: true },
   { id: 'expertise', title: 'Domain of expertise', type: 'checkbox', options: expertiseOptions, help: 'Select all that apply.' },
   { id: 'experience', title: 'Years of professional experience', type: 'radio', options: experienceOptions },
-  { id: 'spectrum', title: 'Where do you sit between business and engineering?', type: 'radio', options: spectrumOptions, optional: true, added: true },
+  { id: 'type', title: 'Which type best describes you?', type: 'radio', options: typeOptions, optional: true, added: true },
   { id: 'availability', title: 'How much time can you give in a typical week?', type: 'radio', options: availabilityOptions, added: true },
   { id: 'interests', title: 'Which nonprofit areas interest you?', type: 'checkbox', options: interestOptions, optional: true, help: 'Select all that apply.' },
   { id: 'associate', title: 'Are you interested in being a DSSG-NYC Data Diplomat Associate?', type: 'radio', options: ['Yes', 'No'], optional: true },

@@ -1,0 +1,226 @@
+.home-page { background: var(--paper); }
+/* App.css centres every <section> and pads it; these set their own rhythm. */
+section.home-hero, section.home-block { display: block; padding: 0; }
+section.home-block { padding-top: clamp(3rem, 7vw, 5rem); overflow: visible; }
+section.home-last { padding-bottom: clamp(3rem, 7vw, 5rem); }
+.home-wrap { width: 100%; max-width: 75rem; margin-inline: auto; padding-inline: 1.5rem; }
+
+/* The hero is laid out to the nyc-dssg.org measurements: same headline, sun
+   size and position, and horizon. The grid then runs on to the foot of the screen. */
+section.home-hero {
+  --hero-h: max(45.2rem, min(47.375rem, 95svh)); /* nyc-dssg.org's hero, as rendered */
+  --band: 13rem;                           /* and its horizon height */
+  --sun-w: clamp(19.375rem, 34vw, 28.25rem);
+  --sun-b: clamp(8.5rem, 18vh, 11rem);
+  min-height: max(var(--hero-h), 100svh);
+  background: linear-gradient(165deg, #fff 10%, #e6effc 70%, #fff0e2);
+  border-bottom: 1px solid #9dbfea;
+  isolation: isolate;
+}
+.home-hero .home-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  max-width: 76rem;
+  min-height: var(--hero-h);
+  padding-block: 6.9rem 5.2rem;
+}
+.home-lead { max-width: 43rem; }
+.home-lead h1 { margin: 0.8rem 0 0; color: var(--primary-blue); font-size: clamp(2.15rem, 4.9vw, 4.43rem); line-height: 1.08; letter-spacing: 0.01em; }
+.home-lead h1 em { display: block; font-style: normal; color: var(--accent-orange); }
+.home-lead .eyebrow { margin: 0; font-size: 1.32rem; line-height: 1.1; }
+.home-lead p:not(.eyebrow) { margin: 1.2rem 0 0; max-width: 33rem; font-size: clamp(1rem, 1.55vw, 1.24rem); color: var(--ink); }
+.home-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; margin-top: 1.45rem; }
+/* The horizon runs behind the buttons, so the outlined one needs a fill. */
+.home-actions .button.quiet:not(:hover) { background: #fff; }
+
+/* The Vitruvian Sun over the grid horizon (NeonSun.jsx). */
+.home-sun {
+  position: absolute;
+  z-index: 1;
+  right: max(5vw, calc((100% - 71rem) / 2));
+  top: calc(var(--hero-h) - var(--sun-b) - var(--sun-w));
+  /* On scroll the sun sinks, and is cut off at a line that rises to the horizon. */
+  translate: 0 calc(var(--sink, 0) * 9rem);
+  clip-path: inset(-20% -20% calc(var(--sink, 0) * (9rem + var(--band) - var(--sun-b))) -20%);
+  width: var(--sun-w);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+.home-sun::before {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #f68847ab, #f46f4c6b 43%, #dd673c29 72%, transparent);
+  opacity: 0.5;
+}
+/* The bars stay opaque; the figure and light band only change their ink. */
+.home-sun-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffd99b, #ffb56c 42%, #f7894c 74%, #ee6d43 98%);
+  -webkit-mask-image: repeating-linear-gradient(#000 0 13px, transparent 13px 19px);
+  mask-image: repeating-linear-gradient(#000 0 13px, transparent 13px 19px);
+}
+.home-sun-etch {
+  position: absolute;
+  inset: 4.5%;
+  background: #351421;
+  opacity: calc(var(--etch, 0) * 0.91);
+  -webkit-mask: url('/images/vitruvian-etch.svg') center / 100% 100% no-repeat;
+  mask: url('/images/vitruvian-etch.svg') center / 100% 100% no-repeat;
+}
+.home-sun-ripple {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 38%, #fff2c988 49%, #ffeab638 55%, transparent 66%);
+  /* Fades in, holds, and fades out over one pass with the scroll. */
+  opacity: clamp(0, min(var(--ripple, 0) * 3, (1 - var(--ripple, 0)) * 2.2), 0.55);
+  transform: translateY(calc((var(--ripple, 0) - 0.5) * 128%));
+}
+.neon-horizon {
+  position: absolute;
+  z-index: 0;
+  inset: calc(var(--hero-h) - var(--band)) 0 0;
+  overflow: hidden;
+  border-top: 2px solid #f7894c;
+  background: linear-gradient(180deg, #ffe3c8, #eaf2fd 4.5rem);
+  box-shadow: 0 -0.6rem 2.5rem #ffb56c80;
+  perspective: 13rem;
+  perspective-origin: 50% calc(var(--band) / 2);
+}
+/* The nyc-dssg.org grid plane, sized from the band so it keeps that geometry
+   in a taller box and carries on to the bottom. */
+.neon-horizon::before {
+  --plane: calc(var(--band) * 1.5 + 5rem);
+  content: '';
+  position: absolute;
+  inset: -5rem -40% auto;
+  height: var(--plane);
+  transform-origin: 50% calc(var(--plane) * 0.52);
+  transform: rotateX(62deg) scale(1.2);
+  translate: 0 calc(var(--grid, 0) * 0.48rem);
+  background-image: linear-gradient(#2a68b866 1px, transparent 1px), linear-gradient(90deg, #2a68b866 1px, transparent 1px);
+  background-size: 2.1rem 1.48rem;
+}
+
+.home-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.75rem; }
+.home-track {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.6rem;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-top: 3px solid var(--neon-orange);
+  border-radius: var(--radius-lg);
+}
+.home-track-number { font: 400 1.6rem/1 var(--font-label); color: var(--accent-orange); }
+.home-track h3 { margin: 0; color: var(--primary-blue); }
+.home-track p { margin: 0; font-size: 1.05rem; }
+.home-track ul { margin: 0; padding-left: 1.1rem; line-height: 2; }
+.home-track-join { margin-top: auto; padding-block: 0.6rem; font-weight: 800; }
+
+/* The News front page in brief, in that page's own colours and type. */
+.home-paper {
+  position: relative;
+  z-index: 2;
+  margin-top: 1.75rem;
+  background: #f8ede0;
+  border: 1px solid #d8c3ae;
+  box-shadow: 0 1rem 2.5rem #14284b1f;
+  color: #102951;
+}
+.home-paper p, .home-paper h3 { margin: 0; }
+.home-paper .home-masthead { padding: 1.25rem 1rem 0.25rem; background: #102951; color: #fff9ea; text-align: center; font: 400 clamp(2.15rem, 9vw, 4.5rem)/1.02 'Chomsky', Georgia, serif; }
+.home-paper .home-tagline { padding: 0 1rem 1rem; background: #102951; color: #f5d7ba; text-align: center; font: italic 1.06rem Georgia, serif; }
+.home-folio, .home-kicker, .home-read { font-size: 0.68rem; font-weight: 750; letter-spacing: 0.13em; text-transform: uppercase; line-height: 1.4; }
+.home-paper .home-folio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1rem; padding: 0.55rem 1.25rem; background: #e88447; color: #102951; }
+.home-folio a { color: inherit; }
+.home-front { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; padding: 1.25rem; }
+.home-story { position: relative; display: flex; flex-direction: column; min-width: 0; background: #fff9ee; border: 1px solid #d8c3ae; }
+.home-story img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.home-story > div { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.9rem 1rem 1.1rem; }
+.home-paper .home-kicker { color: #90350c; }
+.home-story h3 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.35rem; line-height: 1.12; letter-spacing: -0.026em; text-transform: none; }
+.home-story h3 a { color: #102951; font-weight: 700; text-decoration: none; }
+/* The whole card opens the story. */
+.home-story h3 a::after { content: ''; position: absolute; inset: 0; }
+.home-story:hover h3 a { text-decoration: underline; text-underline-offset: 0.12em; }
+.home-story:focus-within { outline: 2px solid #912f07; outline-offset: 2px; }
+.home-paper .home-dek { color: #354867; font: 1rem/1.45 Georgia, serif; }
+.home-story-lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; }
+.home-story-lead img { height: 100%; aspect-ratio: 1200 / 630; }
+.home-story-lead > div { gap: 0.9rem; padding: 1.5rem 2rem; }
+.home-story-lead h3 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); }
+.home-story-lead .home-dek { font-size: 1.15rem; }
+.home-paper .home-read { color: #912f07; }
+@font-face { font-family: 'Chomsky'; font-display: swap; src: url('/fonts/Chomsky.woff2') format('woff2'); }
+
+.home-all { position: relative; z-index: 2; margin: 1.25rem 0 0; text-align: center; font-weight: 700; }
+
+.home-join {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2.25rem;
+  background: var(--surface);
+  border: 2px solid var(--primary-blue);
+  border-radius: var(--radius-xl);
+  position: relative;
+  z-index: 2;
+}
+.home-join p:last-child { margin: 0.5rem 0 0; }
+
+@media (max-width: 960px) {
+  .home-tracks, .home-front, .home-story-lead { grid-template-columns: minmax(0, 1fr); }
+  .home-story-lead img { height: auto; }
+  /* One column: the three smaller stories become thumbnail rows. */
+  .home-story:not(.home-story-lead) { flex-direction: row; align-items: flex-start; }
+  .home-story:not(.home-story-lead) img { width: 9rem; flex: none; aspect-ratio: 1; margin: 0.75rem 0 0.75rem 0.75rem; }
+  .home-story:not(.home-story-lead) > div { padding: 0.75rem; }
+}
+@media (max-width: 1100px) {
+  section.home-hero { --hero-h: max(41rem, min(46rem, 95svh)); }
+  .home-hero .home-wrap { justify-content: center; }
+  .home-lead h1 { max-width: 28rem; }
+}
+@media (max-width: 760px) {
+  section.home-hero { --band: 8.8rem; --sun-w: min(72vw, 18.125rem); min-height: 0; }
+  /* The sun sits under the words, at full strength, as on nyc-dssg.org. */
+  .home-hero .home-wrap { min-height: 0; padding-block: 6.95rem calc(var(--sun-w) + 2.5rem); }
+  .home-lead h1 { font-size: clamp(2rem, 9.25vw, 2.25rem); }
+  .home-sun { top: auto; bottom: 2.05rem; right: 50%; translate: 50% calc(var(--sink, 0) * 4rem); clip-path: none; }
+  .home-sun-disc {
+    -webkit-mask-image: repeating-linear-gradient(180deg, #000 0 9px, transparent 9px 13px);
+    mask-image: repeating-linear-gradient(180deg, #000 0 9px, transparent 9px 13px);
+  }
+  .neon-horizon { inset: auto 0 0; height: var(--band); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-sun::before { animation: home-sun-breathe 4.8s ease-in-out 1 both; }
+  .neon-horizon::before { animation: home-grid-settle 4.8s ease-out 1 both; }
+}
+@keyframes home-sun-breathe { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.8; } }
+@keyframes home-grid-settle {
+  from { transform: rotateX(62deg) scale(1.2); }
+  to { transform: rotateX(62deg) translate3d(0, 0.65rem, 0) scale(1.2); }
+}
+@media (max-width: 768px) {
+  .home-front { gap: 0.75rem; padding: 0.75rem; }
+  .home-story:not(.home-story-lead) img { width: 6.5rem; }
+  .home-story:not(.home-story-lead) h3 { font-size: 1.1rem; }
+  .home-story:not(.home-story-lead) .home-dek { display: none; }
+  .home-story-lead > div { padding: 1rem; }
+}
+
+.home-last + .donate-banner { position: relative; z-index: 2; }

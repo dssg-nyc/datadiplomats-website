@@ -157,7 +157,7 @@ function VolunteerForm() {
 
   return (
     <section className="vform-wrap" id="join" ref={section} aria-label="Volunteer sign-up">
-      <div className="vform paper-card accent-orange">
+      <div className="vform">
         {!isFormReady(config) ? (
           <div className="vform-center">
             <h2>Sign up to volunteer</h2>
@@ -178,38 +178,47 @@ function VolunteerForm() {
             <p>Check your inbox for a note from us with your next steps. If you don’t see it, check spam.</p>
           </div>
         ) : (
-          <form onSubmit={submit} noValidate>
+          <form className="vform-screen" onSubmit={submit} noValidate>
             <div className="vform-progress">
-              <span id="vform-progress-label">{step ? `Question ${index + 1} of ${steps.length}` : 'Review'}</span>
-              <progress aria-labelledby="vform-progress-label" value={step ? index : steps.length} max={steps.length} />
+              <div className="vform-column">
+                <span id="vform-progress-label">{step ? `Question ${index + 1} of ${steps.length}` : 'Review'}</span>
+                <progress aria-labelledby="vform-progress-label" value={step ? index : steps.length} max={steps.length} />
+              </div>
             </div>
-            {step ? (
-              <div key={step.id}>
-                <h2 id="vform-question" ref={heading} tabIndex={-1}>{step.title}</h2>
-                <p className="vform-muted">{step.optional ? 'Optional' : 'Required'}{step.help ? <span id="vform-help">. {step.help}</span> : null}</p>
-                {input}
+            {/* Only this part scrolls, so the panel and its buttons never move. */}
+            <div className="vform-body" key={screen}>
+              {step ? (
+                <div className="vform-column">
+                  <h2 id="vform-question" ref={heading} tabIndex={-1}>{step.title}</h2>
+                  <p className="vform-muted">{step.optional ? 'Optional' : 'Required'}{step.help ? <span id="vform-help">. {step.help}</span> : null}</p>
+                  {input}
+                </div>
+              ) : (
+                <div className="vform-column">
+                  <h2 ref={heading} tabIndex={-1}>Review your answers</h2>
+                  <dl className="vform-review">
+                    {steps.map(({ id, title, type }) => (
+                      <div key={id}>
+                        <dt>{type === 'consent' ? 'Consent' : title}</dt>
+                        <dd>{type === 'consent' ? `Code of conduct: yes. Email about volunteering: yes. Newsletter: ${answers.newsletter ? 'yes' : 'no'}.` : shown(answers[id])}</dd>
+                        <button type="button" className="vform-edit" aria-label={`Edit: ${title}`} onClick={() => { setEditing(true); move(id); }}>Edit</button>
+                      </div>
+                    ))}
+                  </dl>
+                  <Recaptcha siteKey={config.recaptchaSiteKey} onChange={(response) => { captcha.current.response = response; setError(''); }} onReady={() => { captcha.current.timestamp = Date.now(); }} />
+                </div>
+              )}
+            </div>
+            <div className="vform-footer">
+              <div className="vform-column">
+                {error && <p className="vform-error" id="vform-error" role="alert">{error}</p>}
+                <div className="vform-actions">
+                  <button type="button" className="button quiet" onClick={back}>← {editing ? 'Back to review' : 'Back'}</button>
+                  <button type="submit" className="button accent" disabled={sending}>
+                    {step ? (editing ? 'Save answer' : skippable ? 'Skip for now' : 'Continue') : (sending ? 'Sending' : 'Send')} →
+                  </button>
+                </div>
               </div>
-            ) : (
-              <div>
-                <h2 ref={heading} tabIndex={-1}>Review your answers</h2>
-                <dl className="vform-review">
-                  {steps.map(({ id, title, type }) => (
-                    <div key={id}>
-                      <dt>{type === 'consent' ? 'Consent' : title}</dt>
-                      <dd>{type === 'consent' ? `Code of conduct: yes. Email about volunteering: yes. Newsletter: ${answers.newsletter ? 'yes' : 'no'}.` : shown(answers[id])}</dd>
-                      <button type="button" className="vform-edit" aria-label={`Edit: ${title}`} onClick={() => { setEditing(true); move(id); }}>Edit</button>
-                    </div>
-                  ))}
-                </dl>
-                <Recaptcha siteKey={config.recaptchaSiteKey} onChange={(response) => { captcha.current.response = response; setError(''); }} onReady={() => { captcha.current.timestamp = Date.now(); }} />
-              </div>
-            )}
-            {error && <p className="vform-error" id="vform-error" role="alert">{error}</p>}
-            <div className="vform-actions">
-              <button type="button" className="button quiet" onClick={back}>← {editing ? 'Back to review' : 'Back'}</button>
-              <button type="submit" className="button accent" disabled={sending}>
-                {step ? (editing ? 'Save answer' : skippable ? 'Skip for now' : 'Continue') : (sending ? 'Sending' : 'Send')} →
-              </button>
             </div>
           </form>
         )}

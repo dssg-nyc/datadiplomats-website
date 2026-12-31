@@ -1,9 +1,13 @@
 /**
-* Modern CSS file with professional corporate design system
-* Updated for - Professional Consulting Firm Style
+* Shared design system, matching nyc-dssg.org on a light base: Orbitron main
+* headings, Inter sub headings and body, VT323 labels, margin code rain and
+* the Vitruvian Sun. The news pages (Impact Stories) keep their own design.
 */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap");
+
+@font-face { font-family: 'Orbitron'; font-weight: 800; font-display: swap; src: url('/fonts/orbitron.woff2') format('woff2'); }
+@font-face { font-family: 'VT323'; font-weight: 400; font-display: swap; src: url('/fonts/vt323.woff2') format('woff2'); }
 
 :root {
   /* Modern DSSG Brand Colors */
@@ -12,14 +16,19 @@
   --secondary-orange: #FF6B35;
   --secondary-blue: #0056B3;
 
-  /* Warm paper palette — shared by the homepage and the Data Diplomats program page.
+  /* Light neon palette. --paper is the pale blue page; --newsprint the homepage news panel.
      --accent-orange is the text/button-safe orange; --primary-orange stays decorative
      because white on it fails contrast. */
-  --paper: #F3ECDD;
-  --paper-deep: #EAE0CB;
-  --surface: #FFFDF8;
-  --surface-border: #E5DCC8;
-  --accent-orange: #C9530E;
+  --paper: #F6F9FE;
+  --paper-deep: #E6EFFC;
+  --surface: #FFFFFF;
+  --surface-border: #C5D6EE;
+  --newsprint: #F3ECDD;
+  --newsprint-deep: #EAE0CB;
+  --newsprint-border: #D8C9A8;
+  --neon-orange: #FF9C54;
+  --night: #05142D;
+  --accent-orange: #B34A08;
   --accent-green: #2F6B52;
   --accent-sand: #F9B27A;
   --ink: #1E293B;
@@ -52,7 +61,13 @@
   
   /* Typography */
   --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
+  /* Swap a face here and it changes everywhere. --font-header is for main
+     headings only; sub headings use --font-subhead. */
+  --font-header: 'Orbitron', 'Inter', system-ui, sans-serif;
+  --font-subhead: var(--font-primary);
+  --font-label: 'VT323', ui-monospace, monospace;
+  --font-display: var(--font-subhead);
+  --font-news: Georgia, 'Times New Roman', serif;
   
   /* Shadows */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
@@ -149,17 +164,17 @@ section img.background {
 
 /* Modern Typography */
 h1 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  line-height: 1.1;
+  font-family: var(--font-header);
+  font-weight: 800;
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  line-height: 1.15;
   margin: 0 0 var(--space-md) 0;
-  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
 h2 {
-  font-family: var(--font-display);
-  font-weight: 600;
+  font-family: var(--font-subhead);
+  font-weight: 700;
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   line-height: 1.2;
   margin: 0 0 var(--space-md) 0;
@@ -220,8 +235,8 @@ a:hover {
   align-items: center;
   justify-content: center;
   padding: var(--space-sm) var(--space-lg);
-  background: var(--gradient-secondary);
-  color: white;
+  background: var(--neon-orange);
+  color: var(--night);
   text-decoration: none;
   border: none;
   border-radius: var(--radius-md);
@@ -238,7 +253,7 @@ a:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-xl);
   text-decoration: none;
-  color: white;
+  color: var(--night);
 }
 
 .button.secondary {
@@ -396,12 +411,12 @@ hr {
 .eyebrow {
   display: flex;
   align-items: flex-start;
-  line-height: 1.5;
-  gap: 0.75rem;
-  font-family: var(--font-primary);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  line-height: 1.3;
+  gap: 0.65rem;
+  font-family: var(--font-label);
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--accent-orange);
   margin: 0;
@@ -410,11 +425,11 @@ hr {
 .eyebrow::before {
   content: '';
   display: block;
-  width: 28px;
-  height: 3px;
+  width: 0.5rem;
+  height: 0.5rem;
   flex-shrink: 0;
   /* Sits on the first line's midline even when the label wraps. */
-  margin-top: calc(0.75em - 1.5px);
+  margin-top: calc(0.65em - 0.25rem);
   background: var(--primary-orange);
 }
 
@@ -427,13 +442,13 @@ hr {
   background: var(--accent-sand);
 }
 
-/* Display heading — Playfair, tight, navy. The site's section workhorse. */
+/* Display heading — Orbitron, navy. The site's main section heading. */
 .display-heading {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2rem, 4.2vw, 3.75rem);
-  line-height: 1.06;
-  letter-spacing: -0.01em;
+  font-family: var(--font-header);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  line-height: 1.18;
+  text-transform: uppercase;
   color: var(--primary-blue);
   margin: 0;
 }
@@ -468,18 +483,18 @@ section.paper-deep { background: var(--paper-deep); color: var(--gray-800); }
 
 section.paper-deep,
 section.paper {
-  border-top: 1px solid rgba(30, 41, 59, 0.08);
+  border-top: 1px solid var(--surface-border);
 }
 
 /* Buttons — rounded, sentence case, solid fills that hold white text. */
 .button.accent {
-  background: var(--accent-orange);
-  color: white;
+  background: var(--neon-orange);
+  color: var(--night);
 }
 
 .button.accent:hover {
-  background: #A8440B;
-  color: white;
+  background: #FFC58E;
+  color: var(--night);
 }
 
 .button.ink {
@@ -542,11 +557,11 @@ button:focus-visible {
 
 .page-intro-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.5rem, 5vw, 4.25rem);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-family: var(--font-header);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+  line-height: 1.15;
+  text-transform: uppercase;
   color: var(--primary-blue);
   max-width: 52rem;
 }
@@ -623,3 +638,61 @@ section[id] {
   gap: var(--space-md);
   margin-top: var(--space-sm);
 }
+
+/* Margin code rain (MarginRain.jsx). Below the header and any dialog. */
+.margin-rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+/* News (Impact Stories and its articles) keeps its original newspaper design:
+   warm paper, Playfair Display and the earlier buttons, under the shared menu
+   and footer. :where() adds no specificity, so component styles still win. */
+:where(.impact-page, .impact-missing) {
+  flex: 1;
+  background: var(--paper);
+  --paper: #F3ECDD;
+  --paper-deep: #EAE0CB;
+  --surface: #FFFDF8;
+  --surface-border: #E5DCC8;
+  --accent-orange: #C9530E;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-header: var(--font-display);
+}
+:where(.impact-page, .impact-missing) h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+:where(.impact-page, .impact-missing) h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+:where(.impact-page, .impact-missing) .eyebrow {
+  line-height: 1.5;
+  gap: 0.75rem;
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+:where(.impact-page, .impact-missing) .eyebrow::before {
+  width: 28px;
+  height: 3px;
+  margin-top: calc(0.75em - 1.5px);
+}
+:where(.impact-page, .impact-missing) .display-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+:where(.impact-page, .impact-missing) .button { background: var(--gradient-secondary); color: white; }
+:where(.impact-page, .impact-missing) .button:hover { color: white; }
+:where(.impact-page, .impact-missing) .button.secondary { background: white; color: var(--primary-blue); }
+:where(.impact-page, .impact-missing) .button.secondary:hover { background: var(--primary-blue); color: white; }
+:where(.impact-page, .impact-missing) .button.accent { background: var(--accent-orange); color: white; }
+:where(.impact-page, .impact-missing) .button.accent:hover { background: #A8440B; }

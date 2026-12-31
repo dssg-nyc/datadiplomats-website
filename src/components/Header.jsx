@@ -1,17 +1,16 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import SectionLink from './SectionLink';
-import diplomatsData from '../data/diplomats.json';
 import './Header.css';
 
-// The NYC x DSSG header's design, carrying Data Diplomats links only.
+// The nyc-dssg.org header's design, carrying Data Diplomats links only.
 
 // Above this width the full nav bar fits and the hamburger is hidden.
 // Kept in sync with the breakpoint in Header.css.
-const DESKTOP_QUERY = '(min-width: 1281px)';
+const DESKTOP_QUERY = '(min-width: 1081px)';
 
-// The three tabs. An item is a route (to), a homepage section (section),
-// a section on another page (to + section) or a static page (href).
+// The three tracks. An item is a route (to), a section on a page
+// (to + section) or a static page (href).
 const TABS = [
   {
     key: 'science',
@@ -24,22 +23,22 @@ const TABS = [
     ],
   },
   {
-    key: 'innovation',
-    label: 'Social Innovation',
-    paths: ['/', '/workshops', '/impact-stories'],
-    items: [
-      ...diplomatsData.sections.map(({ id, label }) => ({ label, section: id })),
-      { label: 'AI Workshops', to: '/workshops' },
-      { label: 'Impact stories & data journalism', to: '/impact-stories' },
-    ],
-  },
-  {
     key: 'engineering',
     label: 'AI Engineering',
     paths: ['/apps'],
     items: [
       { label: 'Open-source apps', to: '/apps' },
       { label: 'Engineering volunteer work', to: '/volunteer', section: 'engineering' },
+    ],
+  },
+  {
+    key: 'innovation',
+    label: 'Social Innovation',
+    paths: ['/fellowship', '/workshops', '/partner'],
+    items: [
+      { label: 'Fellowship', to: '/fellowship' },
+      { label: 'AI Workshops', to: '/workshops' },
+      { label: 'Partnerships', to: '/partner' },
     ],
   },
 ];
@@ -205,32 +204,12 @@ const Header = () => {
                 </div>
               );
             })}
-            <NavLink to="/volunteer" className="nav-link" onClick={closeMenu}>
+            <NavLink to="/impact-stories" className="nav-link" onClick={closeMenu}>
+              News
+            </NavLink>
+            <SectionLink page="/volunteer" section="join" className="nav-link button-nav" onClick={closeMenu}>
               Volunteer
-            </NavLink>
-            <NavLink to="/partner" className="nav-link" onClick={closeMenu}>
-              Partnerships
-            </NavLink>
-            <a
-              href="https://www.nyc-dssg.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nav-link"
-              onClick={closeMenu}
-            >
-              NYC-DSSG
-            </a>
-            {!location.pathname.startsWith('/give') && (
-            <a
-              href="https://givebutter.com/aiforgood"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nav-link button-nav"
-              onClick={closeMenu}
-            >
-              Donate
-            </a>
-            )}
+            </SectionLink>
           </nav>
         </div>
       </header>
