@@ -82,7 +82,7 @@ const Home = () => {
         <div className="home-wrap">
           <div className="home-lead">
             <p className="eyebrow">Volunteer tech for nonprofits</p>
-            <h1 id="home-title">Data science. AI engineering. <em>Social innovation.</em></h1>
+            <h1 id="home-title"><span>Computational social science.</span> <span>Data science &amp; AI apps.</span> <em>Social innovation.</em></h1>
             <p>
               Give your technical skills to nonprofits. Join projects as your time allows, or train with
               a Data Diplomats cohort.
