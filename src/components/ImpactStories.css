@@ -180,6 +180,8 @@ section.impact-article-cta { display: block; margin: clamp(2rem, 6vw, 3.5rem) 0 
 .weekend-kavi-empower .weekend-cover { grid-column: 1; }
 .weekend-kavi-empower .weekend-tile-head { grid-column: 2; grid-row: 1; }
 .weekend-kavi-empower .weekend-map img { aspect-ratio: 1280 / 400; object-fit: contain; }
+/* The annual report takes a full row on narrow screens. */
+.weekend-report { grid-column: 1 / -1; }
 .weekend-directory { display: flex; flex-wrap: wrap; gap: .55rem 1.4rem; border-block: 1px solid #c49b84; margin-top: 1rem; padding: .65rem 0; }
 .weekend-directory a { color: #102951; font-family: Georgia, serif; font-weight: 700; text-underline-offset: .19em; }
 .weekend-directory a span { color: #98370d; }
@@ -189,7 +191,7 @@ section.impact-article-cta { display: block; margin: clamp(2rem, 6vw, 3.5rem) 0 
   .weekend-masthead, .weekend-folio { margin-inline: 0; }
   .weekend-front h2, .weekend-front h3 { font-weight: 700; }
   .weekend-front { grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: .85rem; row-gap: 0; padding: .7rem .85rem 0; border-top: 3px double #102951; margin-top: .65rem; }
-  .weekend-lead { grid-area: 1 / 2 / 4; display: block; padding: 0 1.1rem .85rem; border-inline: 1px solid #b6a392; border-block: none; background: transparent; }
+  .weekend-lead { grid-area: 1 / 2 / 3; display: block; padding: 0 1.1rem .85rem; border-inline: 1px solid #b6a392; border-block: none; background: transparent; }
   .weekend-lead-head, .weekend-lead-foot { padding: 0; }
   .weekend-lead h2 { margin: .4rem 0 .7rem; font-size: clamp(1.95rem, 3.4vw, 3.0625rem); }
   .weekend-lead .weekend-dek { font-size: 1.18rem; margin-top: .65rem; }
@@ -204,6 +206,9 @@ section.impact-article-cta { display: block; margin: clamp(2rem, 6vw, 3.5rem) 0 
   .weekend-tile-head { padding: 0 0 .4rem; }
   .weekend-tile .weekend-dek { display: block; font-size: .94rem; }
   .weekend-tile .weekend-cover img { aspect-ratio: 2.08; }
+  /* Under the lead story, in the middle column. */
+  .weekend-report { grid-area: 3 / 2; padding: .85rem 1.1rem .7rem; border-inline: 1px solid #b6a392; border-top: 1px solid #b6a392; }
+  .weekend-report h3 { font-size: clamp(1.3rem, 2.4vw, 2rem); }
   .weekend-cover-pending { aspect-ratio: auto; min-height: 3.875rem; font-size: .57rem; }
   .weekend-kavi-empower { grid-area: 4 / 2; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 .8rem; align-items: start; padding: .85rem 1.1rem .15rem; border-inline: 1px solid #b6a392; position: relative; }
   .weekend-kavi-empower::before { content: ''; position: absolute; top: 0; inset-inline: 1.1rem; border-top: 1px solid #b6a392; }

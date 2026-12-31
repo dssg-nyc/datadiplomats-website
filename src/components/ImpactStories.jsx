@@ -11,6 +11,9 @@ import applicantStory from '../data/applicantStory';
 import { APPLICANT_STORY, IMPACT_INDEX, SITE_URL, impactStoryPath } from '../data/impactRoutes';
 const TINTS = ['blue', 'orange', 'green'];
 
+// The annual report is its own static page, so it links with a plain <a>.
+const REPORT = { path: '/impact-report/2026/', title: 'Built With Communities' };
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -25,7 +28,7 @@ const jsonLd = {
       publisher: { '@type': 'Organization', name: 'Data Diplomats for Nonprofits, Inc.', url: `${SITE_URL}/` },
       mainEntity: {
         '@type': 'ItemList',
-        itemListElement: [{ name: applicantStory.title, url: `${SITE_URL}${APPLICANT_STORY}` }, ...narratives.stories.map((story) => ({
+        itemListElement: [{ name: applicantStory.title, url: `${SITE_URL}${APPLICANT_STORY}` }, { name: REPORT.title, url: `${SITE_URL}${REPORT.path}` }, ...narratives.stories.map((story) => ({
           name: story.title,
           url: `${SITE_URL}${impactStoryPath(story.slug)}`,
         }))].map((item, index) => ({ '@type': 'ListItem', position: index + 1, ...item })),
@@ -101,6 +104,16 @@ const ImpactStories = () => (
         </article>
         <h2 className="weekend-sectionhead">From the field</h2>
         <p className="weekend-desk">Impact desk</p>
+        <article className="weekend-tile weekend-report">
+          <header className="weekend-tile-head">
+            <p className="weekend-kicker">2026 impact report</p>
+            <h3><a href={REPORT.path}>{REPORT.title}</a></h3>
+          </header>
+          <figure className="weekend-cover">
+            <img src="/images/impact/speeders-team-work.webp" alt="Hackathon volunteers working together at a long table with laptops" loading="lazy" />
+          </figure>
+          <p className="weekend-dek">A year of pro bono technology built with nonprofits and volunteers. Preliminary figures.</p>
+        </article>
         {narratives.stories.map((story) => (
           <article key={story.id} id={story.id} className={`weekend-tile weekend-${story.slug}`}>
             <header className="weekend-tile-head">
