@@ -9,6 +9,7 @@ import { APPLICANT_STORY, IMPACT_INDEX, impactStoryPath } from '../data/impactRo
 import Seo from './Seo';
 import SectionLink from './SectionLink';
 import NeonSun from './NeonSun';
+import Ecosystem from './Ecosystem';
 import DonateBanner from './DonateBanner';
 import LogoCloud from './LogoCloud';
 
@@ -93,6 +94,8 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      <Ecosystem />
 
       <section className="home-block home-logos" aria-label="Our members and event collaborators">
         <div className="home-wrap partner-logo-grid">
