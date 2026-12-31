@@ -2,10 +2,8 @@ import PropTypes from 'prop-types';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import './Home.css';
 import diplomatsData from '../data/diplomats.json';
-import narratives from '../data/impactnarratives.json';
 import partnerLogos from '../data/partnerlogos.json';
-import applicantStory from '../data/applicantStory';
-import { APPLICANT_STORY, IMPACT_INDEX, impactStoryPath } from '../data/impactRoutes';
+import { IMPACT_INDEX } from '../data/impactRoutes';
 import Seo from './Seo';
 import SectionLink from './SectionLink';
 import NeonSun from './NeonSun';
@@ -42,11 +40,6 @@ const TRACKS = [
     ],
     join: 'Organizers and builders: volunteer',
   },
-];
-
-const HEADLINES = [
-  { title: applicantStory.title, dek: applicantStory.dek, path: APPLICANT_STORY },
-  ...narratives.stories.slice(0, 2).map(({ title, dek, slug }) => ({ title, dek, path: impactStoryPath(slug) })),
 ];
 
 const TrackLink = ({ label, to, section, href }) => {
@@ -128,19 +121,20 @@ const Home = () => {
         <div className="home-wrap">
           <p className="eyebrow">News</p>
           <h2 className="display-heading" id="home-stories-title">From the field</h2>
-          <div className="home-paper">
-            <p className="home-masthead">The Data Diplomat</p>
-            <p className="home-tagline">Impact stories for social good</p>
-            <div className="home-headlines">
-              {HEADLINES.map((story) => (
-                <article key={story.path}>
-                  <h3><Link to={story.path}>{story.title}</Link></h3>
-                  <p>{story.dek}</p>
-                </article>
-              ))}
-            </div>
-            <p className="home-all"><Link to={IMPACT_INDEX}>Read all news <span aria-hidden="true">→</span></Link></p>
-          </div>
+          {/* A screenshot of the /impact-stories front page: recapture it when the stories change. */}
+          <Link className="home-front" to={IMPACT_INDEX}>
+            <picture>
+              <source media="(max-width: 768px)" srcSet="/images/news-front-phone.webp" width="780" height="2562" />
+              <img
+                src="/images/news-front-desktop.webp"
+                width="1600"
+                height="1820"
+                loading="lazy"
+                alt="Front page of The Data Diplomat, led by the story Our Applicant Pool More Than Tripled In a Year. Open the news page."
+              />
+            </picture>
+          </Link>
+          <p className="home-all"><Link to={IMPACT_INDEX}>Read all news <span aria-hidden="true">→</span></Link></p>
         </div>
       </section>
 

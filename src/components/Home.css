@@ -105,24 +105,17 @@ section.home-hero {
 .home-track ul { margin: 0; padding-left: 1.1rem; line-height: 2; }
 .home-track-join { margin-top: auto; padding-block: 0.6rem; font-weight: 800; }
 
-.home-paper {
+.home-front {
+  display: block;
   position: relative;
   z-index: 2;
-  margin-top: 1.75rem;
-  padding: 1.75rem 2rem;
-  background: var(--newsprint);
+  max-width: 56rem;
+  margin: 1.75rem auto 0;
   border: 1px solid var(--newsprint-border);
-  color: #231d14;
+  box-shadow: 0 1rem 2.5rem #14284b24;
 }
-.home-paper p, .home-paper a { color: #231d14; }
-.home-paper .home-masthead { margin: 0; text-align: center; font: 400 clamp(2.2rem, 6vw, 3.4rem)/1.1 'Chomsky', var(--font-news); }
-.home-paper .home-tagline { margin: 0.5rem 0 0; padding: 0.35rem 0; text-align: center; font: italic 0.95rem var(--font-news); border-top: 3px double #231d14; border-bottom: 1px solid #231d14; }
-.home-headlines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.25rem; }
-.home-headlines article + article { border-left: 1px solid #8d806a; }
-.home-headlines article { padding-inline: 1.25rem; }
-.home-headlines h3 { margin: 0 0 0.6rem; font-size: 1.2rem; }
-.home-headlines p { margin: 0; font: 1rem/1.55 var(--font-news); }
-.home-paper .home-all { margin: 1.25rem 0 0; text-align: right; font-weight: 700; }
+.home-front img { display: block; width: 100%; height: auto; }
+.home-all { position: relative; z-index: 2; margin: 1.25rem 0 0; text-align: center; font-weight: 700; }
 
 .home-join {
   display: flex;
@@ -139,12 +132,8 @@ section.home-hero {
 }
 .home-join p:last-child { margin: 0.5rem 0 0; }
 
-@font-face { font-family: 'Chomsky'; font-display: swap; src: url('/fonts/Chomsky.woff2') format('woff2'); }
-
 @media (max-width: 960px) {
-  .home-tracks, .home-headlines { grid-template-columns: minmax(0, 1fr); }
-  .home-headlines article { padding: 1rem 0 0; }
-  .home-headlines article + article { border-left: 0; border-top: 1px solid #8d806a; margin-top: 1rem; }
+  .home-tracks { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 960px) {
   section.home-hero { min-height: 0; }
@@ -168,7 +157,7 @@ section.home-hero {
 }
 @media (max-width: 768px) {
   .home-page { padding-top: 70px; }
-  .home-paper { padding: 1.25rem 1rem; }
+  .home-front { max-width: 26rem; }
 }
 
 .home-last + .donate-banner { position: relative; z-index: 2; }
