@@ -7,6 +7,7 @@ import Home from './components/Home';
 import Fellowship from './components/DataDiplomats';
 import MarginRain from './components/MarginRain';
 import Apps from './components/Apps';
+import ImpactModel from './components/ImpactModel';
 import Research from './components/Research';
 import Partner from './components/Partner';
 import ImpactStories from './components/ImpactStories';
@@ -45,6 +46,7 @@ function App() {
           <Route path="/volunteer" element={<Volunteer />} />
           <Route path="/volunteer/onboarding" element={<VolunteerOnboarding />} />
           <Route path="/research" element={<Research />} />
+          <Route path="/impact-model" element={<ImpactModel />} />
           <Route path="/partner" element={<Partner />} />
           <Route path="/impact-stories" element={<ImpactStories />} />
           <Route path="/impact-stories/:slug" element={<ImpactArticle />} />

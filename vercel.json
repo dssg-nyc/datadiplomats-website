@@ -21,6 +21,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/impact-model",
+      "destination": "/index.html"
+    },
+    {
       "source": "/partner",
       "destination": "/index.html"
     },

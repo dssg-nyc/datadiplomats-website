@@ -34,8 +34,9 @@ const TABS = [
   {
     key: 'innovation',
     label: 'Social Innovation',
-    paths: ['/fellowship', '/workshops', '/partner'],
+    paths: ['/fellowship', '/workshops', '/partner', '/impact-model'],
     items: [
+      { label: 'Our impact model', to: '/impact-model' },
       { label: 'Fellowship', to: '/fellowship' },
       { label: 'AI Workshops', to: '/workshops' },
       { label: 'Partnerships', to: '/partner' },

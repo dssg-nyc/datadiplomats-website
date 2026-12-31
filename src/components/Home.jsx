@@ -37,6 +37,7 @@ const TRACKS = [
     title: 'Social Innovation',
     body: 'Start from a community problem and carry it to impact.',
     links: [
+      { label: 'Our impact model', to: '/impact-model' },
       { label: 'Fellowship', to: '/fellowship' },
       { label: 'AI workshops', to: '/workshops' },
       { label: 'Nonprofit partnerships', to: '/partner' },
